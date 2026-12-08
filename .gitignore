@@ -7,8 +7,10 @@ yarn-error.log*
 pnpm-debug.log*
 lerna-debug.log*
 admin-pannel/node_modules
+admin-pannel/dist
 Backend/node_modules
 LAF-3.0/node_modules
+LAF-3.0/dist
 node_modules
 dist
 dist-ssr
@@ -27,4 +29,3 @@ dist-ssr
 
 # Large files
 *.zip
-LAA-3.0/
