@@ -1,6 +1,8 @@
 import React, { lazy, Suspense } from 'react';
 import { Routes, Route } from 'react-router-dom';
 import Home from '../pages/Home';
+import RegistrationPage from '../pages/RegistrationPage';
+import Registration from '../pages/Registration';
 // import NotFound from '../pages/Notfound';
 
 
@@ -11,7 +13,6 @@ const ParticipatePage = lazy(() => import('../pages/ParticipatePage'));
 const HighlightPage = lazy(() => import('../pages/HighlightPage'));
 const GalleryPage = lazy(() => import('../pages/GalleryPage'));
 const LocationPage = lazy(() => import('../pages/LocationPage'));
-// const RegistrationPage = lazy(() => import('../pages/RegistrationPage'));
 const PrePublicityPage = lazy(() => import('../pages/PrePublicityPage'));
 const VisitorsProfilePage = lazy(() => import('../pages/VisitorsProfilePage'));
 const OpportunitiesPage = lazy(() => import('../pages/OpportunitiesPage'));
@@ -52,6 +53,7 @@ const AppRoutes = () => {
         <Route path="/opportunities" element={<OpportunitiesPage />} />
         <Route path="/bouquet-of-opportunities" element={<OpportunitiesPage />} />
         {/* <Route path="/register" element={<RegistrationPage />} /> */}
+        <Route path="/register" element={<Registration />} />
         {/* <Route path="*" element={<NotFound/>} /> */}
       </Routes>
     </Suspense>

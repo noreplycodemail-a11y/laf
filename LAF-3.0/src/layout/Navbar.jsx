@@ -10,7 +10,8 @@ import {
   Users,
   Award,
   GraduationCap,
-  Home
+  Home,
+  Sparkles
 } from 'lucide-react';
 
 import laaLogo from '../assets/images/download.webp';
@@ -377,7 +378,7 @@ const Navbar = () => {
                 </div>
 
                 {/* Registration Button (Desktop) */}
-                {/* <div className="hidden md:flex items-center pl-2">
+                <div className="hidden md:flex items-center pl-2">
                   <div className="w-[1px] h-3.5 bg-white/20 mr-2.5" />
                   <Link
                     to="/register"
@@ -388,7 +389,7 @@ const Navbar = () => {
                       <span>REGISTRATION</span>
                     </span>
                   </Link>
-                </div> */}
+                </div>
               </div>
             </div>
 

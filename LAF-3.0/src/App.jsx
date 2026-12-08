@@ -4,10 +4,12 @@ import Footer from './layout/Footer';
 import AppRoutes from './routes/AppRoutes';
 import CTASection from './layout/CTASection';
 import ScrollToTop from './components/ScrollToTop';
+import { ToastContainer } from 'react-toastify';
 
 function App() {
   return (
     <div className="min-h-screen flex flex-col bg-white">
+      <ToastContainer position="top-right" autoClose={3000} />
       <ScrollToTop />
       <Navbar />
       <main className="flex-grow">
