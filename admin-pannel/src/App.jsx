@@ -1,0 +1,112 @@
+import {
+  BrowserRouter,
+  Routes,
+  Route,
+  Navigate,
+} from "react-router-dom";
+
+import { AuthProvider } from "./context/AuthContext";
+
+import ProtectedRoute from "./components/ProtectedRoute";
+import AdminLayout from "./components/AdminLayout";
+
+import Login from "./pages/Login";
+import Dashboard from "./pages/Dashboard";
+import Architects from "./pages/Architects";
+import Engineers from "./pages/Engineers";
+import Exhibitors from "./pages/Exhibitors";
+import Payments from "./pages/Payments";
+import Contact from "./pages/Contact";
+
+const ComingSoon = ({ title }) => {
+  return (
+    <div className="bg-white rounded-xl border border-neutral-200 p-10">
+
+      <h1 className="text-2xl font-bold text-neutral-900">
+        {title}
+      </h1>
+
+      <p className="text-neutral-500 mt-3">
+        This module is under development.
+      </p>
+
+    </div>
+  );
+};
+
+const App = () => {
+  return (
+    <BrowserRouter>
+
+      <AuthProvider>
+
+        <Routes>
+
+          {/* Public Routes */}
+
+          <Route
+            path="/"
+            element={<Navigate to="/dashboard" replace />}
+          />
+
+          <Route path="/login" element={<Login />} />
+
+          {/* Protected Routes */}
+
+          <Route element={<ProtectedRoute />}>
+
+            <Route element={<AdminLayout />}>
+
+              <Route
+                path="/dashboard"
+                element={<Dashboard />}
+              />
+
+              <Route
+                path="/architects"
+                element={<Architects />}
+              />
+
+              <Route
+                path="/engineers"
+                element={<Engineers />}
+              />
+
+              <Route
+                path="/exhibitors"
+                element={<Exhibitors />}
+              />
+
+              <Route
+                path="/payments"
+                element={<Payments />}
+              />
+
+              <Route
+                path="/contact"
+                element={<Contact />}
+              />
+
+              <Route
+                path="/settings"
+                element={<ComingSoon title="Settings" />}
+              />
+
+            </Route>
+
+          </Route>
+
+          <Route
+            path="*"
+            element={<Navigate to="/" replace />}
+          />
+
+        </Routes>
+
+      </AuthProvider>
+
+    </BrowserRouter>
+  );
+};
+
+export default App;
