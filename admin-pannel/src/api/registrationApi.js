@@ -5,6 +5,11 @@ export const getAllRegistrations = (params = {}) => {
   return api.get("/registrations", { params });
 };
 
+// Get All Registration Payments (with pagination, search & filters)
+export const getAllRegistrationPayments = (params = {}) => {
+  return api.get("/registrations/payments", { params });
+};
+
 // Get Single Registration By ID
 export const getRegistrationById = (id) => {
   return api.get(`/registrations/${id}`);

@@ -21,6 +21,7 @@ import LaaMembers from "./pages/LaaMembers";
 import NonLaaMembers from "./pages/NonLaaMembers";
 import Students from "./pages/Students";
 import RegistrationDetailsPage from "./pages/RegistrationDetailsPage";
+import RegistrationPayments from "./pages/RegistrationPayments";
 
 const ComingSoon = ({ title }) => {
   return (
@@ -109,6 +110,11 @@ const App = () => {
               <Route
                 path="/registrations/:id"
                 element={<RegistrationDetailsPage />}
+              />
+
+              <Route
+                path="/registration-payments"
+                element={<RegistrationPayments />}
               />
 
               <Route

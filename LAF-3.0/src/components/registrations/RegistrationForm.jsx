@@ -1,4 +1,5 @@
 import React, { useState, useMemo } from "react";
+import Swal from "sweetalert2";
 import {
   Upload,
   X,
@@ -187,6 +188,8 @@ const RegistrationForm = () => {
     if (!formData.email.trim()) return "Email is required";
     if (!/^\S+@\S+\.\S+$/.test(formData.email)) return "Invalid email";
     if (!formData.phone.trim()) return "Phone is required";
+    if (!/^[6-9]\d{9}$/.test(formData.phone.trim()))
+      return "Enter a valid 10-digit phone number starting with 6, 7, 8, or 9";
     if (!formData.registration_type) return "Select registration type";
     if (!formData.membership_type) return "Select membership type";
     if (
@@ -297,18 +300,42 @@ const RegistrationForm = () => {
         throw new Error(result.message || "Registration failed");
       }
 
+      const Toast = Swal.mixin({
+        toast: true,
+        position: "top-end",
+        showConfirmButton: false,
+        timer: 3500,
+        timerProgressBar: true,
+      });
+
       setFormData(initialFormData);
       setStep(1);
+      const successMsg = isFree
+        ? "Registered successfully! (Free entry)"
+        : "Registered successfully!";
       setBanner({
         type: "success",
-        message: isFree
-          ? "Registered successfully! (Free entry)"
-          : "Registered successfully!",
+        message: successMsg,
+      });
+      Toast.fire({
+        icon: "success",
+        title: successMsg,
       });
     } catch (error) {
+      const errorMsg =
+        error.message || "Something went wrong. Please try again.";
       setBanner({
         type: "error",
-        message: error.message || "Something went wrong. Please try again.",
+        message: errorMsg,
+      });
+      Swal.fire({
+        toast: true,
+        position: "top-end",
+        showConfirmButton: false,
+        timer: 4000,
+        timerProgressBar: true,
+        icon: "error",
+        title: errorMsg,
       });
     } finally {
       setLoading(false);
@@ -397,10 +424,17 @@ const RegistrationForm = () => {
             <Field label="Phone Number" required>
               <input
                 type="tel"
+                inputMode="numeric"
+                maxLength={10}
                 value={formData.phone}
-                onChange={(e) => set("phone", e.target.value)}
+                onChange={(e) => {
+                  const digitsOnly = e.target.value
+                    .replace(/\D/g, "")
+                    .slice(0, 10);
+                  set("phone", digitsOnly);
+                }}
                 className={inputCls}
-                placeholder="Enter your phone number"
+                placeholder="Enter 10-digit mobile number"
               />
             </Field>
 

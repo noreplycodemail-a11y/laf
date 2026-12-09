@@ -209,7 +209,9 @@ const RegistrationDetailsPage = () => {
   };
 
   const handleApproveApplication = async () => {
-    if (!registration?.payment_status) return;
+    const isFreeReg =
+      registration?.step1?.price == null || registration?.step1?.price === 0;
+    if (!isFreeReg && !registration?.payment_status) return;
 
     const confirm = await Swal.fire({
       title: "Approve Application?",
@@ -315,8 +317,11 @@ const RegistrationDetailsPage = () => {
 
   const s1 = registration.step1 || {};
   const s2 = registration.step2 || {};
+  const isFree = s1.price == null || s1.price === 0;
 
-  const paymentStatusLabel = registration.payment_status
+  const paymentStatusLabel = isFree
+    ? "free"
+    : registration.payment_status
     ? "verified"
     : registration.payment_rejection_reason ||
       registration.payment_status_actionAt
@@ -487,96 +492,100 @@ const RegistrationDetailsPage = () => {
           </div>
 
           {/* Payment Details */}
-          <div className="bg-white rounded-2xl border border-neutral-200 p-6 shadow-sm">
-            <div className="flex items-center gap-2.5 pb-4 mb-5 border-b border-neutral-100">
-              <Wallet size={18} className="text-red-600" />
-              <h2 className="text-base font-bold text-neutral-900">
-                Payment Details
-              </h2>
-            </div>
-
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
-              <DetailItem label="UTR / Cheque Number" value={s2.utr_number} />
-              <DetailItem label="Transaction ID" value={s2.txn_id} />
-              <DetailItem label="Bank Name" value={s2.bank_name} />
-              <DetailItem
-                label="Payment Date"
-                value={
-                  s2.payment_date
-                    ? new Date(s2.payment_date).toLocaleDateString("en-IN", {
-                        day: "2-digit",
-                        month: "short",
-                        year: "numeric",
-                      })
-                    : "—"
-                }
-              />
-            </div>
-
-            {receiptUrl && (
-              <div className="mt-5 pt-4 border-t border-neutral-100">
-                <p className="text-xs text-neutral-500 mb-2">Payment Receipt</p>
-                <a
-                  href={receiptUrl}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-neutral-100 hover:bg-neutral-200 text-neutral-800 text-xs font-semibold transition"
-                >
-                  <FileText size={15} />
-                  {s2.payment_receipt?.name || "View Payment Receipt"}
-                  <ExternalLink size={13} />
-                </a>
+          {!isFree && (
+            <div className="bg-white rounded-2xl border border-neutral-200 p-6 shadow-sm">
+              <div className="flex items-center gap-2.5 pb-4 mb-5 border-b border-neutral-100">
+                <Wallet size={18} className="text-red-600" />
+                <h2 className="text-base font-bold text-neutral-900">
+                  Payment Details
+                </h2>
               </div>
-            )}
-          </div>
+
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                <DetailItem label="UTR / Cheque Number" value={s2.utr_number} />
+                <DetailItem label="Transaction ID" value={s2.txn_id} />
+                <DetailItem label="Bank Name" value={s2.bank_name} />
+                <DetailItem
+                  label="Payment Date"
+                  value={
+                    s2.payment_date
+                      ? new Date(s2.payment_date).toLocaleDateString("en-IN", {
+                          day: "2-digit",
+                          month: "short",
+                          year: "numeric",
+                        })
+                      : "—"
+                  }
+                />
+              </div>
+
+              {receiptUrl && (
+                <div className="mt-5 pt-4 border-t border-neutral-100">
+                  <p className="text-xs text-neutral-500 mb-2">Payment Receipt</p>
+                  <a
+                    href={receiptUrl}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-neutral-100 hover:bg-neutral-200 text-neutral-800 text-xs font-semibold transition"
+                  >
+                    <FileText size={15} />
+                    {s2.payment_receipt?.name || "View Payment Receipt"}
+                    <ExternalLink size={13} />
+                  </a>
+                </div>
+              )}
+            </div>
+          )}
         </div>
 
         {/* Right Column: Verification Actions */}
         <div className="space-y-6">
           {/* Payment Verification Card */}
-          <div className="bg-white rounded-2xl border border-neutral-200 p-6 shadow-sm space-y-4">
-            <div className="flex items-center justify-between">
-              <h2 className="text-base font-bold text-neutral-900">
-                Payment Verification
-              </h2>
-              <StatusBadge status={paymentStatusLabel} />
-            </div>
-
-            {registration.payment_status_actionAt && (
-              <p className="text-xs text-neutral-500">
-                Last updated: {formatDateTime(registration.payment_status_actionAt)}
-              </p>
-            )}
-
-            {registration.payment_rejection_reason && (
-              <div className="bg-red-50 border border-red-200 rounded-xl p-3 text-xs text-red-700">
-                <span className="font-semibold">Rejection Reason: </span>
-                {registration.payment_rejection_reason}
+          {!isFree && (
+            <div className="bg-white rounded-2xl border border-neutral-200 p-6 shadow-sm space-y-4">
+              <div className="flex items-center justify-between">
+                <h2 className="text-base font-bold text-neutral-900">
+                  Payment Verification
+                </h2>
+                <StatusBadge status={paymentStatusLabel} />
               </div>
-            )}
 
-            <div className="grid grid-cols-2 gap-3 pt-2">
-              <button
-                type="button"
-                disabled={updating || registration.payment_status}
-                onClick={handleOpenPaymentModal}
-                className="flex items-center justify-center gap-1.5 py-2.5 px-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold transition disabled:opacity-45 disabled:cursor-not-allowed cursor-pointer"
-              >
-                <CheckCircle2 size={15} />
-                Verify Payment
-              </button>
+              {registration.payment_status_actionAt && (
+                <p className="text-xs text-neutral-500">
+                  Last updated: {formatDateTime(registration.payment_status_actionAt)}
+                </p>
+              )}
 
-              <button
-                type="button"
-                disabled={updating}
-                onClick={handleRejectPayment}
-                className="flex items-center justify-center gap-1.5 py-2.5 px-3 rounded-xl bg-red-600 hover:bg-red-700 text-white text-xs font-semibold transition disabled:opacity-45 disabled:cursor-not-allowed cursor-pointer"
-              >
-                <XCircle size={15} />
-                Reject Payment
-              </button>
+              {registration.payment_rejection_reason && (
+                <div className="bg-red-50 border border-red-200 rounded-xl p-3 text-xs text-red-700">
+                  <span className="font-semibold">Rejection Reason: </span>
+                  {registration.payment_rejection_reason}
+                </div>
+              )}
+
+              <div className="grid grid-cols-2 gap-3 pt-2">
+                <button
+                  type="button"
+                  disabled={updating || registration.payment_status}
+                  onClick={handleOpenPaymentModal}
+                  className="flex items-center justify-center gap-1.5 py-2.5 px-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold transition disabled:opacity-45 disabled:cursor-not-allowed cursor-pointer"
+                >
+                  <CheckCircle2 size={15} />
+                  Verify Payment
+                </button>
+
+                <button
+                  type="button"
+                  disabled={updating}
+                  onClick={handleRejectPayment}
+                  className="flex items-center justify-center gap-1.5 py-2.5 px-3 rounded-xl bg-red-600 hover:bg-red-700 text-white text-xs font-semibold transition disabled:opacity-45 disabled:cursor-not-allowed cursor-pointer"
+                >
+                  <XCircle size={15} />
+                  Reject Payment
+                </button>
+              </div>
             </div>
-          </div>
+          )}
 
           {/* Application Verification Card */}
           <div className="bg-white rounded-2xl border border-neutral-200 p-6 shadow-sm space-y-4">
@@ -601,7 +610,7 @@ const RegistrationDetailsPage = () => {
               </div>
             )}
 
-            {!registration.payment_status && (
+            {!isFree && !registration.payment_status && (
               <div className="flex items-start gap-2 bg-amber-50 border border-amber-200 rounded-xl p-3 text-xs text-amber-800">
                 <AlertCircle size={15} className="shrink-0 mt-0.5" />
                 <span>
@@ -615,7 +624,7 @@ const RegistrationDetailsPage = () => {
                 type="button"
                 disabled={
                   updating ||
-                  !registration.payment_status ||
+                  (!isFree && !registration.payment_status) ||
                   registration.application_status
                 }
                 onClick={handleApproveApplication}

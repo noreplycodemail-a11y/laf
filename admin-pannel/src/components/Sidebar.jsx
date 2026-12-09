@@ -14,6 +14,7 @@ import {
   Users,
   UserPlus,
   GraduationCap,
+  CreditCard,
 } from "lucide-react";
 
 import { useAuth } from "../context/AuthContext";
@@ -25,26 +26,26 @@ const menuItems = [
     path: "/dashboard",
     icon: LayoutDashboard,
   },
-  {
-    name: "Architects",
-    path: "/architects",
-    icon: Building2,
-  },
-  {
-    name: "Engineers",
-    path: "/engineers",
-    icon: HardHat,
-  },
-  {
-    name: "Exhibitors",
-    path: "/exhibitors",
-    icon: Store,
-  },
-  {
-    name: "Payments",
-    path: "/payments",
-    icon: Wallet,
-  },
+  // {
+  //   name: "Architects",
+  //   path: "/architects",
+  //   icon: Building2,
+  // },
+  // {
+  //   name: "Engineers",
+  //   path: "/engineers",
+  //   icon: HardHat,
+  // },
+  // {
+  //   name: "Exhibitors",
+  //   path: "/exhibitors",
+  //   icon: Store,
+  // },
+  // {
+  //   name: "Payments",
+  //   path: "/payments",
+  //   icon: Wallet,
+  // },
   {
     name: "Contact",
     path: "/contact",
@@ -157,39 +158,32 @@ const Sidebar = ({ isCollapsed = false, isOpen = false, onClose }) => {
           </p>
 
           <div className="space-y-2">
-            {menuItems.map((item) => {
-              const Icon = item.icon;
-
-              return (
-                <NavLink
-                  key={item.path}
-                  to={item.path}
-                  onClick={onClose}
-                  title={item.name}
-                  className={({ isActive }) =>
-                    `flex items-center rounded-xl transition-all ${
-                      isCollapsed
-                        ? "lg:justify-center lg:w-11 lg:h-11 lg:mx-auto lg:p-0 px-3.5 py-3 gap-3"
-                        : "gap-3.5 px-4 py-3"
-                    } ${
-                      isActive
-                        ? "bg-red-600 text-white shadow-md shadow-red-600/30"
-                        : "text-neutral-300 hover:bg-neutral-900 hover:text-white"
-                    } text-[15px] font-semibold tracking-wide`
-                  }
-                >
-                  <Icon size={21} className="shrink-0" />
-
-                  <span
-                    className={`whitespace-nowrap transition-all duration-300 ${
-                      isCollapsed ? "lg:hidden" : "inline"
-                    }`}
-                  >
-                    {item.name}
-                  </span>
-                </NavLink>
-              );
-            })}
+            {/* Dashboard */}
+            <NavLink
+              to="/dashboard"
+              onClick={onClose}
+              title="Dashboard"
+              className={({ isActive }) =>
+                `flex items-center rounded-xl transition-all ${
+                  isCollapsed
+                    ? "lg:justify-center lg:w-11 lg:h-11 lg:mx-auto lg:p-0 px-3.5 py-3 gap-3"
+                    : "gap-3.5 px-4 py-3"
+                } ${
+                  isActive
+                    ? "bg-red-600 text-white shadow-md shadow-red-600/30"
+                    : "text-neutral-300 hover:bg-neutral-900 hover:text-white"
+                } text-[15px] font-semibold tracking-wide`
+              }
+            >
+              <LayoutDashboard size={21} className="shrink-0" />
+              <span
+                className={`whitespace-nowrap transition-all duration-300 ${
+                  isCollapsed ? "lg:hidden" : "inline"
+                }`}
+              >
+                Dashboard
+              </span>
+            </NavLink>
 
             {/* Registrations Parent & 3 Child Routes */}
             <div>
@@ -248,6 +242,69 @@ const Sidebar = ({ isCollapsed = false, isOpen = false, onClose }) => {
                 </div>
               )}
             </div>
+
+            {/* Registration Payments */}
+            <NavLink
+              to="/registration-payments"
+              onClick={onClose}
+              title="Registration Payments"
+              className={({ isActive }) =>
+                `flex items-center rounded-xl transition-all ${
+                  isCollapsed
+                    ? "lg:justify-center lg:w-11 lg:h-11 lg:mx-auto lg:p-0 px-3.5 py-3 gap-3"
+                    : "gap-3.5 px-4 py-3"
+                } ${
+                  isActive
+                    ? "bg-red-600 text-white shadow-md shadow-red-600/30"
+                    : "text-neutral-300 hover:bg-neutral-900 hover:text-white"
+                } text-[15px] font-semibold tracking-wide`
+              }
+            >
+              <CreditCard size={21} className="shrink-0" />
+              <span
+                className={`whitespace-nowrap transition-all duration-300 ${
+                  isCollapsed ? "lg:hidden" : "inline"
+                }`}
+              >
+                Reg. Payments
+              </span>
+            </NavLink>
+
+            {menuItems
+              .filter((item) => item.path !== "/dashboard")
+              .map((item) => {
+                const Icon = item.icon;
+
+                return (
+                  <NavLink
+                    key={item.path}
+                    to={item.path}
+                    onClick={onClose}
+                    title={item.name}
+                    className={({ isActive }) =>
+                      `flex items-center rounded-xl transition-all ${
+                        isCollapsed
+                          ? "lg:justify-center lg:w-11 lg:h-11 lg:mx-auto lg:p-0 px-3.5 py-3 gap-3"
+                          : "gap-3.5 px-4 py-3"
+                      } ${
+                        isActive
+                          ? "bg-red-600 text-white shadow-md shadow-red-600/30"
+                          : "text-neutral-300 hover:bg-neutral-900 hover:text-white"
+                      } text-[15px] font-semibold tracking-wide`
+                    }
+                  >
+                    <Icon size={21} className="shrink-0" />
+
+                    <span
+                      className={`whitespace-nowrap transition-all duration-300 ${
+                        isCollapsed ? "lg:hidden" : "inline"
+                      }`}
+                    >
+                      {item.name}
+                    </span>
+                  </NavLink>
+                );
+              })}
           </div>
 
         </nav>

@@ -27,6 +27,7 @@ const PRICING_LABELS = {
 };
 
 const getPaymentDisplayStatus = (item) => {
+  if (item.step1?.price == null || item.step1?.price === 0) return "free";
   if (item.payment_status) return "verified";
   if (item.payment_rejection_reason || item.payment_status_actionAt) {
     return "rejected";
