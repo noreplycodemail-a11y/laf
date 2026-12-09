@@ -31,7 +31,8 @@ const allowedOrigins = [
   "https://frontend-laf.onrender.com/",
   "https://admin-laf.onrender.com/login",
   "https://admin-laf.onrender.com/",
-  "https://admin-laf.onrender.com"
+  "https://admin-laf.onrender.com",
+  "https://render.com/",
 ];
 
 // CORS Configuration
