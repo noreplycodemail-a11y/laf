@@ -9,6 +9,7 @@ import engineerRoutes from "./routes/engineerRoutes.js";
 import exhibitorRoutes from "./routes/exhibitorRoutes.js";
 import adminRoutes from "./routes/adminRoutes.js";
 import dashboardRoutes from "./routes/dashboardRoutes.js";
+import registrationDashboardRoutes from "./routes/registrationDashboard.routes.js";
 import paymentRoutes from "./routes/paymentRoutes.js";
 import contactRoutes from "./routes/contactRoutes.js";
 import registrationRoutes from "./routes/registration.routes.js";
@@ -69,6 +70,7 @@ app.use("/api/contacts", contactRoutes);
 // Admin Routes
 app.use("/api/admin", adminRoutes);
 app.use("/api/dashboard", dashboardRoutes);
+app.use("/api/registration-dashboard", registrationDashboardRoutes);
 
 // Error Handling Middleware
 app.use((err, req, res, next) => {

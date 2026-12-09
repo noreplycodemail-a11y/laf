@@ -185,6 +185,33 @@ const Sidebar = ({ isCollapsed = false, isOpen = false, onClose }) => {
               </span>
             </NavLink>
 
+            {/* Registration Dashboard (New) */}
+            <NavLink
+              to="/dashboard-new"
+              onClick={onClose}
+              title="Dashboard New"
+              className={({ isActive }) =>
+                `flex items-center rounded-xl transition-all ${
+                  isCollapsed
+                    ? "lg:justify-center lg:w-11 lg:h-11 lg:mx-auto lg:p-0 px-3.5 py-3 gap-3"
+                    : "gap-3.5 px-4 py-3"
+                } ${
+                  isActive
+                    ? "bg-red-600 text-white shadow-md shadow-red-600/30"
+                    : "text-neutral-300 hover:bg-neutral-900 hover:text-white"
+                } text-[15px] font-semibold tracking-wide`
+              }
+            >
+              <LayoutDashboard size={21} className="shrink-0" />
+              <span
+                className={`whitespace-nowrap transition-all duration-300 ${
+                  isCollapsed ? "lg:hidden" : "inline"
+                }`}
+              >
+                Dashboard New
+              </span>
+            </NavLink>
+
             {/* Registrations Parent & 3 Child Routes */}
             <div>
               <button

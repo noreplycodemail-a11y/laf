@@ -12,6 +12,7 @@ import AdminLayout from "./components/AdminLayout";
 
 import Login from "./pages/Login";
 import Dashboard from "./pages/Dashboard";
+import DashboardNew from "./pages/DashboardNew";
 import Architects from "./pages/Architects";
 import Engineers from "./pages/Engineers";
 import Exhibitors from "./pages/Exhibitors";
@@ -62,9 +63,14 @@ const App = () => {
 
             <Route element={<AdminLayout />}>
 
-              <Route
+              {/* <Route
                 path="/dashboard"
                 element={<Dashboard />}
+              /> */}
+
+              <Route
+                path="/dashboard"
+                element={<DashboardNew />}
               />
 
               <Route
