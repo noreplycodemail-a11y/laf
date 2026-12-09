@@ -101,35 +101,34 @@ const FileInput = ({ label, file, onChange, accept = "image/*" }) => {
 };
 
 /* ==================== MAIN ==================== */
+const initialFormData = {
+  title: "",
+  full_name: "",
+  email: "",
+  phone: "",
+  firm_name_and_address: "",
+  coa_number: "",
+  registration_type: "",
+  membership_type: "",
+  non_laa_sub_type: "",
+  proposer_laa_name: "",
+  laa_membership_no: "",
+  coa_certificate: null,
+  stay_category: "",
+  package: "",
+  declaration: false,
+  utr_number: "",
+  payment_date: "",
+  bank_name: "",
+  txn_id: "",
+  payment_receipt: null,
+};
+
 const RegistrationForm = () => {
   const [step, setStep] = useState(1);
   const [banner, setBanner] = useState(null);
-  const [formData, setFormData] = useState({
-    // Common
-    title: "",
-    full_name: "",
-    email: "",
-    phone: "",
-    firm_name_and_address: "",
-    coa_number: "",
-    // Conditional
-    registration_type: "",
-    membership_type: "",
-    non_laa_sub_type: "",
-    proposer_laa_name: "",
-    laa_membership_no: "",
-    coa_certificate: null,
-    stay_category: "",
-    package: "",
-    // Declaration
-    declaration: false,
-    // Step 2
-    utr_number: "",
-    payment_date: "",
-    bank_name: "",
-    txn_id: "",
-    payment_receipt: null,
-  });
+  const [loading, setLoading] = useState(false);
+  const [formData, setFormData] = useState(initialFormData);
 
   const set = (field, value) => {
     setBanner(null);
@@ -227,30 +226,97 @@ const RegistrationForm = () => {
     setStep(2);
   };
 
-  const handleSubmit = () => {
-    if (isFree) {
-      if (step1Error) {
-        setBanner({ type: "error", message: step1Error });
-        return;
-      }
-      console.log("FREE SUBMIT:", { ...formData, price });
-      setBanner({
-        type: "success",
-        message: "Registered successfully! (Free entry)",
-      });
+  const handleSubmit = async () => {
+    if (loading) return;
+
+    if (step1Error) {
+      setBanner({ type: "error", message: step1Error });
       return;
     }
-    if (step2Error) {
+
+    if (!isFree && step2Error) {
       setBanner({ type: "error", message: step2Error });
       return;
     }
-    console.log("PAID SUBMIT:", { ...formData, price });
-    setBanner({ type: "success", message: "Registered successfully!" });
+
+    const apiUrl = import.meta.env.VITE_API_URL;
+    if (!apiUrl) {
+      setBanner({ type: "error", message: "API URL is not configured." });
+      return;
+    }
+
+    try {
+      setLoading(true);
+      setBanner(null);
+
+      const step1Payload = {
+        title: formData.title,
+        full_name: formData.full_name.trim(),
+        email: formData.email.trim(),
+        phone: formData.phone.trim(),
+        firm_name_and_address: formData.firm_name_and_address.trim(),
+        coa_number: formData.coa_number.trim(),
+        registration_type: formData.registration_type,
+        membership_type: formData.membership_type,
+        non_laa_sub_type: formData.non_laa_sub_type,
+        proposer_laa_name: formData.proposer_laa_name.trim(),
+        laa_membership_no: formData.laa_membership_no.trim(),
+        stay_category: formData.stay_category,
+        package: formData.package,
+        declaration: formData.declaration,
+      };
+
+      const step2Payload = isFree
+        ? {}
+        : {
+            utr_number: formData.utr_number.trim(),
+            payment_date: formData.payment_date,
+            bank_name: formData.bank_name.trim(),
+            txn_id: formData.txn_id.trim(),
+          };
+
+      const payload = new FormData();
+      payload.append("step1", JSON.stringify(step1Payload));
+      payload.append("step2", JSON.stringify(step2Payload));
+
+      if (formData.coa_certificate) {
+        payload.append("coa_certificate", formData.coa_certificate);
+      }
+      if (!isFree && formData.payment_receipt) {
+        payload.append("payment_receipt", formData.payment_receipt);
+      }
+
+      const response = await fetch(`${apiUrl}/registrations`, {
+        method: "POST",
+        body: payload,
+      });
+
+      const result = await response.json();
+
+      if (!response.ok || !result.success) {
+        throw new Error(result.message || "Registration failed");
+      }
+
+      setFormData(initialFormData);
+      setStep(1);
+      setBanner({
+        type: "success",
+        message: isFree
+          ? "Registered successfully! (Free entry)"
+          : "Registered successfully!",
+      });
+    } catch (error) {
+      setBanner({
+        type: "error",
+        message: error.message || "Something went wrong. Please try again.",
+      });
+    } finally {
+      setLoading(false);
+    }
   };
 
   return (
     <div className="border border-gray-200 rounded-xl shadow-sm bg-white overflow-hidden">
-      {/* Step nav */}
       <div className="flex border-b border-gray-200">
         <button
           type="button"
@@ -290,34 +356,35 @@ const RegistrationForm = () => {
           </div>
         )}
 
-        {/* ============ STEP 1 ============ */}
         {step === 1 && (
           <div className="space-y-3">
-            {/* COMMON */}
-            <Field label="Title" required>
-              <select
-                value={formData.title}
-                onChange={(e) => set("title", e.target.value)}
-                className={inputCls}
-              >
-                <option value="">Select Title</option>
-                <option value="Ar.">Ar.</option>
-                <option value="Prof.">Prof.</option>
-                <option value="Dr.">Dr.</option>
-                <option value="Mr.">Mr.</option>
-                <option value="Mrs.">Mrs.</option>
-              </select>
-            </Field>
+            {/* Title + Full Name — 10:90 ratio */}
+            <div className="grid grid-cols-[3fr_7fr] gap-2">
+              <Field label="Title" required>
+                <select
+                  value={formData.title}
+                  onChange={(e) => set("title", e.target.value)}
+                  className={inputCls}
+                >
+                  <option value="">—</option>
+                  <option value="Ar.">Ar.</option>
+                  <option value="Prof.">Prof.</option>
+                  <option value="Dr.">Dr.</option>
+                  <option value="Mr.">Mr.</option>
+                  <option value="Mrs.">Mrs.</option>
+                </select>
+              </Field>
+              <Field label="Full Name" required>
+                <input
+                  type="text"
+                  value={formData.full_name}
+                  onChange={(e) => set("full_name", e.target.value)}
+                  className={inputCls}
+                  placeholder="Enter your full name"
+                />
+              </Field>
+            </div>
 
-            <Field label="Full Name" required>
-              <input
-                type="text"
-                value={formData.full_name}
-                onChange={(e) => set("full_name", e.target.value)}
-                className={inputCls}
-                placeholder="Enter your full name"
-              />
-            </Field>
             <Field label="Email" required>
               <input
                 type="email"
@@ -357,7 +424,6 @@ const RegistrationForm = () => {
               />
             </Field>
 
-            {/* CONDITIONAL */}
             <Field label="Registration Type" required>
               <select
                 value={formData.registration_type}
@@ -522,11 +588,12 @@ const RegistrationForm = () => {
               {isFree ? (
                 <button
                   type="button"
-                  disabled={!!step1Error}
+                  disabled={!!step1Error || loading}
                   onClick={handleSubmit}
                   className="w-full py-2.5 bg-[#a92200] hover:bg-[#8a1c00] text-white font-bold rounded-md disabled:opacity-40 disabled:cursor-not-allowed transition-colors flex items-center justify-center gap-1"
                 >
-                  <CheckCircle2 size={16} /> Register Now
+                  <CheckCircle2 size={16} />{" "}
+                  {loading ? "Submitting..." : "Register Now"}
                 </button>
               ) : (
                 <button
@@ -547,7 +614,6 @@ const RegistrationForm = () => {
           </div>
         )}
 
-        {/* ============ STEP 2 ============ */}
         {step === 2 && (
           <div className="space-y-3">
             <h3 className="text-center font-bold text-gray-800 text-base">
@@ -616,11 +682,12 @@ const RegistrationForm = () => {
               </button>
               <button
                 type="button"
-                disabled={!!step2Error}
+                disabled={!!step2Error || loading}
                 onClick={handleSubmit}
                 className="flex-1 py-2.5 bg-[#a92200] hover:bg-[#8a1c00] text-white font-bold rounded-md disabled:opacity-40 disabled:cursor-not-allowed transition-colors flex items-center justify-center gap-1"
               >
-                <CheckCircle2 size={16} /> Register Now
+                <CheckCircle2 size={16} />{" "}
+                {loading ? "Submitting..." : "Register Now"}
               </button>
             </div>
             {step2Error && (

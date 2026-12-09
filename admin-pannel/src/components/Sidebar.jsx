@@ -1,3 +1,4 @@
+import { useState } from "react";
 import { NavLink } from "react-router-dom";
 import {
   LayoutDashboard,
@@ -8,6 +9,11 @@ import {
   Mail,
   LogOut,
   X,
+  ClipboardList,
+  ChevronDown,
+  Users,
+  UserPlus,
+  GraduationCap,
 } from "lucide-react";
 
 import { useAuth } from "../context/AuthContext";
@@ -46,8 +52,27 @@ const menuItems = [
   },
 ];
 
+const registrationSubItems = [
+  {
+    name: "LAA Members",
+    path: "/registrations/laa-members",
+    icon: Users,
+  },
+  {
+    name: "Non-LAA Members",
+    path: "/registrations/non-laa-members",
+    icon: UserPlus,
+  },
+  {
+    name: "Students",
+    path: "/registrations/students",
+    icon: GraduationCap,
+  },
+];
+
 const Sidebar = ({ isCollapsed = false, isOpen = false, onClose }) => {
   const { logout } = useAuth();
+  const [regOpen, setRegOpen] = useState(true);
 
   return (
     <>
@@ -165,6 +190,64 @@ const Sidebar = ({ isCollapsed = false, isOpen = false, onClose }) => {
                 </NavLink>
               );
             })}
+
+            {/* Registrations Parent & 3 Child Routes */}
+            <div>
+              <button
+                type="button"
+                onClick={() => setRegOpen((prev) => !prev)}
+                title="Registrations"
+                className={`flex items-center w-full rounded-xl transition-all cursor-pointer ${
+                  isCollapsed
+                    ? "lg:justify-center lg:w-11 lg:h-11 lg:mx-auto lg:p-0 px-3.5 py-3 gap-3"
+                    : "justify-between px-4 py-3"
+                } text-neutral-300 hover:bg-neutral-900 hover:text-white text-[15px] font-semibold tracking-wide`}
+              >
+                <span className="flex items-center gap-3.5">
+                  <ClipboardList size={21} className="shrink-0" />
+                  <span
+                    className={`whitespace-nowrap transition-all duration-300 ${
+                      isCollapsed ? "lg:hidden" : "inline"
+                    }`}
+                  >
+                    Registrations
+                  </span>
+                </span>
+                {!isCollapsed && (
+                  <ChevronDown
+                    size={16}
+                    className={`shrink-0 transition-transform duration-200 ${
+                      regOpen ? "rotate-180" : ""
+                    }`}
+                  />
+                )}
+              </button>
+
+              {regOpen && !isCollapsed && (
+                <div className="mt-1.5 ml-4 pl-3 border-l border-neutral-800 space-y-1">
+                  {registrationSubItems.map((sub) => {
+                    const SubIcon = sub.icon;
+                    return (
+                      <NavLink
+                        key={sub.path}
+                        to={sub.path}
+                        onClick={onClose}
+                        className={({ isActive }) =>
+                          `flex items-center gap-2.5 px-3 py-2 rounded-lg text-sm font-medium transition-all ${
+                            isActive
+                              ? "bg-red-600 text-white shadow-md shadow-red-600/30"
+                              : "text-neutral-400 hover:bg-neutral-900 hover:text-white"
+                          }`
+                        }
+                      >
+                        <SubIcon size={16} className="shrink-0" />
+                        <span className="whitespace-nowrap">{sub.name}</span>
+                      </NavLink>
+                    );
+                  })}
+                </div>
+              )}
+            </div>
           </div>
 
         </nav>

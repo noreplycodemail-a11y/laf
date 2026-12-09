@@ -1,7 +1,101 @@
 import React from "react";
+import { CheckCircle2 } from "lucide-react";
 import RegistrationDetails from "../components/registrations/RegistrationDetails";
 import RegistrationForm from "../components/registrations/RegistrationForm";
 
+/* ==================== INLINE: Inclusions ==================== */
+const Inclusions = () => {
+  const inclusions = [
+    "Entry to festival arena on all 3 days",
+    "Hotel stay on double-sharing basis (HOTEL DAMSON PLUM, HOTEL HILTON or equivalent)",
+    "Breakfast at hotel & Lunch/Tea on all 3 days at venue",
+    "Passes for Gala Dinner on 23rd Jan 2027",
+    "Early check-in subject to availability",
+    "Hotel accommodation on first-come, first-serve basis",
+  ];
+
+  return (
+    <div className="h-full">
+      <div className="overflow-hidden rounded-xl border border-gray-200 bg-white shadow-sm h-full">
+        <div className="bg-[#2a2a2a] px-4 py-2.5">
+          <h3 className="text-sm font-bold text-white uppercase tracking-wide">
+            Inclusions
+          </h3>
+        </div>
+        <div className="p-4">
+          <ul className="space-y-2.5">
+            {inclusions.map((item, idx) => (
+              <li
+                key={idx}
+                className="flex items-start gap-2.5 text-sm text-gray-700 leading-snug"
+              >
+                <CheckCircle2
+                  size={16}
+                  className="mt-0.5 shrink-0 text-amber-600"
+                />
+                <span>{item}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </div>
+    </div>
+  );
+};
+
+/* ==================== INLINE: Bank Details ==================== */
+const BankDetails = () => {
+  return (
+    <div className="h-full">
+      <div className="overflow-hidden rounded-xl border border-gray-200 bg-white shadow-sm h-full">
+        <div className="bg-[#2a2a2a] px-4 py-2.5">
+          <h3 className="text-sm font-bold text-white uppercase tracking-wide">
+            Bank Details
+          </h3>
+        </div>
+
+        <div className="p-4 space-y-2">
+          <p className="text-sm text-gray-700">
+            <span className="font-semibold text-gray-900">Account Name:</span>{" "}
+            Lucknow Architects Association
+          </p>
+          <p className="text-sm text-gray-700">
+            <span className="font-semibold text-gray-900">Account Number:</span>{" "}
+            <span className="font-mono">06871011001027</span>
+          </p>
+          <p className="text-sm text-gray-700">
+            <span className="font-semibold text-gray-900">
+              RTGS/NEFT IFSC Code:
+            </span>{" "}
+            <span className="font-mono">PUNB0068710</span>
+          </p>
+        </div>
+
+        <div className="border-t border-gray-200 px-4 py-3">
+          <h4 className="text-xs font-bold text-gray-700 uppercase tracking-wide mb-2">
+            For Queries, Contact
+          </h4>
+          <div className="space-y-1.5">
+            <p className="text-sm text-gray-700">
+              Rashi Agarwal —{" "}
+              <span className="font-semibold">+91 9935508749</span>
+            </p>
+            <p className="text-sm text-gray-700">
+              Devesh Mani Tripathi —{" "}
+              <span className="font-semibold">+91 9335210024</span>
+            </p>
+            <p className="text-sm text-gray-700">
+              Ashutosh Verma —{" "}
+              <span className="font-semibold">+91 9415106890</span>
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+};
+
+/* ==================== MAIN ==================== */
 const Registration = () => {
   const isEarlyBird = new Date() <= new Date("2026-12-20T23:59:59");
 
@@ -32,7 +126,6 @@ const Registration = () => {
               )}
             </p>
           </div>
-          {/* Back to Home — right corner */}
           <a
             href="/"
             className="absolute top-4 right-4 text-sm text-[#ff6b4a] hover:text-white underline transition-colors"
@@ -41,13 +134,23 @@ const Registration = () => {
           </a>
         </div>
 
-        {/* 70:30 split */}
-        <div className="grid grid-cols-1 lg:grid-cols-10 gap-6">
+        {/* MAIN: Details + Form (70:30) */}
+        <div className="grid grid-cols-1 lg:grid-cols-10 gap-6 mb-6 items-center">
           <div className="lg:col-span-7">
             <RegistrationDetails />
           </div>
           <div className="lg:col-span-3">
             <RegistrationForm />
+          </div>
+        </div>
+
+        {/* BOTTOM: Inclusions + BankDetails (70:30) */}
+        <div className="grid grid-cols-1 lg:grid-cols-10 gap-6">
+          <div className="lg:col-span-7">
+            <Inclusions />
+          </div>
+          <div className="lg:col-span-3">
+            <BankDetails />
           </div>
         </div>
       </div>

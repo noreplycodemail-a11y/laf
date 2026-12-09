@@ -1,0 +1,85 @@
+// Backend must always recompute price — never trust frontend
+
+export const pricingTable = {
+  registration: {
+    laa_members: { early: 0, late: 500 },
+    supporting_organisation: { early: 2000, late: 3000 },
+    other_architects: { early: 3000, late: 4000 },
+    students: { early: 0, late: 200 },
+  },
+  registration_plus_stay: {
+    govt_sponsored_architects: {
+      package_a: { early: 10000, late: 12000 },
+      package_b: { early: 10000, late: 12000 },
+      package_c: { early: 17500, late: 20000 },
+    },
+    architects: {
+      package_a: { early: 3000, late: 4000 },
+      package_b: { early: 3000, late: 4000 },
+      package_c: { early: 5500, late: 6500 },
+    },
+    accompanying_partner_spouse: {
+      package_a: { early: 3500, late: 4500 },
+      package_b: { early: 3500, late: 4500 },
+      package_c: { early: 6000, late: 7000 },
+    },
+    accompanying_child_under_10: {
+      package_a: { early: 2000, late: 2000 },
+      package_b: { early: 2000, late: 2000 },
+      package_c: { early: 3000, late: 3000 },
+    },
+    accompanying_child_over_10: {
+      package_a: { early: 3000, late: 3000 },
+      package_b: { early: 3000, late: 3000 },
+      package_c: { early: 4500, late: 4500 },
+    },
+  },
+};
+
+/**
+ * Returns price (number) or null if combination invalid
+ */
+export function calculatePrice({
+  registration_type,
+  membership_type,
+  non_laa_sub_type,
+  stay_category,
+  package: pkg,
+  pricing_type, // "early_bird" | "standard"
+}) {
+  if (!registration_type || !pricing_type) return null;
+  const tier = pricing_type === "early_bird" ? "early" : "late";
+
+  if (registration_type === "registration") {
+    if (!membership_type) return null;
+    const key =
+      membership_type === "non_laa_members"
+        ? non_laa_sub_type
+        : membership_type;
+    const entry = pricingTable.registration[key];
+    if (!entry) return null;
+    return entry[tier];
+  }
+
+  if (registration_type === "registration_plus_stay") {
+    if (!stay_category || !pkg) return null;
+    const entry =
+      pricingTable.registration_plus_stay[stay_category]?.[pkg];
+    if (!entry) return null;
+    return entry[tier];
+  }
+
+  return null;
+}
+
+/**
+ * Decide early_bird / standard / closed based on today
+ */
+export function resolvePricingTier(now = new Date()) {
+  const EARLY_BIRD_END = new Date("2026-12-20T23:59:59");
+  const CLOSE_DATE = new Date("2027-01-10T23:59:59");
+
+  if (now > CLOSE_DATE) return { closed: true, tier: null };
+  if (now <= EARLY_BIRD_END) return { closed: false, tier: "early_bird" };
+  return { closed: false, tier: "standard" };
+}

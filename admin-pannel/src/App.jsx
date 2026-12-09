@@ -17,6 +17,10 @@ import Engineers from "./pages/Engineers";
 import Exhibitors from "./pages/Exhibitors";
 import Payments from "./pages/Payments";
 import Contact from "./pages/Contact";
+import LaaMembers from "./pages/LaaMembers";
+import NonLaaMembers from "./pages/NonLaaMembers";
+import Students from "./pages/Students";
+import RegistrationDetailsPage from "./pages/RegistrationDetailsPage";
 
 const ComingSoon = ({ title }) => {
   return (
@@ -85,6 +89,26 @@ const App = () => {
               <Route
                 path="/contact"
                 element={<Contact />}
+              />
+
+              <Route
+                path="/registrations/laa-members"
+                element={<LaaMembers />}
+              />
+
+              <Route
+                path="/registrations/non-laa-members"
+                element={<NonLaaMembers />}
+              />
+
+              <Route
+                path="/registrations/students"
+                element={<Students />}
+              />
+
+              <Route
+                path="/registrations/:id"
+                element={<RegistrationDetailsPage />}
               />
 
               <Route

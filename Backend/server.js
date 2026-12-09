@@ -11,6 +11,7 @@ import adminRoutes from "./routes/adminRoutes.js";
 import dashboardRoutes from "./routes/dashboardRoutes.js";
 import paymentRoutes from "./routes/paymentRoutes.js";
 import contactRoutes from "./routes/contactRoutes.js";
+import registrationRoutes from "./routes/registration.routes.js";
 
 dotenv.config();
 
@@ -57,6 +58,7 @@ app.get("/", (req, res) => {
 app.use("/api/architects", architectRoutes);
 app.use("/api/engineers", engineerRoutes);
 app.use("/api/exhibitors", exhibitorRoutes);
+app.use("/api/registrations", registrationRoutes);
 
 // Payment Route
 app.use("/api/payments", paymentRoutes);
