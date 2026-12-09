@@ -1,6 +1,13 @@
 import React, { useState, useMemo } from "react";
-import { Upload, X, CheckCircle2, AlertCircle, ChevronRight, ChevronLeft } from "lucide-react";
-import Laf_qr from "../../assets/images/laaf_qr.jpeg"
+import {
+  Upload,
+  X,
+  CheckCircle2,
+  AlertCircle,
+  ChevronRight,
+  ChevronLeft,
+} from "lucide-react";
+import Laf_qr from "../../assets/images/laaf_qr.jpeg";
 
 /* ==================== PRICING ==================== */
 const pricingTable = {
@@ -11,25 +18,30 @@ const pricingTable = {
     students: { early: 0, late: 200 },
   },
   registration_plus_stay: {
-    architects: {
-      package_a: { early: 3000, late: 4000 },
-      package_b: { early: 3000, late: 4000 },
-      package_c: { early: 5000, late: 6000 },
-    },
-    engineer_other_industry_professionals: {
+    govt_sponsored_architects: {
       package_a: { early: 10000, late: 12000 },
       package_b: { early: 10000, late: 12000 },
       package_c: { early: 17500, late: 20000 },
     },
+    architects: {
+      package_a: { early: 3000, late: 4000 },
+      package_b: { early: 3000, late: 4000 },
+      package_c: { early: 5500, late: 6500 },
+    },
     accompanying_partner_spouse: {
       package_a: { early: 3500, late: 4500 },
       package_b: { early: 3500, late: 4500 },
-      package_c: { early: 5500, late: 6500 },
+      package_c: { early: 6000, late: 7000 },
     },
-    accompanying_child: {
-      package_a: { early: 1500, late: 1500 },
-      package_b: { early: 1500, late: 1500 },
-      package_c: { early: 2500, late: 2500 },
+    accompanying_child_under_10: {
+      package_a: { early: 2000, late: 2000 },
+      package_b: { early: 2000, late: 2000 },
+      package_c: { early: 3000, late: 3000 },
+    },
+    accompanying_child_over_10: {
+      package_a: { early: 3000, late: 3000 },
+      package_b: { early: 3000, late: 3000 },
+      package_c: { early: 4500, late: 4500 },
     },
   },
 };
@@ -38,7 +50,7 @@ const EARLY_BIRD_END = new Date("2026-12-20T23:59:59");
 const isEarlyBird = () => new Date() <= EARLY_BIRD_END;
 
 /* ==================== FIELD WRAPPER ==================== */
-const Field = ({ label, required, children, error }) => (
+const Field = ({ label, required, children }) => (
   <div className="flex flex-col gap-1">
     {label && (
       <label className="text-xs font-semibold text-gray-700">
@@ -46,11 +58,6 @@ const Field = ({ label, required, children, error }) => (
       </label>
     )}
     {children}
-    {error && (
-      <span className="text-[10px] text-red-500 flex items-center gap-1">
-        <AlertCircle size={10} /> {error}
-      </span>
-    )}
   </div>
 );
 
@@ -98,19 +105,25 @@ const RegistrationForm = () => {
   const [step, setStep] = useState(1);
   const [banner, setBanner] = useState(null);
   const [formData, setFormData] = useState({
-    photograph: null,
-    name: "",
+    // Common
+    title: "",
+    full_name: "",
     email: "",
     phone: "",
-    residential_address: "",
-    registration_type: "",
-    category: "",
-    non_laa_sub_type: "",
+    firm_name_and_address: "",
     coa_number: "",
-    coa_file: null,
+    // Conditional
+    registration_type: "",
+    membership_type: "",
+    non_laa_sub_type: "",
+    proposer_laa_name: "",
+    laa_membership_no: "",
+    coa_certificate: null,
     stay_category: "",
     package: "",
+    // Declaration
     declaration: false,
+    // Step 2
     utr_number: "",
     payment_date: "",
     bank_name: "",
@@ -123,15 +136,14 @@ const RegistrationForm = () => {
     setFormData((prev) => ({ ...prev, [field]: value }));
   };
 
-  /* ---------- Pricing key ---------- */
   const pricingKey = useMemo(() => {
-    if (formData.category === "non_laa_members") return formData.non_laa_sub_type;
-    if (formData.category === "laa_members") return "laa_members";
-    if (formData.category === "students") return "students";
+    if (formData.membership_type === "non_laa_members")
+      return formData.non_laa_sub_type;
+    if (formData.membership_type === "laa_members") return "laa_members";
+    if (formData.membership_type === "students") return "students";
     return "";
-  }, [formData.category, formData.non_laa_sub_type]);
+  }, [formData.membership_type, formData.non_laa_sub_type]);
 
-  /* ---------- Price ---------- */
   const price = useMemo(() => {
     if (formData.registration_type === "registration") {
       if (!pricingKey) return 0;
@@ -149,42 +161,54 @@ const RegistrationForm = () => {
       return isEarlyBird() ? e.early : e.late;
     }
     return 0;
-  }, [formData.registration_type, pricingKey, formData.stay_category, formData.package]);
+  }, [
+    formData.registration_type,
+    pricingKey,
+    formData.stay_category,
+    formData.package,
+  ]);
 
   const isPriceComputed = useMemo(() => {
     if (formData.registration_type === "registration") return !!pricingKey;
     if (formData.registration_type === "registration_plus_stay")
       return !!(formData.stay_category && formData.package);
     return false;
-  }, [formData.registration_type, pricingKey, formData.stay_category, formData.package]);
+  }, [
+    formData.registration_type,
+    pricingKey,
+    formData.stay_category,
+    formData.package,
+  ]);
 
   const isFree = isPriceComputed && price === 0;
 
-  /* ---------- Step 1 Validation ---------- */
   const step1Error = useMemo(() => {
-    if (!formData.photograph) return "Photograph is required";
-    if (!formData.name.trim()) return "Full Name is required";
+    if (!formData.title) return "Title is required";
+    if (!formData.full_name.trim()) return "Full Name is required";
     if (!formData.email.trim()) return "Email is required";
     if (!/^\S+@\S+\.\S+$/.test(formData.email)) return "Invalid email";
     if (!formData.phone.trim()) return "Phone is required";
-    if (!formData.residential_address.trim()) return "Address is required";
     if (!formData.registration_type) return "Select registration type";
-    if (!formData.category) return "Select category";
-    if (formData.category === "non_laa_members" && !formData.non_laa_sub_type)
+    if (!formData.membership_type) return "Select membership type";
+    if (
+      formData.membership_type === "non_laa_members" &&
+      !formData.non_laa_sub_type
+    )
       return "Select non-LAA sub-category";
-    if (formData.category === "laa_members") {
-      if (!formData.coa_number.trim()) return "COA Number is required";
-      if (!formData.coa_file) return "COA Certificate is required";
+    if (formData.membership_type === "laa_members") {
+      if (!formData.proposer_laa_name.trim())
+        return "Proposer LAA Member Name is required";
+      if (!formData.laa_membership_no.trim())
+        return "LAA Membership No is required";
     }
     if (formData.registration_type === "registration_plus_stay") {
-      if (!formData.stay_category) return "Select stay category";
+      if (!formData.stay_category) return "Select outstation category";
       if (!formData.package) return "Select package";
     }
     if (!formData.declaration) return "Accept the declaration";
     return null;
   }, [formData]);
 
-  /* ---------- Step 2 Validation ---------- */
   const step2Error = useMemo(() => {
     if (!formData.utr_number.trim()) return "UTR number is required";
     if (!formData.payment_date) return "Payment date is required";
@@ -194,7 +218,6 @@ const RegistrationForm = () => {
     return null;
   }, [formData]);
 
-  /* ---------- Handlers ---------- */
   const handleNext = () => {
     if (step1Error) {
       setBanner({ type: "error", message: step1Error });
@@ -211,7 +234,10 @@ const RegistrationForm = () => {
         return;
       }
       console.log("FREE SUBMIT:", { ...formData, price });
-      setBanner({ type: "success", message: "Registered successfully! (Free entry)" });
+      setBanner({
+        type: "success",
+        message: "Registered successfully! (Free entry)",
+      });
       return;
     }
     if (step2Error) {
@@ -222,7 +248,6 @@ const RegistrationForm = () => {
     setBanner({ type: "success", message: "Registered successfully!" });
   };
 
-  /* ==================== RENDER ==================== */
   return (
     <div className="border border-gray-200 rounded-xl shadow-sm bg-white overflow-hidden">
       {/* Step nav */}
@@ -248,7 +273,6 @@ const RegistrationForm = () => {
       </div>
 
       <div className="p-5">
-        {/* Top banner (error / success) */}
         {banner && (
           <div
             className={`mb-4 flex items-start gap-2 px-3 py-2 rounded-md text-xs font-medium ${
@@ -266,22 +290,30 @@ const RegistrationForm = () => {
           </div>
         )}
 
+        {/* ============ STEP 1 ============ */}
         {step === 1 && (
           <div className="space-y-3">
-            <Field label="Upload Your Photo" required>
-              <FileInput
-                label="Photo"
-                file={formData.photograph}
-                onChange={(f) => set("photograph", f)}
-                accept="image/*"
-              />
+            {/* COMMON */}
+            <Field label="Title" required>
+              <select
+                value={formData.title}
+                onChange={(e) => set("title", e.target.value)}
+                className={inputCls}
+              >
+                <option value="">Select Title</option>
+                <option value="Ar.">Ar.</option>
+                <option value="Prof.">Prof.</option>
+                <option value="Dr.">Dr.</option>
+                <option value="Mr.">Mr.</option>
+                <option value="Mrs.">Mrs.</option>
+              </select>
             </Field>
 
             <Field label="Full Name" required>
               <input
                 type="text"
-                value={formData.name}
-                onChange={(e) => set("name", e.target.value)}
+                value={formData.full_name}
+                onChange={(e) => set("full_name", e.target.value)}
                 className={inputCls}
                 placeholder="Enter your full name"
               />
@@ -304,16 +336,28 @@ const RegistrationForm = () => {
                 placeholder="Enter your phone number"
               />
             </Field>
-            <Field label="Residential Address" required>
+
+            <Field label="Firm Name & Office Address">
               <textarea
-                value={formData.residential_address}
-                onChange={(e) => set("residential_address", e.target.value)}
+                value={formData.firm_name_and_address}
+                onChange={(e) => set("firm_name_and_address", e.target.value)}
                 className={inputCls}
                 rows={2}
-                placeholder="Enter your address"
+                placeholder="Enter firm name and office address (optional)"
               />
             </Field>
 
+            <Field label="COA Number">
+              <input
+                type="text"
+                value={formData.coa_number}
+                onChange={(e) => set("coa_number", e.target.value)}
+                className={inputCls}
+                placeholder="Enter COA Number (optional)"
+              />
+            </Field>
+
+            {/* CONDITIONAL */}
             <Field label="Registration Type" required>
               <select
                 value={formData.registration_type}
@@ -326,120 +370,135 @@ const RegistrationForm = () => {
               >
                 <option value="">Select Registration Type</option>
                 <option value="registration">Registration Only</option>
-                <option value="registration_plus_stay">Registration + Stay</option>
+                <option value="registration_plus_stay">
+                  Registration + Stay
+                </option>
               </select>
             </Field>
 
-            {formData.registration_type && (
+            <Field label="Membership Type" required>
+              <select
+                value={formData.membership_type}
+                onChange={(e) => {
+                  set("membership_type", e.target.value);
+                  set("non_laa_sub_type", "");
+                  set("proposer_laa_name", "");
+                  set("laa_membership_no", "");
+                  set("coa_certificate", null);
+                }}
+                className={inputCls}
+              >
+                <option value="">Select Membership Type</option>
+                <option value="laa_members">LAA Members</option>
+                <option value="non_laa_members">Non-LAA Members</option>
+                <option value="students">Students</option>
+              </select>
+            </Field>
+
+            {formData.membership_type === "non_laa_members" && (
+              <Field label="Non-LAA Type" required>
+                <select
+                  value={formData.non_laa_sub_type}
+                  onChange={(e) => set("non_laa_sub_type", e.target.value)}
+                  className={inputCls}
+                >
+                  <option value="">Select Sub-Category</option>
+                  <option value="supporting_organisation">
+                    Supporting Organisation
+                  </option>
+                  <option value="other_architects">Other Architects</option>
+                </select>
+              </Field>
+            )}
+
+            {formData.membership_type === "laa_members" && (
               <>
-                <Field label="Category" required>
+                <Field label="Proposer LAA Member Name" required>
+                  <input
+                    type="text"
+                    value={formData.proposer_laa_name}
+                    onChange={(e) =>
+                      set("proposer_laa_name", e.target.value)
+                    }
+                    className={inputCls}
+                    placeholder="Enter proposer LAA member name"
+                  />
+                </Field>
+                <Field label="LAA Membership No" required>
+                  <input
+                    type="text"
+                    value={formData.laa_membership_no}
+                    onChange={(e) => set("laa_membership_no", e.target.value)}
+                    className={inputCls}
+                    placeholder="Enter LAA Membership No"
+                  />
+                </Field>
+                <Field label="COA Certificate">
+                  <FileInput
+                    label="COA Certificate"
+                    file={formData.coa_certificate}
+                    onChange={(f) => set("coa_certificate", f)}
+                    accept="image/*,application/pdf"
+                  />
+                </Field>
+              </>
+            )}
+
+            {formData.registration_type === "registration_plus_stay" && (
+              <>
+                <Field label="Package for Outstation Architects" required>
                   <select
-                    value={formData.category}
-                    onChange={(e) => {
-                      set("category", e.target.value);
-                      set("non_laa_sub_type", "");
-                      set("coa_number", "");
-                      set("coa_file", null);
-                    }}
+                    value={formData.stay_category}
+                    onChange={(e) => set("stay_category", e.target.value)}
                     className={inputCls}
                   >
                     <option value="">Select Category</option>
-                    <option value="laa_members">LAA Members</option>
-                    <option value="non_laa_members">Non-LAA Members</option>
-                    <option value="students">Students</option>
+                    <option value="govt_sponsored_architects">
+                      Govt. Sponsored Architects
+                    </option>
+                    <option value="architects">Architects</option>
+                    <option value="accompanying_partner_spouse">
+                      Accompanying Partner / Spouse
+                    </option>
+                    <option value="accompanying_child_under_10">
+                      Accompanying Child (under 10 yrs)
+                    </option>
+                    <option value="accompanying_child_over_10">
+                      Accompanying Child (over 10 yrs)
+                    </option>
                   </select>
                 </Field>
-
-                {formData.category === "non_laa_members" && (
-                  <Field label="Non-LAA Type" required>
-                    <select
-                      value={formData.non_laa_sub_type}
-                      onChange={(e) => set("non_laa_sub_type", e.target.value)}
-                      className={inputCls}
-                    >
-                      <option value="">Select Sub-Category</option>
-                      <option value="supporting_organisation">
-                        Supporting Organisation
-                      </option>
-                      <option value="other_architects">Other Architects</option>
-                    </select>
-                  </Field>
-                )}
-
-                {formData.category === "laa_members" && (
-                  <>
-                    <Field label="COA Number" required>
-                      <input
-                        type="text"
-                        value={formData.coa_number}
-                        onChange={(e) => set("coa_number", e.target.value)}
-                        className={inputCls}
-                        placeholder="Enter COA Number"
-                      />
-                    </Field>
-                    <Field label="COA Certificate" required>
-                      <FileInput
-                        label="COA Certificate"
-                        file={formData.coa_file}
-                        onChange={(f) => set("coa_file", f)}
-                        accept="image/*,application/pdf"
-                      />
-                    </Field>
-                  </>
-                )}
-
-                {formData.registration_type === "registration_plus_stay" && (
-                  <>
-                    <Field label="Stay Category" required>
-                      <select
-                        value={formData.stay_category}
-                        onChange={(e) => set("stay_category", e.target.value)}
-                        className={inputCls}
-                      >
-                        <option value="">Select Stay Category</option>
-                        <option value="architects">Architects</option>
-                        <option value="engineer_other_industry_professionals">
-                          Engineer / Other Industry Professionals
-                        </option>
-                        <option value="accompanying_partner_spouse">
-                          Accompanying Partner / Spouse
-                        </option>
-                        <option value="accompanying_child">
-                          Accompanying Child (Under 12 yrs)
-                        </option>
-                      </select>
-                    </Field>
-                    <Field label="Package" required>
-                      <select
-                        value={formData.package}
-                        onChange={(e) => set("package", e.target.value)}
-                        className={inputCls}
-                      >
-                        <option value="">Select Package</option>
-                        <option value="package_a">Package A (20th Jan)</option>
-                        <option value="package_b">Package B (21st Jan)</option>
-                        <option value="package_c">Package C (20th–23rd Jan)</option>
-                      </select>
-                    </Field>
-                  </>
-                )}
-
-                <Field label="Amount">
-                  <div
-                    className={`px-3 py-2 rounded-md font-bold text-lg ${
-                      isFree
-                        ? "bg-green-50 text-green-700 border border-green-200"
-                        : "bg-blue-50 text-blue-700 border border-blue-200"
-                    }`}
+                <Field label="Package" required>
+                  <select
+                    value={formData.package}
+                    onChange={(e) => set("package", e.target.value)}
+                    className={inputCls}
                   >
-                    {!isPriceComputed
-                      ? "— Select all options to see price —"
-                      : isFree
-                      ? "FREE (Early Bird Offer)"
-                      : `₹ ${price.toLocaleString("en-IN")}`}
-                  </div>
+                    <option value="">Select Package</option>
+                    <option value="package_a">Package A (20th Jan)</option>
+                    <option value="package_b">Package B (21st Jan)</option>
+                    <option value="package_c">
+                      Package C (20th–23rd Jan)
+                    </option>
+                  </select>
                 </Field>
               </>
+            )}
+
+            {isPriceComputed && (
+              <Field label="Amount">
+                <div
+                  className={`px-3 py-2 rounded-md font-bold text-lg ${
+                    isFree
+                      ? "bg-green-50 text-green-700 border border-green-200"
+                      : "bg-blue-50 text-blue-700 border border-blue-200"
+                  }`}
+                >
+                  {isFree
+                    ? "FREE (Early Bird Offer)"
+                    : `₹ ${price.toLocaleString("en-IN")}`}
+                </div>
+              </Field>
             )}
 
             <div className="flex items-start gap-2 pt-2">
@@ -488,6 +547,7 @@ const RegistrationForm = () => {
           </div>
         )}
 
+        {/* ============ STEP 2 ============ */}
         {step === 2 && (
           <div className="space-y-3">
             <h3 className="text-center font-bold text-gray-800 text-base">

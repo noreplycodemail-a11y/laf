@@ -54,6 +54,7 @@ const AppRoutes = () => {
         <Route path="/bouquet-of-opportunities" element={<OpportunitiesPage />} />
         {/* <Route path="/register" element={<RegistrationPage />} /> */}
         <Route path="/register" element={<Registration />} />
+        <Route path="/register-page" element={<RegistrationPage />} />
         {/* <Route path="*" element={<NotFound/>} /> */}
       </Routes>
     </Suspense>
