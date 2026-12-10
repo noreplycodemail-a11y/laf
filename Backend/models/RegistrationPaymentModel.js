@@ -22,15 +22,15 @@ const registrationPaymentSchema = new Schema(
     },
 
     // Razorpay fields
-razorpay_order_id: {
-  type: String,
-  default: null,
-},
+    razorpay_order_id: {
+      type: String,
+      default: undefined,
+    },
 
-razorpay_payment_id: {
-  type: String,
-  default: null,
-},
+    razorpay_payment_id: {
+      type: String,
+      default: undefined,
+    },
 
 razorpay_signature: {
   type: String,
@@ -55,8 +55,20 @@ payment_method: {
 );
 
 registrationPaymentSchema.index({ registrationId: 1 });
-registrationPaymentSchema.index({ razorpay_order_id: 1 }, { unique: true, sparse: true });
-registrationPaymentSchema.index({ razorpay_payment_id: 1 }, { unique: true, sparse: true });
+registrationPaymentSchema.index(
+  { razorpay_order_id: 1 },
+  {
+    unique: true,
+    partialFilterExpression: { razorpay_order_id: { $type: "string" } },
+  }
+);
+registrationPaymentSchema.index(
+  { razorpay_payment_id: 1 },
+  {
+    unique: true,
+    partialFilterExpression: { razorpay_payment_id: { $type: "string" } },
+  }
+);
 registrationPaymentSchema.index({ createdAt: -1 });
 
 const RegistrationPaymentModel = mongoose.model(

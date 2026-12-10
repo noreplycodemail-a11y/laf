@@ -189,65 +189,149 @@ const h2 = (text) => `
 </h2>
 `;
 
-/* ==========================================
-   1. REGISTRATION SUCCESS
-========================================== */
-export const registrationSuccessEmail = (doc) => {
+const buildRegistrationDetails = (doc) => {
   const s1 = doc.step1 || {};
   const s2 = doc.step2 || {};
+  const isFree = s1.price == null || s1.price === 0;
 
   const rows = [
     ["Registration ID", String(doc._id).slice(-8).toUpperCase()],
-    ["Name", fullName(s1)],
+    ["Full Name", fullName(s1)],
     ["Email", s1.email],
     ["Phone", s1.phone],
-    ["Registration Type", LABELS[s1.registration_type] || s1.registration_type],
-    ["Membership Type", LABELS[s1.membership_type] || s1.membership_type],
   ];
-  if (s1.membership_type === "non_laa_members") {
+
+  if (s1.coa_number) rows.push(["COA Number", s1.coa_number]);
+  if (s1.firm_name_and_address) {
+    rows.push(["Firm Name & Address", s1.firm_name_and_address]);
+  }
+
+  rows.push([
+    "Registration Type",
+    LABELS[s1.registration_type] || s1.registration_type,
+  ]);
+  rows.push([
+    "Membership Type",
+    LABELS[s1.membership_type] || s1.membership_type,
+  ]);
+
+  if (s1.membership_type === "non_laa_members" && s1.non_laa_sub_type) {
     rows.push([
       "Sub-Category",
       LABELS[s1.non_laa_sub_type] || s1.non_laa_sub_type,
     ]);
   }
-  if (s1.registration_type === "registration_plus_stay") {
-    rows.push([
-      "Stay Category",
-      LABELS[s1.stay_category] || s1.stay_category,
-    ]);
-    rows.push(["Package", LABELS[s1.package] || s1.package]);
+
+  if (s1.membership_type === "laa_members") {
+    if (s1.proposer_laa_name) {
+      rows.push(["Proposer LAA Member", s1.proposer_laa_name]);
+    }
+    if (s1.laa_membership_no) {
+      rows.push(["LAA Membership No", s1.laa_membership_no]);
+    }
   }
+
+  if (s1.registration_type === "registration_plus_stay") {
+    if (s1.stay_category) {
+      rows.push(["Stay Category", LABELS[s1.stay_category] || s1.stay_category]);
+    }
+    if (s1.package) {
+      rows.push(["Package", LABELS[s1.package] || s1.package]);
+    }
+  }
+
   rows.push(["Pricing Tier", LABELS[s1.pricing_type] || s1.pricing_type]);
-  rows.push(["Amount", formatINR(s1.price)]);
-  if (s2.utr_number) rows.push(["UTR / Txn ID", s2.utr_number]);
+  rows.push(["Amount", isFree ? "Free" : formatINR(s1.price)]);
+  rows.push(["Payment Status", isFree ? "Free Entry" : "Paid"]);
+
+  if (!isFree && s2.txn_id) {
+    rows.push(["Transaction / Payment ID", s2.txn_id]);
+  }
+  if (!isFree && (s2.payment_date || doc.payment_status_actionAt)) {
+    rows.push([
+      "Payment Date",
+      formatDate(s2.payment_date || doc.payment_status_actionAt),
+    ]);
+  }
+  if (s2.utr_number) rows.push(["UTR / Cheque No", s2.utr_number]);
+  rows.push(["Registered On", formatDate(doc.createdAt || new Date())]);
+
+  const docs = [];
+  const coaUrl = s1.coa_certificate?.url || s1.coa_certificate?.public_url;
+  if (coaUrl) {
+    docs.push({
+      label: "COA Certificate",
+      name: s1.coa_certificate?.name || "View COA Certificate",
+      url: coaUrl,
+    });
+  }
+  const receiptUrl = s2.payment_receipt?.url || s2.payment_receipt?.public_url;
+  if (receiptUrl) {
+    docs.push({
+      label: "Payment Receipt",
+      name: s2.payment_receipt?.name || "View Payment Receipt",
+      url: receiptUrl,
+    });
+  }
+
+  return { rows, docs, isFree, s1 };
+};
+
+const documentsBox = (docs) =>
+  docs.length
+    ? `
+<div style="background-color:#f0fdf4;border:1px solid #bbf7d0;border-radius:10px;padding:14px 16px;margin:0 0 20px;">
+  <p style="margin:0 0 8px;color:#166534;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:0.5px;">
+    Uploaded Documents
+  </p>
+  ${docs
+    .map(
+      (d) => `
+    <p style="margin:0 0 6px;font-size:13px;color:${BRAND.ink};">
+      <strong>${esc(d.label)}:</strong>
+      <a href="${esc(d.url)}" target="_blank" rel="noreferrer" style="color:${BRAND.success};font-weight:600;text-decoration:underline;">
+        ${esc(d.name)}
+      </a>
+    </p>`
+    )
+    .join("")}
+</div>`
+    : "";
+
+/* ==========================================
+   1. REGISTRATION SUCCESSFUL (USER)
+========================================== */
+export const registrationSuccessEmail = (doc) => {
+  const { rows, docs, isFree, s1 } = buildRegistrationDetails(doc);
 
   return {
-    subject: "Registration Received — Lucknow Architecture Festival 2027",
+    subject: "Registration Successful — Lucknow Architecture Festival 2027",
     html: baseLayout({
-      preheader: `Hi ${fullName(s1)}, your registration has been received.`,
-      headerTitle: "Registration Received",
+      preheader: `Congratulations ${fullName(s1)}! Your registration for LAF 2027 is confirmed.`,
+      headerTitle: "Registration Successful ✓",
       headerSubtitle: "Lucknow Architecture Festival 2027",
-      headerColor: BRAND.primary,
+      headerColor: BRAND.success,
       body: `
-        ${h2(`Hello ${fullName(s1)},`)}
+        ${h2(`Congratulations, ${fullName(s1)}!`)}
         ${paragraph(
-          "Thank you for registering for the <strong>Lucknow Architecture Festival 2027</strong>. We have received your submission and our team will now verify your payment details."
+          isFree
+            ? "Your registration for the <strong>Lucknow Architecture Festival 2027</strong> is <strong>confirmed</strong>."
+            : "Your payment has been received and your registration for the <strong>Lucknow Architecture Festival 2027</strong> is <strong>successfully confirmed</strong>."
         )}
         ${infoTable(rows)}
+        ${documentsBox(docs)}
         ${paragraph(
-          "<strong>What happens next?</strong>",
+          "<strong>What's next?</strong>",
           BRAND.ink,
           13
         )}
         ${paragraph(
-          s1.price === 0
-            ? "Your registration is <strong>free</strong> under the Early Bird offer. Our team will review your application and update you shortly."
-            : "Our admin team will verify your payment within <strong>24–48 hours</strong>. Once verified, your application will move to the review stage.",
+          "Please keep this email for your records. You will receive event schedule updates and venue details closer to the festival.",
           BRAND.muted,
           13
         )}
         ${paragraph(
-          "If you have any questions, please reply to this email or contact us at the numbers listed on our website.",
+          "If you have any questions, please contact us at the helpline numbers listed on our website.",
           BRAND.muted,
           13
         )}
@@ -257,8 +341,36 @@ export const registrationSuccessEmail = (doc) => {
 };
 
 /* ==========================================
-   2. PAYMENT VERIFIED
+   2. NEW REGISTRATION NOTIFICATION (SENDER / ADMIN)
 ========================================== */
+export const newRegistrationAdminEmail = (doc) => {
+  const { rows, docs, isFree, s1 } = buildRegistrationDetails(doc);
+  const categoryLabel = LABELS[s1.membership_type] || s1.membership_type;
+  const regTypeLabel = LABELS[s1.registration_type] || s1.registration_type;
+
+  return {
+    subject: `New Registration: ${fullName(s1)} (${categoryLabel}) — LAF 2027`,
+    html: baseLayout({
+      preheader: `New ${isFree ? "free" : "paid"} registration from ${fullName(s1)} (${regTypeLabel}).`,
+      headerTitle: "New Registration Received ✓",
+      headerSubtitle: "Lucknow Architecture Festival 2027",
+      headerColor: BRAND.success,
+      body: `
+        ${h2(`New ${isFree ? "Free" : "Paid"} Registration`)}
+        ${paragraph(
+          `A new <strong>${esc(categoryLabel)}</strong> registration (<strong>${esc(regTypeLabel)}</strong>) has been successfully completed. Complete details are below:`
+        )}
+        ${infoTable(rows)}
+        ${documentsBox(docs)}
+      `,
+    }),
+  };
+};
+
+/* ==========================================
+   COMMENTED OUT TEMPLATES (Kept for future use)
+========================================== */
+/*
 export const paymentVerifiedEmail = (doc) => {
   const s1 = doc.step1 || {};
 
@@ -297,9 +409,6 @@ export const paymentVerifiedEmail = (doc) => {
   };
 };
 
-/* ==========================================
-   3. PAYMENT REJECTED
-========================================== */
 export const paymentRejectedEmail = (doc) => {
   const s1 = doc.step1 || {};
 
@@ -339,9 +448,6 @@ export const paymentRejectedEmail = (doc) => {
   };
 };
 
-/* ==========================================
-   4. APPLICATION APPROVED
-========================================== */
 export const applicationApprovedEmail = (doc) => {
   const s1 = doc.step1 || {};
 
@@ -385,9 +491,6 @@ export const applicationApprovedEmail = (doc) => {
   };
 };
 
-/* ==========================================
-   5. APPLICATION REJECTED
-========================================== */
 export const applicationRejectedEmail = (doc) => {
   const s1 = doc.step1 || {};
 
@@ -430,3 +533,4 @@ export const applicationRejectedEmail = (doc) => {
     }),
   };
 };
+*/

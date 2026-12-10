@@ -8,10 +8,11 @@ import {
 import { sendEmail } from "../utils/mailer.js";
 import {
   registrationSuccessEmail,
-  paymentVerifiedEmail,
-  paymentRejectedEmail,
-  applicationApprovedEmail,
-  applicationRejectedEmail,
+  newRegistrationAdminEmail,
+  // paymentVerifiedEmail,
+  // paymentRejectedEmail,
+  // applicationApprovedEmail,
+  // applicationRejectedEmail,
 } from "../utils/email-templates.js";
 
 import {
@@ -42,6 +43,27 @@ const uploadPublicFile = (file, folder = "laf/registrations") => {
 
 
 const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
+
+const sendRegistrationConfirmationEmails = (doc) => {
+  try {
+    const userMail = registrationSuccessEmail(doc);
+    if (doc?.step1?.email) {
+      sendEmail({ to: doc.step1.email, ...userMail });
+    }
+  } catch (mailErr) {
+    console.error("User registration email error:", mailErr);
+  }
+
+  try {
+    const senderRecipient = process.env.SMTP_USER || process.env.ADMIN_EMAIL;
+    if (senderRecipient) {
+      const adminMail = newRegistrationAdminEmail(doc);
+      sendEmail({ to: senderRecipient, ...adminMail });
+    }
+  } catch (mailErr) {
+    console.error("Sender registration notification email error:", mailErr);
+  }
+};
 
 /**
  * Atomically marks a Razorpay payment as paid and creates (or verifies)
@@ -150,12 +172,7 @@ const finalizePaidRegistration = async ({
     claimed.pending_registration = null;
     await claimed.save();
 
-    try {
-      const { subject, html } = paymentVerifiedEmail(registration);
-      sendEmail({ to: registration.step1.email, subject, html });
-    } catch (mailErr) {
-      console.error("Payment verified email error:", mailErr);
-    }
+    sendRegistrationConfirmationEmails(registration);
 
     return { status: 200, alreadyPaid: false, registration };
   } catch (err) {
@@ -406,12 +423,7 @@ export const createRegistration = async (req, res) => {
     if (price === 0) {
       const doc = await RegistrationModel.create(registrationPayload);
 
-      try {
-        const { subject, html } = registrationSuccessEmail(doc);
-        sendEmail({ to: doc.step1.email, subject, html });
-      } catch (mailErr) {
-        console.error("Registration email error:", mailErr);
-      }
+      sendRegistrationConfirmationEmails(doc);
 
       return res.status(201).json({
         success: true,
@@ -496,22 +508,39 @@ export const getAllRegistrations = async (req, res) => {
       registration_type,
       membership_type,
       non_laa_sub_type,
+      stay_category,
+      fee_type,
       pricing_type,
       from,
       to,
     } = req.query;
 
     const filter = {};
+    const andConditions = [];
 
     if (search && search.trim()) {
       const rx = new RegExp(search.trim(), "i");
-      filter.$or = [
-        { "step1.full_name": rx },
-        { "step1.email": rx },
-        { "step1.phone": rx },
-        { "step2.txn_id": rx },
-        { "step2.utr_number": rx },
-      ];
+      andConditions.push({
+        $or: [
+          { "step1.full_name": rx },
+          { "step1.email": rx },
+          { "step1.phone": rx },
+          { "step2.txn_id": rx },
+          { "step2.utr_number": rx },
+        ],
+      });
+    }
+
+    if (fee_type === "free") {
+      andConditions.push({
+        $or: [{ "step1.price": 0 }, { "step1.price": null }],
+      });
+    } else if (fee_type === "paid") {
+      filter["step1.price"] = { $gt: 0 };
+    }
+
+    if (andConditions.length > 0) {
+      filter.$and = andConditions;
     }
 
     if (payment_status !== undefined && payment_status !== "") {
@@ -524,6 +553,7 @@ export const getAllRegistrations = async (req, res) => {
     if (registration_type) filter["step1.registration_type"] = registration_type;
     if (membership_type) filter["step1.membership_type"] = membership_type;
     if (non_laa_sub_type) filter["step1.non_laa_sub_type"] = non_laa_sub_type;
+    if (stay_category) filter["step1.stay_category"] = stay_category;
     if (pricing_type) filter["step1.pricing_type"] = pricing_type;
 
     if (from || to) {
@@ -604,13 +634,13 @@ export const verifyPayment = async (req, res) => {
     doc.payment_rejection_reason = "";
     await doc.save();
 
-    // 🆕 Fire-and-forget email
-    try {
-      const { subject, html } = paymentVerifiedEmail(doc);
-      sendEmail({ to: doc.step1.email, subject, html });
-    } catch (mailErr) {
-      console.error("Payment verified email error:", mailErr);
-    }
+    // Commented out: manual payment verification email disabled
+    // try {
+    //   const { subject, html } = paymentVerifiedEmail(doc);
+    //   sendEmail({ to: doc.step1.email, subject, html });
+    // } catch (mailErr) {
+    //   console.error("Payment verified email error:", mailErr);
+    // }
 
     return res.status(200).json({
       success: true,
@@ -648,13 +678,13 @@ export const rejectPayment = async (req, res) => {
 
     await doc.save();
 
-    // 🆕 Fire-and-forget email
-    try {
-      const { subject, html } = paymentRejectedEmail(doc);
-      sendEmail({ to: doc.step1.email, subject, html });
-    } catch (mailErr) {
-      console.error("Payment rejected email error:", mailErr);
-    }
+    // Commented out: manual payment rejection email disabled
+    // try {
+    //   const { subject, html } = paymentRejectedEmail(doc);
+    //   sendEmail({ to: doc.step1.email, subject, html });
+    // } catch (mailErr) {
+    //   console.error("Payment rejected email error:", mailErr);
+    // }
 
     return res.status(200).json({
       success: true,
@@ -692,13 +722,13 @@ export const approveApplication = async (req, res) => {
       doc.rejection_reason = "";
       await doc.save();
 
-      // 🆕 Fire-and-forget email
-      try {
-        const { subject, html } = applicationApprovedEmail(doc);
-        sendEmail({ to: doc.step1.email, subject, html });
-      } catch (mailErr) {
-        console.error("Application approved email error:", mailErr);
-      }
+      // Commented out: manual application approval email disabled
+      // try {
+      //   const { subject, html } = applicationApprovedEmail(doc);
+      //   sendEmail({ to: doc.step1.email, subject, html });
+      // } catch (mailErr) {
+      //   console.error("Application approved email error:", mailErr);
+      // }
 
       return res.status(200).json({
         success: true,
@@ -731,13 +761,13 @@ export const approveApplication = async (req, res) => {
       doc.rejection_reason = rejection_reason;
       await doc.save();
 
-      // 🆕 Fire-and-forget email
-      try {
-        const { subject, html } = applicationRejectedEmail(doc);
-        sendEmail({ to: doc.step1.email, subject, html });
-      } catch (mailErr) {
-        console.error("Application rejected email error:", mailErr);
-      }
+      // Commented out: manual application rejection email disabled
+      // try {
+      //   const { subject, html } = applicationRejectedEmail(doc);
+      //   sendEmail({ to: doc.step1.email, subject, html });
+      // } catch (mailErr) {
+      //   console.error("Application rejected email error:", mailErr);
+      // }
 
       return res.status(200).json({
         success: true,

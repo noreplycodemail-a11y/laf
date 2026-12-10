@@ -5,6 +5,7 @@ import cors from "cors";
 import multer from "multer";
 
 import connectDB from "./config/db.js";
+import RegistrationPaymentModel from "./models/RegistrationPaymentModel.js";
 import architectRoutes from "./routes/architectRoutes.js";
 import engineerRoutes from "./routes/engineerRoutes.js";
 import exhibitorRoutes from "./routes/exhibitorRoutes.js";
@@ -111,6 +112,12 @@ const PORT = process.env.PORT || 5000;
 const startServer = async () => {
   try {
     await connectDB();
+
+    try {
+      await RegistrationPaymentModel.syncIndexes();
+    } catch (idxErr) {
+      console.warn("RegistrationPayment index sync warning:", idxErr.message);
+    }
 
     app.listen(PORT, () => {
       console.log(`Server running on port ${PORT}`);

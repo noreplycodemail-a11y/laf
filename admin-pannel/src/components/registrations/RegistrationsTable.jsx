@@ -65,6 +65,14 @@ const PACKAGE_LABELS = {
   package_c: "Pkg C",
 };
 
+const STAY_CATEGORY_LABELS = {
+  govt_sponsored_architects: "Govt. Sponsored Architects",
+  architects: "Architects",
+  accompanying_partner_spouse: "Accompanying Partner / Spouse",
+  accompanying_child_under_10: "Child (Under 10 yrs)",
+  accompanying_child_over_10: "Child (Over 10 yrs)",
+};
+
 const Badge = ({ text, cls = "bg-neutral-100 text-neutral-700 border-neutral-200" }) => (
   <span
     className={`inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold border whitespace-nowrap ${cls}`}
@@ -93,6 +101,8 @@ const RegistrationsTable = ({
   const [membershipFilter, setMembershipFilter] = useState("");
   const [subTypeFilter, setSubTypeFilter] = useState("");
   const [registrationTypeFilter, setRegistrationTypeFilter] = useState("");
+  const [stayCategoryFilter, setStayCategoryFilter] = useState("");
+  const [feeTypeFilter, setFeeTypeFilter] = useState("");
   const [pricingTypeFilter, setPricingTypeFilter] = useState("");
   const [fromDate, setFromDate] = useState("");
   const [toDate, setToDate] = useState("");
@@ -145,6 +155,8 @@ const RegistrationsTable = ({
 
         if (debouncedSearch) params.search = debouncedSearch;
         if (registrationTypeFilter) params.registration_type = registrationTypeFilter;
+        if (stayCategoryFilter) params.stay_category = stayCategoryFilter;
+        if (feeTypeFilter) params.fee_type = feeTypeFilter;
         if (pricingTypeFilter) params.pricing_type = pricingTypeFilter;
         if (fromDate) params.from = fromDate;
         if (toDate) params.to = toDate;
@@ -185,6 +197,8 @@ const RegistrationsTable = ({
     membershipFilter,
     subTypeFilter,
     registrationTypeFilter,
+    stayCategoryFilter,
+    feeTypeFilter,
     pricingTypeFilter,
     fromDate,
     toDate,
@@ -196,6 +210,8 @@ const RegistrationsTable = ({
     Boolean(membershipFilter) ||
     Boolean(subTypeFilter) ||
     Boolean(registrationTypeFilter) ||
+    Boolean(stayCategoryFilter) ||
+    Boolean(feeTypeFilter) ||
     Boolean(pricingTypeFilter) ||
     Boolean(fromDate) ||
     Boolean(toDate);
@@ -206,6 +222,8 @@ const RegistrationsTable = ({
     setMembershipFilter("");
     setSubTypeFilter("");
     setRegistrationTypeFilter("");
+    setStayCategoryFilter("");
+    setFeeTypeFilter("");
     setPricingTypeFilter("");
     setFromDate("");
     setToDate("");
@@ -305,6 +323,43 @@ const RegistrationsTable = ({
           </select>
 
           <select
+            value={stayCategoryFilter}
+            onChange={(e) => {
+              setStayCategoryFilter(e.target.value);
+              setCurrentPage(1);
+            }}
+            className="px-3 py-2.5 text-sm border border-neutral-200 rounded-xl bg-white focus:outline-none focus:ring-2 focus:ring-red-500/20 focus:border-red-500"
+          >
+            <option value="">All Stay Types</option>
+            <option value="govt_sponsored_architects">
+              Govt. Sponsored Architects
+            </option>
+            <option value="architects">Architects</option>
+            <option value="accompanying_partner_spouse">
+              Accompanying Partner / Spouse
+            </option>
+            <option value="accompanying_child_under_10">
+              Child (Under 10 yrs)
+            </option>
+            <option value="accompanying_child_over_10">
+              Child (Over 10 yrs)
+            </option>
+          </select>
+
+          <select
+            value={feeTypeFilter}
+            onChange={(e) => {
+              setFeeTypeFilter(e.target.value);
+              setCurrentPage(1);
+            }}
+            className="px-3 py-2.5 text-sm border border-neutral-200 rounded-xl bg-white focus:outline-none focus:ring-2 focus:ring-red-500/20 focus:border-red-500"
+          >
+            <option value="">All Fee Types (Paid / Free)</option>
+            <option value="paid">Paid</option>
+            <option value="free">Free</option>
+          </select>
+
+          <select
             value={pricingTypeFilter}
             onChange={(e) => {
               setPricingTypeFilter(e.target.value);
@@ -369,6 +424,7 @@ const RegistrationsTable = ({
                 <th className="py-3.5 px-4">Applicant</th>
                 <th className="py-3.5 px-4">Category / Tags</th>
                 <th className="py-3.5 px-4">Registration Type</th>
+                <th className="py-3.5 px-4">Stay Type</th>
                 <th className="py-3.5 px-4">Pricing Tier</th>
                 <th className="py-3.5 px-4">Amount</th>
                 <th className="py-3.5 px-4">Date</th>
@@ -379,13 +435,13 @@ const RegistrationsTable = ({
             <tbody className="divide-y divide-neutral-100 text-sm">
               {loading ? (
                 <tr>
-                  <td colSpan={7} className="py-12 text-center text-neutral-500">
+                  <td colSpan={8} className="py-12 text-center text-neutral-500">
                     Loading registrations...
                   </td>
                 </tr>
               ) : registrations.length === 0 ? (
                 <tr>
-                  <td colSpan={7} className="py-12 text-center text-neutral-500">
+                  <td colSpan={8} className="py-12 text-center text-neutral-500">
                     {emptyMessage}
                   </td>
                 </tr>
@@ -445,6 +501,21 @@ const RegistrationsTable = ({
                               />
                             )}
                         </div>
+                      </td>
+
+                      <td className="py-3.5 px-4">
+                        {s1.registration_type === "registration_plus_stay" &&
+                        s1.stay_category ? (
+                          <Badge
+                            text={
+                              STAY_CATEGORY_LABELS[s1.stay_category] ||
+                              s1.stay_category
+                            }
+                            cls="bg-violet-50 text-violet-700 border-violet-200"
+                          />
+                        ) : (
+                          <span className="text-xs text-neutral-400">—</span>
+                        )}
                       </td>
 
                       <td className="py-3.5 px-4">
