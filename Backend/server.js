@@ -1,5 +1,6 @@
 import express from "express";
 import dotenv from "dotenv";
+dotenv.config();
 import cors from "cors";
 import multer from "multer";
 
@@ -14,7 +15,6 @@ import paymentRoutes from "./routes/paymentRoutes.js";
 import contactRoutes from "./routes/contactRoutes.js";
 import registrationRoutes from "./routes/registration.routes.js";
 
-dotenv.config();
 
 const app = express();
 
@@ -32,7 +32,6 @@ const allowedOrigins = [
   "https://admin-laf.onrender.com/login",
   "https://admin-laf.onrender.com/",
   "https://admin-laf.onrender.com",
-  "https://render.com/",
 ];
 
 // CORS Configuration
@@ -45,7 +44,15 @@ app.use(
 );
 
 // Middlewares
-app.use(express.json());
+// Middlewares
+app.use(
+  express.json({
+    verify: (req, res, buf) => {
+      // 🔑 Save raw body for Razorpay webhook signature verification
+      req.rawBody = buf.toString("utf8");
+    },
+  })
+);
 app.use(express.urlencoded({ extended: true }));
 
 // Testing Route

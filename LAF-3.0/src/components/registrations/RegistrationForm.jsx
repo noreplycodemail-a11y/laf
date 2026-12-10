@@ -5,10 +5,12 @@ import {
   X,
   CheckCircle2,
   AlertCircle,
-  ChevronRight,
-  ChevronLeft,
+  Loader2,
 } from "lucide-react";
-import Laf_qr from "../../assets/images/laaf_qr.jpeg";
+import {
+  loadRazorpayScript,
+  openRazorpayCheckout,
+} from "../../utils/razorpay";
 
 /* ==================== PRICING ==================== */
 const pricingTable = {
@@ -50,7 +52,7 @@ const pricingTable = {
 const EARLY_BIRD_END = new Date("2026-12-20T23:59:59");
 const isEarlyBird = () => new Date() <= EARLY_BIRD_END;
 
-/* ==================== FIELD WRAPPER ==================== */
+/* ==================== FIELD ==================== */
 const Field = ({ label, required, children }) => (
   <div className="flex flex-col gap-1">
     {label && (
@@ -63,20 +65,20 @@ const Field = ({ label, required, children }) => (
 );
 
 const inputCls =
-  "w-full px-3 py-2 text-sm border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-[#a92200]/30 focus:border-[#a92200] bg-white";
+  "w-full px-3 py-2 text-sm border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-[#a92200]/30 focus:border-[#a92200] bg-white disabled:opacity-60";
 
 /* ==================== FILE INPUT ==================== */
-const FileInput = ({ label, file, onChange, accept = "image/*" }) => {
+const FileInput = ({ label, file, onChange, accept = "image/*", disabled }) => {
   const inputId = `file-${label.replace(/\s/g, "-")}`;
   return (
     <div>
-      <label htmlFor={inputId} className="block cursor-pointer">
+      <label htmlFor={inputId} className={`block ${disabled ? "pointer-events-none opacity-60" : "cursor-pointer"}`}>
         <div className="flex items-center gap-2 px-3 py-2 border border-dashed border-gray-300 rounded-md hover:border-[#a92200] hover:bg-red-50/30 transition-colors">
           <Upload size={14} className="text-[#a92200]" />
           <span className="flex-1 text-xs text-gray-600 truncate">
             {file?.name || `Choose ${label.toLowerCase()}...`}
           </span>
-          {file && (
+          {file && !disabled && (
             <button
               type="button"
               onClick={(e) => {
@@ -95,13 +97,14 @@ const FileInput = ({ label, file, onChange, accept = "image/*" }) => {
         type="file"
         accept={accept}
         className="hidden"
+        disabled={disabled}
         onChange={(e) => onChange(e.target.files?.[0] || null)}
       />
     </div>
   );
 };
 
-/* ==================== MAIN ==================== */
+/* ==================== INITIAL STATE ==================== */
 const initialFormData = {
   title: "",
   full_name: "",
@@ -118,20 +121,18 @@ const initialFormData = {
   stay_category: "",
   package: "",
   declaration: false,
-  utr_number: "",
-  payment_date: "",
-  bank_name: "",
-  txn_id: "",
-  payment_receipt: null,
 };
 
+/* ==================== MAIN ==================== */
 const RegistrationForm = () => {
-  const [step, setStep] = useState(1);
   const [banner, setBanner] = useState(null);
   const [loading, setLoading] = useState(false);
   const [formData, setFormData] = useState(initialFormData);
+  const [pendingPayment, setPendingPayment] = useState(null);
+  const [successData, setSuccessData] = useState(null);
 
   const set = (field, value) => {
+    if (loading) return;
     setBanner(null);
     setFormData((prev) => ({ ...prev, [field]: value }));
   };
@@ -182,7 +183,7 @@ const RegistrationForm = () => {
 
   const isFree = isPriceComputed && price === 0;
 
-  const step1Error = useMemo(() => {
+  const validationError = useMemo(() => {
     if (!formData.title) return "Title is required";
     if (!formData.full_name.trim()) return "Full Name is required";
     if (!formData.email.trim()) return "Email is required";
@@ -211,34 +212,126 @@ const RegistrationForm = () => {
     return null;
   }, [formData]);
 
-  const step2Error = useMemo(() => {
-    if (!formData.utr_number.trim()) return "UTR number is required";
-    if (!formData.payment_date) return "Payment date is required";
-    if (!formData.bank_name.trim()) return "Bank name is required";
-    if (!formData.txn_id.trim()) return "Transaction ID is required";
-    if (!formData.payment_receipt) return "Payment receipt is required";
-    return null;
-  }, [formData]);
+  /* ============ BUILD FORMDATA ============ */
+  const buildFormData = () => {
+    const step1Payload = {
+      title: formData.title,
+      full_name: formData.full_name.trim(),
+      email: formData.email.trim(),
+      phone: formData.phone.trim(),
+      firm_name_and_address: formData.firm_name_and_address.trim(),
+      coa_number: formData.coa_number.trim(),
+      registration_type: formData.registration_type,
+      membership_type: formData.membership_type,
+      non_laa_sub_type: formData.non_laa_sub_type,
+      proposer_laa_name: formData.proposer_laa_name.trim(),
+      laa_membership_no: formData.laa_membership_no.trim(),
+      stay_category: formData.stay_category,
+      package: formData.package,
+      declaration: formData.declaration,
+    };
 
-  const handleNext = () => {
-    if (step1Error) {
-      setBanner({ type: "error", message: step1Error });
-      return;
+    const fd = new FormData();
+    fd.append("step1", JSON.stringify(step1Payload));
+    if (formData.coa_certificate) {
+      fd.append("coa_certificate", formData.coa_certificate);
     }
-    setBanner(null);
-    setStep(2);
+    return fd;
   };
 
+  /* ============ OPEN RAZORPAY ============ */
+  const openRazorpayModal = (payment) => {
+    openRazorpayCheckout({
+      order: payment,
+      userInfo: {
+        name: formData.full_name,
+        email: formData.email,
+        contact: formData.phone,
+      },
+      onSuccess: async (response) => {
+        try {
+          setLoading(true);
+          const verifyRes = await fetch(
+            `${import.meta.env.VITE_API_URL}/registrations/verify-payment`,
+            {
+              method: "POST",
+              headers: { "Content-Type": "application/json" },
+              body: JSON.stringify({
+                registrationId: payment.registrationId,
+                razorpay_order_id: response.razorpay_order_id,
+                razorpay_payment_id: response.razorpay_payment_id,
+                razorpay_signature: response.razorpay_signature,
+              }),
+            }
+          );
+          const verifyData = await verifyRes.json();
+
+          if (verifyData.success) {
+            setSuccessData(verifyData.data);
+            setPendingPayment(null);
+            setFormData(initialFormData);
+            Swal.fire({
+              toast: true,
+              position: "top-end",
+              showConfirmButton: false,
+              timer: 3000,
+              timerProgressBar: true,
+              icon: "success",
+              title: "Payment successful!",
+            });
+          } else {
+            setBanner({
+              type: "error",
+              message: verifyData.message || "Payment verification failed.",
+            });
+          }
+        } catch (err) {
+          setBanner({
+            type: "error",
+            message: "Payment verification failed. Please contact support.",
+          });
+        } finally {
+          setLoading(false);
+        }
+      },
+      onFailure: (response) => {
+        setBanner({
+          type: "error",
+          message:
+            response?.error?.description ||
+            "Payment failed. Please try again.",
+        });
+      },
+      onDismiss: () => {
+        setBanner({
+          type: "warning",
+          message:
+            "Payment cancelled. Click 'Retry Payment' to complete your registration.",
+        });
+      },
+    });
+  };
+
+  /* ============ SUBMIT ============ */
   const handleSubmit = async () => {
     if (loading) return;
 
-    if (step1Error) {
-      setBanner({ type: "error", message: step1Error });
+    if (validationError) {
+      setBanner({ type: "error", message: validationError });
       return;
     }
 
-    if (!isFree && step2Error) {
-      setBanner({ type: "error", message: step2Error });
+    // Retry — pending payment
+    if (pendingPayment) {
+      const loaded = await loadRazorpayScript();
+      if (!loaded) {
+        setBanner({
+          type: "error",
+          message: "Failed to load payment gateway. Please try again.",
+        });
+        return;
+      }
+      openRazorpayModal(pendingPayment);
       return;
     }
 
@@ -252,46 +345,9 @@ const RegistrationForm = () => {
       setLoading(true);
       setBanner(null);
 
-      const step1Payload = {
-        title: formData.title,
-        full_name: formData.full_name.trim(),
-        email: formData.email.trim(),
-        phone: formData.phone.trim(),
-        firm_name_and_address: formData.firm_name_and_address.trim(),
-        coa_number: formData.coa_number.trim(),
-        registration_type: formData.registration_type,
-        membership_type: formData.membership_type,
-        non_laa_sub_type: formData.non_laa_sub_type,
-        proposer_laa_name: formData.proposer_laa_name.trim(),
-        laa_membership_no: formData.laa_membership_no.trim(),
-        stay_category: formData.stay_category,
-        package: formData.package,
-        declaration: formData.declaration,
-      };
-
-      const step2Payload = isFree
-        ? {}
-        : {
-            utr_number: formData.utr_number.trim(),
-            payment_date: formData.payment_date,
-            bank_name: formData.bank_name.trim(),
-            txn_id: formData.txn_id.trim(),
-          };
-
-      const payload = new FormData();
-      payload.append("step1", JSON.stringify(step1Payload));
-      payload.append("step2", JSON.stringify(step2Payload));
-
-      if (formData.coa_certificate) {
-        payload.append("coa_certificate", formData.coa_certificate);
-      }
-      if (!isFree && formData.payment_receipt) {
-        payload.append("payment_receipt", formData.payment_receipt);
-      }
-
       const response = await fetch(`${apiUrl}/registrations`, {
         method: "POST",
-        body: payload,
+        body: buildFormData(),
       });
 
       const result = await response.json();
@@ -300,34 +356,41 @@ const RegistrationForm = () => {
         throw new Error(result.message || "Registration failed");
       }
 
-      const Toast = Swal.mixin({
-        toast: true,
-        position: "top-end",
-        showConfirmButton: false,
-        timer: 3500,
-        timerProgressBar: true,
-      });
+      const { registration, payment } = result.data;
 
-      setFormData(initialFormData);
-      setStep(1);
-      const successMsg = isFree
-        ? "Registered successfully! (Free entry)"
-        : "Registered successfully!";
-      setBanner({
-        type: "success",
-        message: successMsg,
-      });
-      Toast.fire({
-        icon: "success",
-        title: successMsg,
-      });
+      // FREE — done
+      if (!payment) {
+        setFormData(initialFormData);
+        setSuccessData(registration);
+        Swal.fire({
+          toast: true,
+          position: "top-end",
+          showConfirmButton: false,
+          timer: 3000,
+          timerProgressBar: true,
+          icon: "success",
+          title: "Registration successful! (Free entry)",
+        });
+        return;
+      }
+
+      // PAID — open Razorpay
+      const loaded = await loadRazorpayScript();
+      if (!loaded) {
+        setBanner({
+          type: "error",
+          message: "Failed to load payment gateway. Please try again.",
+        });
+        return;
+      }
+
+      const paymentData = { ...payment, registrationId: registration._id };
+      setPendingPayment(paymentData);
+      openRazorpayModal(paymentData);
     } catch (error) {
       const errorMsg =
         error.message || "Something went wrong. Please try again.";
-      setBanner({
-        type: "error",
-        message: errorMsg,
-      });
+      setBanner({ type: "error", message: errorMsg });
       Swal.fire({
         toast: true,
         position: "top-end",
@@ -342,27 +405,64 @@ const RegistrationForm = () => {
     }
   };
 
+  /* ============ SUCCESS SCREEN ============ */
+  if (successData) {
+    return (
+      <div className="border border-gray-200 rounded-xl shadow-sm bg-white overflow-hidden">
+        <div className="bg-gradient-to-r from-green-500 to-green-600 px-5 py-6 text-center">
+          <CheckCircle2 size={42} className="text-white mx-auto mb-2" />
+          <h2 className="text-white text-lg font-bold">
+            Registration Successful!
+          </h2>
+          <p className="text-white/90 text-xs mt-1">
+            Lucknow Architecture Festival 2027
+          </p>
+        </div>
+        <div className="p-5 text-center">
+          <p className="text-sm text-gray-700 mb-3">
+            Thank you for registering. A confirmation email has been sent to{" "}
+            <span className="font-semibold text-gray-900">
+              {successData.step1?.email}
+            </span>
+            .
+          </p>
+          <p className="text-xs text-gray-500 mb-4">
+            Registration ID:{" "}
+            <span className="font-mono font-semibold text-gray-800">
+              {String(successData._id).slice(-8).toUpperCase()}
+            </span>
+          </p>
+          <p className="text-xs text-gray-500 mb-4">
+            Please check your email (including spam folder) for further updates.
+          </p>
+          <div className="flex flex-col gap-2">
+            <a
+              href="/"
+              className="inline-block px-5 py-2.5 bg-[#a92200] hover:bg-[#8a1c00] text-white font-bold rounded-md text-sm transition-colors"
+            >
+              Go to Home
+            </a>
+            <button
+              type="button"
+              onClick={() => {
+                setSuccessData(null);
+                setBanner(null);
+              }}
+              className="inline-block px-5 py-2 border border-gray-300 text-gray-700 hover:bg-gray-50 font-bold rounded-md text-sm transition-colors"
+            >
+              Register Another Person
+            </button>
+          </div>
+        </div>
+      </div>
+    );
+  }
+
+  /* ============ FORM ============ */
   return (
     <div className="border border-gray-200 rounded-xl shadow-sm bg-white overflow-hidden">
-      <div className="flex border-b border-gray-200">
-        <button
-          type="button"
-          className={`flex-1 py-3 text-sm font-bold transition-colors ${
-            step === 1 ? "bg-[#a92200] text-white" : "bg-gray-50 text-gray-600"
-          }`}
-        >
-          Step 1: Registration
-        </button>
-        <button
-          type="button"
-          onClick={() => !isFree && setStep(2)}
-          disabled={isFree || step === 1}
-          className={`flex-1 py-3 text-sm font-bold transition-colors ${
-            step === 2 ? "bg-[#a92200] text-white" : "bg-gray-50 text-gray-600"
-          } ${isFree ? "opacity-40 cursor-not-allowed" : ""}`}
-        >
-          Step 2: Payment
-        </button>
+      <div className="bg-[#a92200] px-4 py-3">
+        <h2 className="text-white font-bold text-sm">Registration</h2>
       </div>
 
       <div className="p-5">
@@ -371,6 +471,8 @@ const RegistrationForm = () => {
             className={`mb-4 flex items-start gap-2 px-3 py-2 rounded-md text-xs font-medium ${
               banner.type === "error"
                 ? "bg-red-50 text-red-700 border border-red-200"
+                : banner.type === "warning"
+                ? "bg-amber-50 text-amber-800 border border-amber-200"
                 : "bg-green-50 text-green-700 border border-green-200"
             }`}
           >
@@ -383,354 +485,285 @@ const RegistrationForm = () => {
           </div>
         )}
 
-        {step === 1 && (
-          <div className="space-y-3">
-            {/* Title + Full Name — 10:90 ratio */}
-            <div className="grid grid-cols-[3fr_7fr] gap-2">
-              <Field label="Title" required>
-                <select
-                  value={formData.title}
-                  onChange={(e) => set("title", e.target.value)}
-                  className={inputCls}
-                >
-                  <option value="">—</option>
-                  <option value="Ar.">Ar.</option>
-                  <option value="Prof.">Prof.</option>
-                  <option value="Dr.">Dr.</option>
-                  <option value="Mr.">Mr.</option>
-                  <option value="Mrs.">Mrs.</option>
-                </select>
-              </Field>
-              <Field label="Full Name" required>
+        <div className="space-y-3">
+          {/* Title + Full Name */}
+          <div className="grid grid-cols-[3fr_7fr] gap-2">
+            <Field label="Title" required>
+              <select
+                value={formData.title}
+                onChange={(e) => set("title", e.target.value)}
+                className={inputCls}
+                disabled={loading}
+              >
+                <option value="">—</option>
+                <option value="Ar.">Ar.</option>
+                <option value="Prof.">Prof.</option>
+                <option value="Dr.">Dr.</option>
+                <option value="Mr.">Mr.</option>
+                <option value="Mrs.">Mrs.</option>
+              </select>
+            </Field>
+            <Field label="Full Name" required>
+              <input
+                type="text"
+                value={formData.full_name}
+                onChange={(e) => set("full_name", e.target.value)}
+                className={inputCls}
+                placeholder="Enter your full name"
+                disabled={loading}
+              />
+            </Field>
+          </div>
+
+          <Field label="Email" required>
+            <input
+              type="email"
+              value={formData.email}
+              onChange={(e) => set("email", e.target.value)}
+              className={inputCls}
+              placeholder="Enter your email"
+              disabled={loading}
+            />
+          </Field>
+
+          <Field label="Phone Number" required>
+            <input
+              type="tel"
+              inputMode="numeric"
+              maxLength={10}
+              value={formData.phone}
+              onChange={(e) => {
+                const digitsOnly = e.target.value
+                  .replace(/\D/g, "")
+                  .slice(0, 10);
+                set("phone", digitsOnly);
+              }}
+              className={inputCls}
+              placeholder="Enter 10-digit mobile number"
+              disabled={loading}
+            />
+          </Field>
+
+          <Field label="Firm Name & Office Address">
+            <textarea
+              value={formData.firm_name_and_address}
+              onChange={(e) => set("firm_name_and_address", e.target.value)}
+              className={inputCls}
+              rows={2}
+              placeholder="Enter firm name and office address (optional)"
+              disabled={loading}
+            />
+          </Field>
+
+          <Field label="COA Number">
+            <input
+              type="text"
+              value={formData.coa_number}
+              onChange={(e) => set("coa_number", e.target.value)}
+              className={inputCls}
+              placeholder="Enter COA Number (optional)"
+              disabled={loading}
+            />
+          </Field>
+
+          <Field label="Registration Type" required>
+            <select
+              value={formData.registration_type}
+              onChange={(e) => {
+                set("registration_type", e.target.value);
+                set("stay_category", "");
+                set("package", "");
+              }}
+              className={inputCls}
+              disabled={loading}
+            >
+              <option value="">Select Registration Type</option>
+              <option value="registration">Registration Only</option>
+              <option value="registration_plus_stay">
+                Registration + Stay
+              </option>
+            </select>
+          </Field>
+
+          <Field label="Membership Type" required>
+            <select
+              value={formData.membership_type}
+              onChange={(e) => {
+                set("membership_type", e.target.value);
+                set("non_laa_sub_type", "");
+                set("proposer_laa_name", "");
+                set("laa_membership_no", "");
+                set("coa_certificate", null);
+              }}
+              className={inputCls}
+              disabled={loading}
+            >
+              <option value="">Select Membership Type</option>
+              <option value="laa_members">LAA Members</option>
+              <option value="non_laa_members">Non-LAA Members</option>
+              <option value="students">Students</option>
+            </select>
+          </Field>
+
+          {formData.membership_type === "non_laa_members" && (
+            <Field label="Non-LAA Type" required>
+              <select
+                value={formData.non_laa_sub_type}
+                onChange={(e) => set("non_laa_sub_type", e.target.value)}
+                className={inputCls}
+                disabled={loading}
+              >
+                <option value="">Select Sub-Category</option>
+                <option value="supporting_organisation">
+                  Supporting Organisation
+                </option>
+                <option value="other_architects">Other Architects</option>
+              </select>
+            </Field>
+          )}
+
+          {formData.membership_type === "laa_members" && (
+            <>
+              <Field label="Proposer LAA Member Name" required>
                 <input
                   type="text"
-                  value={formData.full_name}
-                  onChange={(e) => set("full_name", e.target.value)}
+                  value={formData.proposer_laa_name}
+                  onChange={(e) => set("proposer_laa_name", e.target.value)}
                   className={inputCls}
-                  placeholder="Enter your full name"
+                  placeholder="Enter proposer LAA member name"
+                  disabled={loading}
                 />
               </Field>
-            </div>
-
-            <Field label="Email" required>
-              <input
-                type="email"
-                value={formData.email}
-                onChange={(e) => set("email", e.target.value)}
-                className={inputCls}
-                placeholder="Enter your email"
-              />
-            </Field>
-            <Field label="Phone Number" required>
-              <input
-                type="tel"
-                inputMode="numeric"
-                maxLength={10}
-                value={formData.phone}
-                onChange={(e) => {
-                  const digitsOnly = e.target.value
-                    .replace(/\D/g, "")
-                    .slice(0, 10);
-                  set("phone", digitsOnly);
-                }}
-                className={inputCls}
-                placeholder="Enter 10-digit mobile number"
-              />
-            </Field>
-
-            <Field label="Firm Name & Office Address">
-              <textarea
-                value={formData.firm_name_and_address}
-                onChange={(e) => set("firm_name_and_address", e.target.value)}
-                className={inputCls}
-                rows={2}
-                placeholder="Enter firm name and office address (optional)"
-              />
-            </Field>
-
-            <Field label="COA Number">
-              <input
-                type="text"
-                value={formData.coa_number}
-                onChange={(e) => set("coa_number", e.target.value)}
-                className={inputCls}
-                placeholder="Enter COA Number (optional)"
-              />
-            </Field>
-
-            <Field label="Registration Type" required>
-              <select
-                value={formData.registration_type}
-                onChange={(e) => {
-                  set("registration_type", e.target.value);
-                  set("stay_category", "");
-                  set("package", "");
-                }}
-                className={inputCls}
-              >
-                <option value="">Select Registration Type</option>
-                <option value="registration">Registration Only</option>
-                <option value="registration_plus_stay">
-                  Registration + Stay
-                </option>
-              </select>
-            </Field>
-
-            <Field label="Membership Type" required>
-              <select
-                value={formData.membership_type}
-                onChange={(e) => {
-                  set("membership_type", e.target.value);
-                  set("non_laa_sub_type", "");
-                  set("proposer_laa_name", "");
-                  set("laa_membership_no", "");
-                  set("coa_certificate", null);
-                }}
-                className={inputCls}
-              >
-                <option value="">Select Membership Type</option>
-                <option value="laa_members">LAA Members</option>
-                <option value="non_laa_members">Non-LAA Members</option>
-                <option value="students">Students</option>
-              </select>
-            </Field>
-
-            {formData.membership_type === "non_laa_members" && (
-              <Field label="Non-LAA Type" required>
-                <select
-                  value={formData.non_laa_sub_type}
-                  onChange={(e) => set("non_laa_sub_type", e.target.value)}
+              <Field label="LAA Membership No" required>
+                <input
+                  type="text"
+                  value={formData.laa_membership_no}
+                  onChange={(e) => set("laa_membership_no", e.target.value)}
                   className={inputCls}
+                  placeholder="Enter LAA Membership No"
+                  disabled={loading}
+                />
+              </Field>
+              <Field label="COA Certificate">
+                <FileInput
+                  label="COA Certificate"
+                  file={formData.coa_certificate}
+                  onChange={(f) => set("coa_certificate", f)}
+                  accept="image/*,application/pdf"
+                  disabled={loading}
+                />
+              </Field>
+            </>
+          )}
+
+          {formData.registration_type === "registration_plus_stay" && (
+            <>
+              <Field label="Package for Outstation Architects" required>
+                <select
+                  value={formData.stay_category}
+                  onChange={(e) => set("stay_category", e.target.value)}
+                  className={inputCls}
+                  disabled={loading}
                 >
-                  <option value="">Select Sub-Category</option>
-                  <option value="supporting_organisation">
-                    Supporting Organisation
+                  <option value="">Select Category</option>
+                  <option value="govt_sponsored_architects">
+                    Govt. Sponsored Architects
                   </option>
-                  <option value="other_architects">Other Architects</option>
+                  <option value="architects">Architects</option>
+                  <option value="accompanying_partner_spouse">
+                    Accompanying Partner / Spouse
+                  </option>
+                  <option value="accompanying_child_under_10">
+                    Accompanying Child (under 10 yrs)
+                  </option>
+                  <option value="accompanying_child_over_10">
+                    Accompanying Child (over 10 yrs)
+                  </option>
                 </select>
               </Field>
-            )}
-
-            {formData.membership_type === "laa_members" && (
-              <>
-                <Field label="Proposer LAA Member Name" required>
-                  <input
-                    type="text"
-                    value={formData.proposer_laa_name}
-                    onChange={(e) =>
-                      set("proposer_laa_name", e.target.value)
-                    }
-                    className={inputCls}
-                    placeholder="Enter proposer LAA member name"
-                  />
-                </Field>
-                <Field label="LAA Membership No" required>
-                  <input
-                    type="text"
-                    value={formData.laa_membership_no}
-                    onChange={(e) => set("laa_membership_no", e.target.value)}
-                    className={inputCls}
-                    placeholder="Enter LAA Membership No"
-                  />
-                </Field>
-                <Field label="COA Certificate">
-                  <FileInput
-                    label="COA Certificate"
-                    file={formData.coa_certificate}
-                    onChange={(f) => set("coa_certificate", f)}
-                    accept="image/*,application/pdf"
-                  />
-                </Field>
-              </>
-            )}
-
-            {formData.registration_type === "registration_plus_stay" && (
-              <>
-                <Field label="Package for Outstation Architects" required>
-                  <select
-                    value={formData.stay_category}
-                    onChange={(e) => set("stay_category", e.target.value)}
-                    className={inputCls}
-                  >
-                    <option value="">Select Category</option>
-                    <option value="govt_sponsored_architects">
-                      Govt. Sponsored Architects
-                    </option>
-                    <option value="architects">Architects</option>
-                    <option value="accompanying_partner_spouse">
-                      Accompanying Partner / Spouse
-                    </option>
-                    <option value="accompanying_child_under_10">
-                      Accompanying Child (under 10 yrs)
-                    </option>
-                    <option value="accompanying_child_over_10">
-                      Accompanying Child (over 10 yrs)
-                    </option>
-                  </select>
-                </Field>
-                <Field label="Package" required>
-                  <select
-                    value={formData.package}
-                    onChange={(e) => set("package", e.target.value)}
-                    className={inputCls}
-                  >
-                    <option value="">Select Package</option>
-                    <option value="package_a">Package A (20th Jan)</option>
-                    <option value="package_b">Package B (21st Jan)</option>
-                    <option value="package_c">
-                      Package C (20th–23rd Jan)
-                    </option>
-                  </select>
-                </Field>
-              </>
-            )}
-
-            {isPriceComputed && (
-              <Field label="Amount">
-                <div
-                  className={`px-3 py-2 rounded-md font-bold text-lg ${
-                    isFree
-                      ? "bg-green-50 text-green-700 border border-green-200"
-                      : "bg-blue-50 text-blue-700 border border-blue-200"
-                  }`}
+              <Field label="Package" required>
+                <select
+                  value={formData.package}
+                  onChange={(e) => set("package", e.target.value)}
+                  className={inputCls}
+                  disabled={loading}
                 >
-                  {isFree
-                    ? "FREE (Early Bird Offer)"
-                    : `₹ ${price.toLocaleString("en-IN")}`}
-                </div>
+                  <option value="">Select Package</option>
+                  <option value="package_a">Package A (20th Jan)</option>
+                  <option value="package_b">Package B (21st Jan)</option>
+                  <option value="package_c">
+                    Package C (20th–23rd Jan)
+                  </option>
+                </select>
               </Field>
-            )}
+            </>
+          )}
 
-            <div className="flex items-start gap-2 pt-2">
-              <input
-                type="checkbox"
-                id="declaration"
-                checked={formData.declaration}
-                onChange={(e) => set("declaration", e.target.checked)}
-                className="mt-0.5 w-4 h-4 accent-[#a92200] cursor-pointer"
-              />
-              <label
-                htmlFor="declaration"
-                className="text-xs text-gray-700 cursor-pointer"
+          {isPriceComputed && (
+            <Field label="Amount">
+              <div
+                className={`px-3 py-2 rounded-md font-bold text-lg ${
+                  isFree
+                    ? "bg-green-50 text-green-700 border border-green-200"
+                    : "bg-blue-50 text-blue-700 border border-blue-200"
+                }`}
               >
-                I declare that the contents are true and correct to the best of
-                my knowledge. <span className="text-red-500">*</span>
-              </label>
-            </div>
+                {isFree
+                  ? "FREE (Early Bird Offer)"
+                  : `₹ ${price.toLocaleString("en-IN")}`}
+              </div>
+            </Field>
+          )}
 
-            <div className="pt-3">
-              {isFree ? (
-                <button
-                  type="button"
-                  disabled={!!step1Error || loading}
-                  onClick={handleSubmit}
-                  className="w-full py-2.5 bg-[#a92200] hover:bg-[#8a1c00] text-white font-bold rounded-md disabled:opacity-40 disabled:cursor-not-allowed transition-colors flex items-center justify-center gap-1"
-                >
-                  <CheckCircle2 size={16} />{" "}
-                  {loading ? "Submitting..." : "Register Now"}
-                </button>
-              ) : (
-                <button
-                  type="button"
-                  disabled={!!step1Error}
-                  onClick={handleNext}
-                  className="w-full py-2.5 bg-[#a92200] hover:bg-[#8a1c00] text-white font-bold rounded-md disabled:opacity-40 disabled:cursor-not-allowed transition-colors flex items-center justify-center gap-1"
-                >
-                  Next <ChevronRight size={16} />
-                </button>
-              )}
-              {step1Error && (
-                <p className="text-[11px] text-red-500 mt-1.5 text-center">
-                  ⚠ {step1Error}
-                </p>
-              )}
-            </div>
+          <div className="flex items-start gap-2 pt-2">
+            <input
+              type="checkbox"
+              id="declaration"
+              checked={formData.declaration}
+              onChange={(e) => set("declaration", e.target.checked)}
+              className="mt-0.5 w-4 h-4 accent-[#a92200] cursor-pointer"
+              disabled={loading}
+            />
+            <label
+              htmlFor="declaration"
+              className="text-xs text-gray-700 cursor-pointer"
+            >
+              I declare that the contents are true and correct to the best of
+              my knowledge. <span className="text-red-500">*</span>
+            </label>
           </div>
-        )}
 
-        {step === 2 && (
-          <div className="space-y-3">
-            <h3 className="text-center font-bold text-gray-800 text-base">
-              Scan & Pay
-            </h3>
-
-            <div className="text-center py-2">
-              <img
-                src={Laf_qr}
-                alt="Payment QR"
-                className="mx-auto max-w-[200px] rounded border border-gray-200"
-              />
-            </div>
-
-            <Field label="UTR / Cheque Number" required>
-              <input
-                type="text"
-                value={formData.utr_number}
-                onChange={(e) => set("utr_number", e.target.value)}
-                className={inputCls}
-                placeholder="Enter UTR / Cheque number"
-              />
-            </Field>
-            <Field label="Payment Date" required>
-              <input
-                type="date"
-                value={formData.payment_date}
-                onChange={(e) => set("payment_date", e.target.value)}
-                className={inputCls}
-              />
-            </Field>
-            <Field label="Bank Name" required>
-              <input
-                type="text"
-                value={formData.bank_name}
-                onChange={(e) => set("bank_name", e.target.value)}
-                className={inputCls}
-                placeholder="Name of Bank"
-              />
-            </Field>
-            <Field label="Transaction ID" required>
-              <input
-                type="text"
-                value={formData.txn_id}
-                onChange={(e) => set("txn_id", e.target.value)}
-                className={inputCls}
-                placeholder="Enter transaction ID"
-              />
-            </Field>
-            <Field label="Payment Receipt" required>
-              <FileInput
-                label="Payment Receipt"
-                file={formData.payment_receipt}
-                onChange={(f) => set("payment_receipt", f)}
-                accept="image/*,application/pdf"
-              />
-            </Field>
-
-            <div className="flex gap-2 pt-3">
-              <button
-                type="button"
-                onClick={() => setStep(1)}
-                className="px-4 py-2.5 border border-gray-300 text-gray-700 font-bold rounded-md hover:bg-gray-50 transition-colors flex items-center gap-1 text-sm"
-              >
-                <ChevronLeft size={14} /> Back
-              </button>
-              <button
-                type="button"
-                disabled={!!step2Error || loading}
-                onClick={handleSubmit}
-                className="flex-1 py-2.5 bg-[#a92200] hover:bg-[#8a1c00] text-white font-bold rounded-md disabled:opacity-40 disabled:cursor-not-allowed transition-colors flex items-center justify-center gap-1"
-              >
-                <CheckCircle2 size={16} />{" "}
-                {loading ? "Submitting..." : "Register Now"}
-              </button>
-            </div>
-            {step2Error && (
+          <div className="pt-3">
+            <button
+              type="button"
+              disabled={!!validationError || loading}
+              onClick={handleSubmit}
+              className="w-full py-2.5 bg-[#a92200] hover:bg-[#8a1c00] text-white font-bold rounded-md disabled:opacity-40 disabled:cursor-not-allowed transition-colors flex items-center justify-center gap-2"
+            >
+              {loading ? (
+                <>
+                  <Loader2 size={16} className="animate-spin" />
+                  Processing...
+                </>
+              ) : pendingPayment ? (
+                <>Retry Payment</>
+              ) : isFree ? (
+                <>
+                  <CheckCircle2 size={16} /> Register Now
+                </>
+              ) : isPriceComputed ? (
+                <>Proceed to Payment — ₹ {price.toLocaleString("en-IN")}</>
+              ) : (
+                <>Proceed</>
+              )}
+            </button>
+            {validationError && (
               <p className="text-[11px] text-red-500 mt-1.5 text-center">
-                ⚠ {step2Error}
+                ⚠ {validationError}
               </p>
             )}
           </div>
-        )}
+        </div>
       </div>
     </div>
   );

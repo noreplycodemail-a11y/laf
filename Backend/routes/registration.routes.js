@@ -7,9 +7,11 @@ import {
   getAllRegistrationPayments,
   getAllRegistrations,
   getRegistrationById,
+  razorpayWebhook,
   rejectApplication,
   rejectPayment,
   verifyPayment,
+  verifyRazorpayPayment,
 } from "../controllers/registration.controller.js";
 
 const router = express.Router();
@@ -36,5 +38,9 @@ router.patch("/:id/reject-payment", adminAuth, rejectPayment);
 // Application — approve / reject
 router.patch("/:id/approve", adminAuth, approveApplication);
 router.patch("/:id/reject", adminAuth, rejectApplication);
+
+// Razorpay
+router.post("/verify-payment", verifyRazorpayPayment);
+router.post("/webhook/razorpay", razorpayWebhook);
 
 export default router;

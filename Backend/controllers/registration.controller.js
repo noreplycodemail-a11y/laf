@@ -14,6 +14,13 @@ import {
   applicationRejectedEmail,
 } from "../utils/email-templates.js";
 
+import {
+  razorpay,
+  createRazorpayOrder,
+  verifyPaymentSignature,
+  verifyWebhookSignature,
+} from "../config/razorpay.js";
+
 const uploadPublicFile = (file, folder = "laf/registrations") => {
   return new Promise((resolve, reject) => {
     const stream = cloudinary.uploader.upload_stream(
@@ -31,6 +38,176 @@ const uploadPublicFile = (file, folder = "laf/registrations") => {
     );
     stream.end(file.buffer);
   });
+};
+
+
+export const razorpayWebhook = async (req, res) => {
+  try {
+    const signature = req.headers["x-razorpay-signature"];
+    const eventId = req.headers["x-razorpay-event-id"];
+
+    if (!signature) {
+      return res.status(400).json({ success: false, message: "No signature" });
+    }
+
+    // 1. Verify webhook signature (raw body)
+    const isValid = verifyWebhookSignature(req.rawBody, signature);
+    if (!isValid) {
+      return res.status(400).json({ success: false, message: "Invalid webhook signature" });
+    }
+
+    // 2. Respond 200 immediately (Razorpay requires < 5s)
+    res.status(200).json({ success: true });
+
+    // 3. Process in background
+    const event = JSON.parse(req.rawBody);
+
+    if (event.event === "payment.captured" || event.event === "order.paid") {
+      const paymentEntity =
+        event.payload?.payment?.entity || event.payload?.order?.entity;
+
+      const orderId = paymentEntity?.order_id;
+      const paymentId = paymentEntity?.id;
+      const method = paymentEntity?.method || "";
+
+      if (!orderId) return;
+
+      const payment = await RegistrationPaymentModel.findOne({
+        razorpay_order_id: orderId,
+      });
+
+      if (!payment || payment.status === "paid") return; // idempotent
+
+      payment.status = "paid";
+      payment.razorpay_payment_id = paymentId || payment.razorpay_payment_id;
+      payment.payment_method = method;
+      payment.paid_at = new Date();
+      await payment.save();
+
+      const registration = await RegistrationModel.findById(payment.registrationId);
+      if (registration) {
+        registration.payment_status = true;
+        registration.payment_status_actionAt = new Date();
+        registration.payment_rejection_reason = "";
+        await registration.save();
+
+        // Email
+        try {
+          const { subject, html } = paymentVerifiedEmail(registration);
+          sendEmail({ to: registration.step1.email, subject, html });
+        } catch (mailErr) {
+          console.error("Webhook email error:", mailErr);
+        }
+      }
+    }
+
+    // Handle failure
+    if (event.event === "payment.failed") {
+      const paymentEntity = event.payload?.payment?.entity;
+      const orderId = paymentEntity?.order_id;
+      if (!orderId) return;
+
+      await RegistrationPaymentModel.findOneAndUpdate(
+        { razorpay_order_id: orderId, status: { $ne: "paid" } },
+        { status: "failed" }
+      );
+    }
+  } catch (error) {
+    console.error("Webhook error:", error);
+    // Already responded 200 if reached here
+  }
+};
+
+
+export const verifyRazorpayPayment = async (req, res) => {
+  try {
+    const {
+      registrationId,
+      razorpay_order_id,
+      razorpay_payment_id,
+      razorpay_signature,
+    } = req.body || {};
+
+    if (!registrationId || !razorpay_order_id || !razorpay_payment_id || !razorpay_signature) {
+      return res.status(400).json({
+        success: false,
+        message: "Missing payment verification fields",
+      });
+    }
+
+    // 1. Verify signature
+    const isValid = verifyPaymentSignature({
+      razorpay_order_id,
+      razorpay_payment_id,
+      razorpay_signature,
+    });
+
+    if (!isValid) {
+      return res.status(400).json({
+        success: false,
+        message: "Invalid payment signature",
+      });
+    }
+
+    // 2. Find registration + payment record
+    const registration = await RegistrationModel.findById(registrationId);
+    if (!registration) {
+      return res.status(404).json({
+        success: false,
+        message: "Registration not found",
+      });
+    }
+
+    const payment = await RegistrationPaymentModel.findOne({
+      registrationId,
+      razorpay_order_id,
+    });
+
+    if (!payment) {
+      return res.status(404).json({
+        success: false,
+        message: "Payment record not found",
+      });
+    }
+
+    // 3. Idempotency — already paid?
+    if (payment.status === "paid") {
+      return res.status(200).json({
+        success: true,
+        message: "Payment already verified",
+        data: registration,
+      });
+    }
+
+    // 4. Update payment record
+    payment.razorpay_payment_id = razorpay_payment_id;
+    payment.razorpay_signature = razorpay_signature;
+    payment.status = "paid";
+    payment.paid_at = new Date();
+    await payment.save();
+
+    // 5. Auto-verify payment on registration (admin still needs to approve)
+    registration.payment_status = true;
+    registration.payment_status_actionAt = new Date();
+    registration.payment_rejection_reason = "";
+    await registration.save();
+
+    // 6. Send payment verified email
+    try {
+      const { subject, html } = paymentVerifiedEmail(registration);
+      sendEmail({ to: registration.step1.email, subject, html });
+    } catch (mailErr) {
+      console.error("Payment verified email error:", mailErr);
+    }
+
+    return res.status(200).json({
+      success: true,
+      message: "Payment verified successfully",
+      data: registration,
+    });
+  } catch (error) {
+    return res.status(500).json({ success: false, message: error.message });
+  }
 };
 
 /* ==========================================
@@ -157,25 +334,78 @@ export const createRegistration = async (req, res) => {
       },
     });
 
-    if (price != null && price > 0) {
-      await RegistrationPaymentModel.create({
-        registrationId: doc._id,
-        amount: price,
-      });
+        // 🆕 PAID → Create Razorpay Order
+    let razorpayOrder = null;
+    let paymentRecord = null;
+
+    if (price > 0) {
+      try {
+        razorpayOrder = await createRazorpayOrder({
+          amount: price,
+          receipt: `reg_${doc._id}`,
+          notes: {
+            registrationId: String(doc._id),
+            email: doc.step1.email,
+            name: doc.step1.full_name,
+          },
+        });
+
+        paymentRecord = await RegistrationPaymentModel.create({
+          registrationId: doc._id,
+          amount: price,
+          razorpay_order_id: razorpayOrder.id,
+          status: "created",
+        });
+      } catch (rzpErr) {
+  // 🔍 DEBUG — actual error print
+  console.error("════════ RAZORPAY ORDER ERROR ════════");
+  console.error("Message:", rzpErr?.message);
+  console.error("Status:", rzpErr?.statusCode);
+  console.error("Error object:", rzpErr?.error);
+  console.error("Full:", JSON.stringify(rzpErr, null, 2));
+  console.error("═══════════════════════════════════════");
+
+  await RegistrationModel.findByIdAndDelete(doc._id);
+  return res.status(500).json({
+    success: false,
+    message: "Failed to initiate payment. Please try again.",
+  });
+}
     }
 
-    // 🆕 Fire-and-forget email
-    try {
-      const { subject, html } = registrationSuccessEmail(doc);
-      sendEmail({ to: doc.step1.email, subject, html });
-    } catch (mailErr) {
-      console.error("Registration email error:", mailErr);
+        // 🆕 Fire-and-forget email (only for free; paid will get after payment)
+    if (price === 0) {
+      try {
+        const { subject, html } = registrationSuccessEmail(doc);
+        sendEmail({ to: doc.step1.email, subject, html });
+      } catch (mailErr) {
+        console.error("Registration email error:", mailErr);
+      }
     }
 
     return res.status(201).json({
       success: true,
-      message: "Registration created successfully",
-      data: doc,
+      message: price === 0
+        ? "Registration confirmed"
+        : "Registration created. Please complete payment.",
+      data: {
+        registration: doc,
+        payment: razorpayOrder
+          ? {
+              key_id: process.env.RAZORPAY_KEY_ID,
+              order_id: razorpayOrder.id,
+              amount: razorpayOrder.amount,
+              currency: razorpayOrder.currency,
+              name: "Lucknow Architecture Festival",
+              description: "Registration Fee",
+              prefill: {
+                name: doc.step1.full_name,
+                email: doc.step1.email,
+                contact: doc.step1.phone,
+              },
+            }
+          : null,
+      },
     });
   } catch (error) {
     return res.status(500).json({ success: false, message: error.message });
