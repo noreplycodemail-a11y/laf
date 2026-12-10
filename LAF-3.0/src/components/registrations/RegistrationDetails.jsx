@@ -47,13 +47,16 @@ const RegistrationDetails = () => {
         {/* Header strip */}
         <div className="flex items-center justify-between gap-3 bg-gradient-to-r from-[#a92200] to-[#8a1c00] px-4 py-2.5">
           <h2 className="text-lg font-bold text-white">Registration and Fee</h2>
+
           <a
-            href="img/ArchitectBrochure with Details_LAF2.0.pdf"
-            download="ArchitectBrochure with Details_LAF2.0.pdf"
+            href="/laf-brochure.pdf"
+            download="LAF-2.0-Architect-Brochure.pdf"
             className="flex items-center gap-1.5 rounded bg-amber-500 px-3 py-1.5 text-xs font-bold text-white hover:bg-amber-600 transition whitespace-nowrap"
           >
-            <Download size={14} /> Download Brochure
+            <Download size={14} />
+            Download Brochure
           </a>
+
         </div>
 
         <div className="p-3 space-y-3">
