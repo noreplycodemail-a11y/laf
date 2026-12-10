@@ -5,30 +5,66 @@ import {
   ChevronLeft,
   ChevronRight,
   CreditCard,
+  X,
 } from "lucide-react";
 import { getAllRegistrationPayments } from "../api/registrationApi";
 import StatusBadge from "../components/StatusBadge";
 
-const LABELS = {
-  registration: "Registration Only",
-  registration_plus_stay: "Registration + Stay",
-  laa_members: "LAA Members",
-  non_laa_members: "Non-LAA Members",
-  students: "Students",
-  supporting_organisation: "Supporting Organisation",
-  other_architects: "Other Architects",
-  early_bird: "Early Bird",
-  standard: "Standard",
+const MEMBERSHIP_META = {
+  laa_members: {
+    label: "LAA Member",
+    cls: "bg-red-50 text-red-700 border-red-200",
+  },
+  non_laa_members: {
+    label: "Non-LAA Member",
+    cls: "bg-indigo-50 text-indigo-700 border-indigo-200",
+  },
+  students: {
+    label: "Student",
+    cls: "bg-emerald-50 text-emerald-700 border-emerald-200",
+  },
 };
 
-const getPaymentDisplayStatus = (reg) => {
-  if (!reg) return "pending";
-  if (reg.payment_status) return "verified";
-  if (reg.payment_rejection_reason || reg.payment_status_actionAt) {
-    return "rejected";
-  }
-  return "pending";
+const SUB_TYPE_META = {
+  supporting_organisation: {
+    label: "Supporting Org",
+    cls: "bg-cyan-50 text-cyan-700 border-cyan-200",
+  },
+  other_architects: {
+    label: "Other Architects",
+    cls: "bg-orange-50 text-orange-700 border-orange-200",
+  },
 };
+
+const REG_TYPE_META = {
+  registration: {
+    label: "Registration Only",
+    cls: "bg-slate-100 text-slate-700 border-slate-200",
+  },
+  registration_plus_stay: {
+    label: "Reg + Stay",
+    cls: "bg-purple-50 text-purple-700 border-purple-200",
+  },
+};
+
+const PRICING_META = {
+  early_bird: {
+    label: "Early Bird",
+    cls: "bg-teal-50 text-teal-700 border-teal-200",
+  },
+  standard: {
+    label: "Standard",
+    cls: "bg-amber-50 text-amber-700 border-amber-200",
+  },
+};
+
+const TagBadge = ({ text, cls = "bg-neutral-100 text-neutral-700 border-neutral-200" }) => (
+  <span
+    className={`inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-semibold border whitespace-nowrap ${cls}`}
+  >
+    {text}
+  </span>
+);
 
 const RegistrationPayments = () => {
   const [payments, setPayments] = useState([]);
@@ -38,10 +74,12 @@ const RegistrationPayments = () => {
   // Search and Filters
   const [search, setSearch] = useState("");
   const [debouncedSearch, setDebouncedSearch] = useState("");
+  const [statusFilter, setStatusFilter] = useState("");
   const [membershipTypeFilter, setMembershipTypeFilter] = useState("");
   const [registrationTypeFilter, setRegistrationTypeFilter] = useState("");
   const [pricingTypeFilter, setPricingTypeFilter] = useState("");
-  const [paymentStatusFilter, setPaymentStatusFilter] = useState("");
+  const [fromDate, setFromDate] = useState("");
+  const [toDate, setToDate] = useState("");
 
   // Pagination
   const [currentPage, setCurrentPage] = useState(1);
@@ -76,14 +114,14 @@ const RegistrationPayments = () => {
         };
 
         if (debouncedSearch) params.search = debouncedSearch;
+        if (statusFilter) params.status = statusFilter;
         if (membershipTypeFilter) params.membership_type = membershipTypeFilter;
         if (registrationTypeFilter) {
           params.registration_type = registrationTypeFilter;
         }
         if (pricingTypeFilter) params.pricing_type = pricingTypeFilter;
-        if (paymentStatusFilter !== "") {
-          params.payment_status = paymentStatusFilter;
-        }
+        if (fromDate) params.from = fromDate;
+        if (toDate) params.to = toDate;
 
         const response = await getAllRegistrationPayments(params);
 
@@ -118,12 +156,35 @@ const RegistrationPayments = () => {
   }, [
     currentPage,
     debouncedSearch,
+    statusFilter,
     membershipTypeFilter,
     registrationTypeFilter,
     pricingTypeFilter,
-    paymentStatusFilter,
+    fromDate,
+    toDate,
     refreshKey,
   ]);
+
+  const hasActiveFilters =
+    Boolean(search) ||
+    Boolean(statusFilter) ||
+    Boolean(membershipTypeFilter) ||
+    Boolean(registrationTypeFilter) ||
+    Boolean(pricingTypeFilter) ||
+    Boolean(fromDate) ||
+    Boolean(toDate);
+
+  const handleResetFilters = () => {
+    setSearch("");
+    setDebouncedSearch("");
+    setStatusFilter("");
+    setMembershipTypeFilter("");
+    setRegistrationTypeFilter("");
+    setPricingTypeFilter("");
+    setFromDate("");
+    setToDate("");
+    setCurrentPage(1);
+  };
 
   return (
     <div className="space-y-6">
@@ -134,7 +195,7 @@ const RegistrationPayments = () => {
             Registration Payments
           </h1>
           <p className="text-sm text-neutral-500 mt-1">
-            All paid registration transactions
+            All Razorpay payment orders (created, paid, and failed)
           </p>
         </div>
 
@@ -156,8 +217,8 @@ const RegistrationPayments = () => {
       </div>
 
       {/* Search & Filters */}
-      <div className="bg-white rounded-2xl border border-neutral-200 p-4 shadow-sm">
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-6 gap-3">
+      <div className="bg-white rounded-2xl border border-neutral-200 p-4 shadow-sm space-y-3">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-3">
           <div className="relative lg:col-span-2">
             <Search
               size={16}
@@ -167,10 +228,24 @@ const RegistrationPayments = () => {
               type="text"
               value={search}
               onChange={(e) => setSearch(e.target.value)}
-              placeholder="Search name, phone, email..."
+              placeholder="Search name, phone, email, order ID, payment ID..."
               className="w-full pl-10 pr-4 py-2.5 text-sm border border-neutral-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-red-500/20 focus:border-red-500"
             />
           </div>
+
+          <select
+            value={statusFilter}
+            onChange={(e) => {
+              setStatusFilter(e.target.value);
+              setCurrentPage(1);
+            }}
+            className="px-3 py-2.5 text-sm border border-neutral-200 rounded-xl bg-white focus:outline-none focus:ring-2 focus:ring-red-500/20 focus:border-red-500"
+          >
+            <option value="">All Status</option>
+            <option value="created">Cancled</option>
+            <option value="paid">Paid</option>
+            <option value="failed">Failed</option>
+          </select>
 
           <select
             value={membershipTypeFilter}
@@ -185,7 +260,9 @@ const RegistrationPayments = () => {
             <option value="non_laa_members">Non-LAA Members</option>
             <option value="students">Students</option>
           </select>
+        </div>
 
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-3">
           <select
             value={registrationTypeFilter}
             onChange={(e) => {
@@ -212,19 +289,41 @@ const RegistrationPayments = () => {
             <option value="standard">Standard</option>
           </select>
 
-          <select
-            value={paymentStatusFilter}
+          <input
+            type="date"
+            value={fromDate}
             onChange={(e) => {
-              setPaymentStatusFilter(e.target.value);
+              setFromDate(e.target.value);
               setCurrentPage(1);
             }}
+            title="From Date"
             className="px-3 py-2.5 text-sm border border-neutral-200 rounded-xl bg-white focus:outline-none focus:ring-2 focus:ring-red-500/20 focus:border-red-500"
-          >
-            <option value="">All Payment Status</option>
-            <option value="true">Payment Verified</option>
-            <option value="false">Payment Pending / Rejected</option>
-          </select>
+          />
+
+          <input
+            type="date"
+            value={toDate}
+            onChange={(e) => {
+              setToDate(e.target.value);
+              setCurrentPage(1);
+            }}
+            title="To Date"
+            className="px-3 py-2.5 text-sm border border-neutral-200 rounded-xl bg-white focus:outline-none focus:ring-2 focus:ring-red-500/20 focus:border-red-500"
+          />
         </div>
+
+        {hasActiveFilters && (
+          <div className="flex justify-end">
+            <button
+              type="button"
+              onClick={handleResetFilters}
+              className="inline-flex items-center gap-1.5 text-xs font-semibold text-red-600 hover:text-red-700 cursor-pointer"
+            >
+              <X size={14} />
+              Clear Filters
+            </button>
+          </div>
+        )}
       </div>
 
       {error && (
@@ -240,30 +339,38 @@ const RegistrationPayments = () => {
             <thead>
               <tr className="border-b border-neutral-200 bg-neutral-50/80 text-[11px] font-semibold uppercase tracking-wider text-neutral-500">
                 <th className="py-3.5 px-4">Applicant (Name / Phone / Email)</th>
+                <th className="py-3.5 px-4">Order / Payment ID</th>
                 <th className="py-3.5 px-4">Types</th>
-                <th className="py-3.5 px-4">Payment</th>
-                <th className="py-3.5 px-4">Payment Status</th>
-                <th className="py-3.5 px-4">Payment Date</th>
+                <th className="py-3.5 px-4">Amount</th>
+                <th className="py-3.5 px-4">Status</th>
+                <th className="py-3.5 px-4">Date</th>
               </tr>
             </thead>
 
             <tbody className="divide-y divide-neutral-100 text-sm">
               {loading ? (
                 <tr>
-                  <td colSpan={5} className="py-12 text-center text-neutral-500">
+                  <td colSpan={6} className="py-12 text-center text-neutral-500">
                     Loading registration payments...
                   </td>
                 </tr>
               ) : payments.length === 0 ? (
                 <tr>
-                  <td colSpan={5} className="py-12 text-center text-neutral-500">
+                  <td colSpan={6} className="py-12 text-center text-neutral-500">
                     No registration payments found.
                   </td>
                 </tr>
               ) : (
                 payments.map((item) => {
-                  const reg = item.registrationId || {};
-                  const s1 = reg.step1 || {};
+                  const s1 =
+                    item.applicantStep1 ||
+                    item.registrationId?.step1 ||
+                    item.pending_registration?.step1 ||
+                    {};
+                  const membership = MEMBERSHIP_META[s1.membership_type];
+                  const subType = SUB_TYPE_META[s1.non_laa_sub_type];
+                  const regType = REG_TYPE_META[s1.registration_type];
+                  const pricing = PRICING_META[s1.pricing_type];
 
                   return (
                     <tr
@@ -272,37 +379,69 @@ const RegistrationPayments = () => {
                     >
                       <td className="py-3.5 px-4">
                         <p className="font-semibold text-neutral-900">
-                          {s1.title} {s1.full_name}
+                          {s1.title} {s1.full_name || "—"}
                         </p>
                         <p className="text-xs text-neutral-500">{s1.phone}</p>
                         <p className="text-xs text-neutral-500">{s1.email}</p>
                       </td>
 
-                      <td className="py-3.5 px-4 space-y-0.5">
-                        <p className="font-medium text-neutral-800">
-                          {LABELS[s1.membership_type] || s1.membership_type || "—"}
-                          {s1.non_laa_sub_type
-                            ? ` (${LABELS[s1.non_laa_sub_type] || s1.non_laa_sub_type})`
-                            : ""}
-                        </p>
-                        <p className="text-xs text-neutral-500">
-                          {LABELS[s1.registration_type] || s1.registration_type || "—"}
-                          {" • "}
-                          {LABELS[s1.pricing_type] || s1.pricing_type || "—"}
-                        </p>
+                      <td className="py-3.5 px-4 space-y-1">
+                        {item.razorpay_order_id ? (
+                          <div>
+                            <span className="inline-block font-mono text-xs font-semibold px-2 py-0.5 rounded-md bg-neutral-100 text-neutral-800 border border-neutral-200">
+                              {item.razorpay_order_id}
+                            </span>
+                          </div>
+                        ) : (
+                          <span className="text-xs text-neutral-400">—</span>
+                        )}
+                        {item.razorpay_payment_id && (
+                          <p className="font-mono text-[11px] text-neutral-500">
+                            Pay: {item.razorpay_payment_id}
+                          </p>
+                        )}
                       </td>
 
-                      <td className="py-3.5 px-4 font-semibold text-neutral-900">
+                      <td className="py-3.5 px-4">
+                        <div className="flex flex-wrap gap-1">
+                          <TagBadge
+                            text={membership?.label || s1.membership_type || "—"}
+                            cls={membership?.cls}
+                          />
+                          {s1.non_laa_sub_type && (
+                            <TagBadge
+                              text={subType?.label || s1.non_laa_sub_type}
+                              cls={subType?.cls}
+                            />
+                          )}
+                          {s1.registration_type && (
+                            <TagBadge
+                              text={regType?.label || s1.registration_type}
+                              cls={regType?.cls}
+                            />
+                          )}
+                          {s1.pricing_type && (
+                            <TagBadge
+                              text={pricing?.label || s1.pricing_type}
+                              cls={pricing?.cls}
+                            />
+                          )}
+                        </div>
+                      </td>
+
+                      <td className="py-3.5 px-4 font-semibold text-neutral-900 whitespace-nowrap">
                         ₹ {(item.amount ?? 0).toLocaleString("en-IN")}
                       </td>
 
                       <td className="py-3.5 px-4">
-                        <StatusBadge status={getPaymentDisplayStatus(reg)} />
+                        <StatusBadge status={item.status == "created" ? "Cancled" : item.status} />
                       </td>
 
                       <td className="py-3.5 px-4 text-xs text-neutral-500 whitespace-nowrap">
-                        {item.createdAt
-                          ? new Date(item.createdAt).toLocaleString("en-IN", {
+                        {item.paid_at || item.createdAt
+                          ? new Date(
+                              item.paid_at || item.createdAt
+                            ).toLocaleString("en-IN", {
                               day: "2-digit",
                               month: "short",
                               year: "numeric",

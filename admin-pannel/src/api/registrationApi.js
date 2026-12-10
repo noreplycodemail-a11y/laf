@@ -15,22 +15,23 @@ export const getRegistrationById = (id) => {
   return api.get(`/registrations/${id}`);
 };
 
-// Verify Payment
-export const verifyRegistrationPayment = (id) => {
-  return api.patch(`/registrations/${id}/verify-payment`);
-};
-
-// Reject Payment
-export const rejectRegistrationPayment = (id, data = {}) => {
-  return api.patch(`/registrations/${id}/reject-payment`, data);
-};
-
-// Approve Application
-export const approveRegistrationApplication = (id) => {
-  return api.patch(`/registrations/${id}/approve`);
-};
-
-// Reject Application
-export const rejectRegistrationApplication = (id, data = {}) => {
-  return api.patch(`/registrations/${id}/reject`, data);
-};
+// Action APIs commented out (Razorpay auto-confirms registrations; kept for future use)
+// // Verify Payment
+// export const verifyRegistrationPayment = (id) => {
+//   return api.patch(`/registrations/${id}/verify-payment`);
+// };
+//
+// // Reject Payment
+// export const rejectRegistrationPayment = (id, data = {}) => {
+//   return api.patch(`/registrations/${id}/reject-payment`, data);
+// };
+//
+// // Approve Application
+// export const approveRegistrationApplication = (id) => {
+//   return api.patch(`/registrations/${id}/approve`);
+// };
+//
+// // Reject Application
+// export const rejectRegistrationApplication = (id, data = {}) => {
+//   return api.patch(`/registrations/${id}/reject`, data);
+// };

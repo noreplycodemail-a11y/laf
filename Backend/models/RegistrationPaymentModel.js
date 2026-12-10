@@ -7,12 +7,18 @@ const registrationPaymentSchema = new Schema(
     registrationId: {
       type: Schema.Types.ObjectId,
       ref: "RegistrationModel",
-      required: true,
+      default: null,
     },
     amount: {
       type: Number,
       required: true,
       min: 0,
+    },
+
+    // Deferred registration payload stored until payment succeeds
+    pending_registration: {
+      type: Schema.Types.Mixed,
+      default: null,
     },
 
     // Razorpay fields
@@ -37,7 +43,7 @@ payment_method: {
 },
     status: {
       type: String,
-      enum: ["created", "paid", "failed", "refunded"],
+      enum: ["created", "processing", "paid", "failed", "refunded"],
       default: "created",
     },
     paid_at: { type: Date, default: null },

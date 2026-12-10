@@ -31,13 +31,13 @@ router.get("/", adminAuth, getAllRegistrations);
 router.get("/payments", adminAuth, getAllRegistrationPayments);
 router.get("/:id", adminAuth, getRegistrationById);
 
-// Payment — verify / reject
-router.patch("/:id/verify-payment", adminAuth, verifyPayment);
-router.patch("/:id/reject-payment", adminAuth, rejectPayment);
+// Payment — verify / reject (commented out: Razorpay payments auto-confirm registrations; kept for future use)
+// router.patch("/:id/verify-payment", adminAuth, verifyPayment);
+// router.patch("/:id/reject-payment", adminAuth, rejectPayment);
 
-// Application — approve / reject
-router.patch("/:id/approve", adminAuth, approveApplication);
-router.patch("/:id/reject", adminAuth, rejectApplication);
+// Application — approve / reject (commented out: no manual approval required; kept for future use)
+// router.patch("/:id/approve", adminAuth, approveApplication);
+// router.patch("/:id/reject", adminAuth, rejectApplication);
 
 // Razorpay
 router.post("/verify-payment", verifyRazorpayPayment);

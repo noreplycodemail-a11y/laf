@@ -41,10 +41,136 @@ const uploadPublicFile = (file, folder = "laf/registrations") => {
 };
 
 
+const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
+
+/**
+ * Atomically marks a Razorpay payment as paid and creates (or verifies)
+ * the linked RegistrationModel document exactly once across verify & webhook calls.
+ */
+const finalizePaidRegistration = async ({
+  razorpay_order_id,
+  razorpay_payment_id = "",
+  razorpay_signature = "",
+  payment_method = "",
+}) => {
+  const existing = await RegistrationPaymentModel.findOne({ razorpay_order_id });
+  if (!existing) {
+    return { status: 404, message: "Payment record not found", registration: null };
+  }
+
+  if (existing.status === "paid" && existing.registrationId) {
+    const registration = await RegistrationModel.findById(existing.registrationId);
+    return { status: 200, alreadyPaid: true, registration };
+  }
+
+  // Atomically claim the payment record to prevent duplicate registrations
+  // when verify-payment and Razorpay webhook fire concurrently.
+  const claimed = await RegistrationPaymentModel.findOneAndUpdate(
+    { razorpay_order_id, status: { $in: ["created", "failed"] } },
+    { $set: { status: "processing" } },
+    { new: true }
+  );
+
+  if (!claimed) {
+    // Another request is currently finalizing this order; wait briefly for it to complete.
+    for (let i = 0; i < 15; i++) {
+      await sleep(150);
+      const latest = await RegistrationPaymentModel.findOne({ razorpay_order_id });
+      if (latest?.status === "paid" && latest.registrationId) {
+        const registration = await RegistrationModel.findById(latest.registrationId);
+        return { status: 200, alreadyPaid: true, registration };
+      }
+      if (latest && latest.status !== "processing") {
+        break;
+      }
+    }
+    return {
+      status: 409,
+      message: "Payment is being processed. Please refresh or check shortly.",
+      registration: null,
+    };
+  }
+
+  try {
+    let registration = null;
+
+    if (claimed.registrationId) {
+      // Legacy flow compatibility: registration already existed before payment
+      registration = await RegistrationModel.findById(claimed.registrationId);
+      if (!registration) {
+        await RegistrationPaymentModel.updateOne(
+          { _id: claimed._id, status: "processing" },
+          { $set: { status: "created" } }
+        );
+        return { status: 404, message: "Registration not found", registration: null };
+      }
+
+      registration.payment_status = true;
+      registration.payment_status_actionAt = new Date();
+      registration.payment_rejection_reason = "";
+      if (razorpay_payment_id && !registration.step2?.txn_id) {
+        registration.step2 = {
+          ...(registration.step2?.toObject?.() || registration.step2 || {}),
+          txn_id: razorpay_payment_id,
+          payment_date: registration.step2?.payment_date || new Date(),
+        };
+      }
+      await registration.save();
+    } else if (claimed.pending_registration) {
+      const pending = claimed.pending_registration;
+      registration = await RegistrationModel.create({
+        step1: pending.step1,
+        step2: {
+          ...(pending.step2 || {}),
+          txn_id: pending.step2?.txn_id || razorpay_payment_id || "",
+          payment_date: pending.step2?.payment_date || new Date(),
+        },
+        payment_status: true,
+        payment_status_actionAt: new Date(),
+        payment_rejection_reason: "",
+      });
+    } else {
+      await RegistrationPaymentModel.updateOne(
+        { _id: claimed._id, status: "processing" },
+        { $set: { status: "created" } }
+      );
+      return {
+        status: 400,
+        message: "Registration data missing for this payment order",
+        registration: null,
+      };
+    }
+
+    claimed.registrationId = registration._id;
+    claimed.status = "paid";
+    if (razorpay_payment_id) claimed.razorpay_payment_id = razorpay_payment_id;
+    if (razorpay_signature) claimed.razorpay_signature = razorpay_signature;
+    if (payment_method) claimed.payment_method = payment_method;
+    claimed.paid_at = new Date();
+    claimed.pending_registration = null;
+    await claimed.save();
+
+    try {
+      const { subject, html } = paymentVerifiedEmail(registration);
+      sendEmail({ to: registration.step1.email, subject, html });
+    } catch (mailErr) {
+      console.error("Payment verified email error:", mailErr);
+    }
+
+    return { status: 200, alreadyPaid: false, registration };
+  } catch (err) {
+    await RegistrationPaymentModel.updateOne(
+      { _id: claimed._id, status: "processing", registrationId: null },
+      { $set: { status: "created" } }
+    );
+    throw err;
+  }
+};
+
+
 export const razorpayWebhook = async (req, res) => {
   try {
     const signature = req.headers["x-razorpay-signature"];
-    const eventId = req.headers["x-razorpay-event-id"];
 
     if (!signature) {
       return res.status(400).json({ success: false, message: "No signature" });
@@ -63,42 +189,20 @@ export const razorpayWebhook = async (req, res) => {
     const event = JSON.parse(req.rawBody);
 
     if (event.event === "payment.captured" || event.event === "order.paid") {
-      const paymentEntity =
-        event.payload?.payment?.entity || event.payload?.order?.entity;
+      const paymentEntity = event.payload?.payment?.entity;
+      const orderEntity = event.payload?.order?.entity;
 
-      const orderId = paymentEntity?.order_id;
-      const paymentId = paymentEntity?.id;
+      const orderId = paymentEntity?.order_id || orderEntity?.id;
+      const paymentId = paymentEntity?.id || "";
       const method = paymentEntity?.method || "";
 
       if (!orderId) return;
 
-      const payment = await RegistrationPaymentModel.findOne({
+      await finalizePaidRegistration({
         razorpay_order_id: orderId,
+        razorpay_payment_id: paymentId,
+        payment_method: method,
       });
-
-      if (!payment || payment.status === "paid") return; // idempotent
-
-      payment.status = "paid";
-      payment.razorpay_payment_id = paymentId || payment.razorpay_payment_id;
-      payment.payment_method = method;
-      payment.paid_at = new Date();
-      await payment.save();
-
-      const registration = await RegistrationModel.findById(payment.registrationId);
-      if (registration) {
-        registration.payment_status = true;
-        registration.payment_status_actionAt = new Date();
-        registration.payment_rejection_reason = "";
-        await registration.save();
-
-        // Email
-        try {
-          const { subject, html } = paymentVerifiedEmail(registration);
-          sendEmail({ to: registration.step1.email, subject, html });
-        } catch (mailErr) {
-          console.error("Webhook email error:", mailErr);
-        }
-      }
     }
 
     // Handle failure
@@ -108,7 +212,7 @@ export const razorpayWebhook = async (req, res) => {
       if (!orderId) return;
 
       await RegistrationPaymentModel.findOneAndUpdate(
-        { razorpay_order_id: orderId, status: { $ne: "paid" } },
+        { razorpay_order_id: orderId, status: { $nin: ["paid", "processing"] } },
         { status: "failed" }
       );
     }
@@ -122,13 +226,12 @@ export const razorpayWebhook = async (req, res) => {
 export const verifyRazorpayPayment = async (req, res) => {
   try {
     const {
-      registrationId,
       razorpay_order_id,
       razorpay_payment_id,
       razorpay_signature,
     } = req.body || {};
 
-    if (!registrationId || !razorpay_order_id || !razorpay_payment_id || !razorpay_signature) {
+    if (!razorpay_order_id || !razorpay_payment_id || !razorpay_signature) {
       return res.status(400).json({
         success: false,
         message: "Missing payment verification fields",
@@ -149,61 +252,26 @@ export const verifyRazorpayPayment = async (req, res) => {
       });
     }
 
-    // 2. Find registration + payment record
-    const registration = await RegistrationModel.findById(registrationId);
-    if (!registration) {
-      return res.status(404).json({
-        success: false,
-        message: "Registration not found",
-      });
-    }
-
-    const payment = await RegistrationPaymentModel.findOne({
-      registrationId,
+    // 2. Finalize payment & create (or retrieve) registration
+    const result = await finalizePaidRegistration({
       razorpay_order_id,
+      razorpay_payment_id,
+      razorpay_signature,
     });
 
-    if (!payment) {
-      return res.status(404).json({
+    if (result.status !== 200 || !result.registration) {
+      return res.status(result.status || 400).json({
         success: false,
-        message: "Payment record not found",
+        message: result.message || "Payment verification failed",
       });
-    }
-
-    // 3. Idempotency — already paid?
-    if (payment.status === "paid") {
-      return res.status(200).json({
-        success: true,
-        message: "Payment already verified",
-        data: registration,
-      });
-    }
-
-    // 4. Update payment record
-    payment.razorpay_payment_id = razorpay_payment_id;
-    payment.razorpay_signature = razorpay_signature;
-    payment.status = "paid";
-    payment.paid_at = new Date();
-    await payment.save();
-
-    // 5. Auto-verify payment on registration (admin still needs to approve)
-    registration.payment_status = true;
-    registration.payment_status_actionAt = new Date();
-    registration.payment_rejection_reason = "";
-    await registration.save();
-
-    // 6. Send payment verified email
-    try {
-      const { subject, html } = paymentVerifiedEmail(registration);
-      sendEmail({ to: registration.step1.email, subject, html });
-    } catch (mailErr) {
-      console.error("Payment verified email error:", mailErr);
     }
 
     return res.status(200).json({
       success: true,
-      message: "Payment verified successfully",
-      data: registration,
+      message: result.alreadyPaid
+        ? "Payment already verified"
+        : "Payment verified successfully",
+      data: result.registration,
     });
   } catch (error) {
     return res.status(500).json({ success: false, message: error.message });
@@ -320,7 +388,7 @@ export const createRegistration = async (req, res) => {
       paymentReceiptData = await uploadPublicFile(receiptFile, "laf/registrations/receipts");
     }
 
-    const doc = await RegistrationModel.create({
+    const registrationPayload = {
       step1: {
         ...step1,
         coa_certificate: coaCertificateData,
@@ -332,79 +400,81 @@ export const createRegistration = async (req, res) => {
         payment_receipt: paymentReceiptData,
         payment_date: step2.payment_date ? new Date(step2.payment_date) : null,
       },
-    });
+    };
 
-        // 🆕 PAID → Create Razorpay Order
-    let razorpayOrder = null;
-    let paymentRecord = null;
-
-    if (price > 0) {
-      try {
-        razorpayOrder = await createRazorpayOrder({
-          amount: price,
-          receipt: `reg_${doc._id}`,
-          notes: {
-            registrationId: String(doc._id),
-            email: doc.step1.email,
-            name: doc.step1.full_name,
-          },
-        });
-
-        paymentRecord = await RegistrationPaymentModel.create({
-          registrationId: doc._id,
-          amount: price,
-          razorpay_order_id: razorpayOrder.id,
-          status: "created",
-        });
-      } catch (rzpErr) {
-  // 🔍 DEBUG — actual error print
-  console.error("════════ RAZORPAY ORDER ERROR ════════");
-  console.error("Message:", rzpErr?.message);
-  console.error("Status:", rzpErr?.statusCode);
-  console.error("Error object:", rzpErr?.error);
-  console.error("Full:", JSON.stringify(rzpErr, null, 2));
-  console.error("═══════════════════════════════════════");
-
-  await RegistrationModel.findByIdAndDelete(doc._id);
-  return res.status(500).json({
-    success: false,
-    message: "Failed to initiate payment. Please try again.",
-  });
-}
-    }
-
-        // 🆕 Fire-and-forget email (only for free; paid will get after payment)
+    // FREE → Create registration immediately
     if (price === 0) {
+      const doc = await RegistrationModel.create(registrationPayload);
+
       try {
         const { subject, html } = registrationSuccessEmail(doc);
         sendEmail({ to: doc.step1.email, subject, html });
       } catch (mailErr) {
         console.error("Registration email error:", mailErr);
       }
+
+      return res.status(201).json({
+        success: true,
+        message: "Registration confirmed",
+        data: {
+          registration: doc,
+          payment: null,
+        },
+      });
     }
 
-    return res.status(201).json({
+    // PAID → Create Razorpay Order first; RegistrationModel is created only after payment succeeds
+    let razorpayOrder = null;
+    try {
+      const receiptId = `reg_${Date.now()}_${Math.random().toString(36).slice(2, 8)}`;
+      razorpayOrder = await createRazorpayOrder({
+        amount: price,
+        receipt: receiptId,
+        notes: {
+          email: step1.email,
+          name: step1.full_name,
+        },
+      });
+
+      await RegistrationPaymentModel.create({
+        registrationId: null,
+        amount: price,
+        razorpay_order_id: razorpayOrder.id,
+        status: "created",
+        pending_registration: registrationPayload,
+      });
+    } catch (rzpErr) {
+      console.error("════════ RAZORPAY ORDER ERROR ════════");
+      console.error("Message:", rzpErr?.message);
+      console.error("Status:", rzpErr?.statusCode);
+      console.error("Error object:", rzpErr?.error);
+      console.error("Full:", JSON.stringify(rzpErr, null, 2));
+      console.error("═══════════════════════════════════════");
+
+      return res.status(500).json({
+        success: false,
+        message: "Failed to initiate payment. Please try again.",
+      });
+    }
+
+    return res.status(200).json({
       success: true,
-      message: price === 0
-        ? "Registration confirmed"
-        : "Registration created. Please complete payment.",
+      message: "Payment initiated. Please complete payment to confirm registration.",
       data: {
-        registration: doc,
-        payment: razorpayOrder
-          ? {
-              key_id: process.env.RAZORPAY_KEY_ID,
-              order_id: razorpayOrder.id,
-              amount: razorpayOrder.amount,
-              currency: razorpayOrder.currency,
-              name: "Lucknow Architecture Festival",
-              description: "Registration Fee",
-              prefill: {
-                name: doc.step1.full_name,
-                email: doc.step1.email,
-                contact: doc.step1.phone,
-              },
-            }
-          : null,
+        registration: null,
+        payment: {
+          key_id: process.env.RAZORPAY_KEY_ID,
+          order_id: razorpayOrder.id,
+          amount: razorpayOrder.amount,
+          currency: razorpayOrder.currency,
+          name: "Lucknow Architecture Festival",
+          description: "Registration Fee",
+          prefill: {
+            name: step1.full_name,
+            email: step1.email,
+            contact: step1.phone,
+          },
+        },
       },
     });
   } catch (error) {
@@ -459,7 +529,13 @@ export const getAllRegistrations = async (req, res) => {
     if (from || to) {
       filter.createdAt = {};
       if (from) filter.createdAt.$gte = new Date(from);
-      if (to) filter.createdAt.$lte = new Date(to);
+      if (to) {
+        const toDate = new Date(to);
+        if (!String(to).includes("T")) {
+          toDate.setUTCHours(23, 59, 59, 999);
+        }
+        filter.createdAt.$lte = toDate;
+      }
     }
 
     const pageNum = Math.max(1, parseInt(page));
@@ -682,10 +758,12 @@ export const getAllRegistrationPayments = async (req, res) => {
       page = 1,
       limit = 10,
       search = "",
-      payment_status,
+      status,
       registration_type,
       membership_type,
       pricing_type,
+      from,
+      to,
     } = req.query;
 
     const matchStage = {};
@@ -693,23 +771,37 @@ export const getAllRegistrationPayments = async (req, res) => {
     if (search && search.trim()) {
       const rx = new RegExp(search.trim(), "i");
       matchStage.$or = [
-        { "registrationId.step1.full_name": rx },
-        { "registrationId.step1.phone": rx },
-        { "registrationId.step1.email": rx },
+        { "applicantStep1.full_name": rx },
+        { "applicantStep1.phone": rx },
+        { "applicantStep1.email": rx },
+        { razorpay_order_id: rx },
+        { razorpay_payment_id: rx },
       ];
     }
 
-    if (payment_status !== undefined && payment_status !== "") {
-      matchStage["registrationId.payment_status"] = payment_status === "true";
+    if (status && ["created", "paid", "failed"].includes(status)) {
+      matchStage.status = status;
     }
     if (registration_type) {
-      matchStage["registrationId.step1.registration_type"] = registration_type;
+      matchStage["applicantStep1.registration_type"] = registration_type;
     }
     if (membership_type) {
-      matchStage["registrationId.step1.membership_type"] = membership_type;
+      matchStage["applicantStep1.membership_type"] = membership_type;
     }
     if (pricing_type) {
-      matchStage["registrationId.step1.pricing_type"] = pricing_type;
+      matchStage["applicantStep1.pricing_type"] = pricing_type;
+    }
+
+    if (from || to) {
+      matchStage.createdAt = {};
+      if (from) matchStage.createdAt.$gte = new Date(from);
+      if (to) {
+        const toDate = new Date(to);
+        if (!String(to).includes("T")) {
+          toDate.setUTCHours(23, 59, 59, 999);
+        }
+        matchStage.createdAt.$lte = toDate;
+      }
     }
 
     const pageNum = Math.max(1, parseInt(page));
@@ -725,7 +817,19 @@ export const getAllRegistrationPayments = async (req, res) => {
           as: "registrationId",
         },
       },
-      { $unwind: "$registrationId" },
+      {
+        $unwind: {
+          path: "$registrationId",
+          preserveNullAndEmptyArrays: true,
+        },
+      },
+      {
+        $addFields: {
+          applicantStep1: {
+            $ifNull: ["$registrationId.step1", "$pending_registration.step1"],
+          },
+        },
+      },
       ...(Object.keys(matchStage).length ? [{ $match: matchStage }] : []),
       { $sort: { createdAt: -1 } },
       {

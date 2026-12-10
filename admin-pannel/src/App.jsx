@@ -18,9 +18,7 @@ import Engineers from "./pages/Engineers";
 import Exhibitors from "./pages/Exhibitors";
 import Payments from "./pages/Payments";
 import Contact from "./pages/Contact";
-import LaaMembers from "./pages/LaaMembers";
-import NonLaaMembers from "./pages/NonLaaMembers";
-import Students from "./pages/Students";
+import Registrations from "./pages/Registrations";
 import RegistrationDetailsPage from "./pages/RegistrationDetailsPage";
 import RegistrationPayments from "./pages/RegistrationPayments";
 
@@ -74,6 +72,11 @@ const App = () => {
               />
 
               <Route
+                path="/dashboard-new"
+                element={<DashboardNew />}
+              />
+
+              <Route
                 path="/architects"
                 element={<Architects />}
               />
@@ -99,18 +102,23 @@ const App = () => {
               />
 
               <Route
+                path="/registrations"
+                element={<Registrations />}
+              />
+
+              <Route
                 path="/registrations/laa-members"
-                element={<LaaMembers />}
+                element={<Navigate to="/registrations?tab=laa_members" replace />}
               />
 
               <Route
                 path="/registrations/non-laa-members"
-                element={<NonLaaMembers />}
+                element={<Navigate to="/registrations?tab=supporting_organisation" replace />}
               />
 
               <Route
                 path="/registrations/students"
-                element={<Students />}
+                element={<Navigate to="/registrations?tab=students" replace />}
               />
 
               <Route

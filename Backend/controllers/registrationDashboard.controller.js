@@ -12,14 +12,10 @@ export const getRegistrationDashboard = async (req, res) => {
       students,
       freeRegistrations,
       paidRegistrations,
-
-      paymentVerified,
-      paymentRejected,
-      paymentPending,
-
-      applicationApproved,
-      applicationRejected,
-      applicationPending,
+      registrationOnly,
+      registrationPlusStay,
+      earlyBirdCount,
+      standardCount,
 
       paymentAgg,
       recentRegistrations,
@@ -41,151 +37,40 @@ export const getRegistrationDashboard = async (req, res) => {
         $or: [{ "step1.price": 0 }, { "step1.price": null }],
       }),
       RegistrationModel.countDocuments({ "step1.price": { $gt: 0 } }),
+      RegistrationModel.countDocuments({ "step1.registration_type": "registration" }),
+      RegistrationModel.countDocuments({ "step1.registration_type": "registration_plus_stay" }),
+      RegistrationModel.countDocuments({ "step1.pricing_type": "early_bird" }),
+      RegistrationModel.countDocuments({ "step1.pricing_type": "standard" }),
 
-      // Registration payment status counts
-      RegistrationModel.countDocuments({ payment_status: true }),
-      RegistrationModel.countDocuments({
-        payment_status: false,
-        payment_rejection_reason: { $exists: true, $ne: "" },
-      }),
-      RegistrationModel.countDocuments({
-        payment_status: false,
-        $or: [
-          { payment_rejection_reason: "" },
-          { payment_rejection_reason: null },
-          { payment_rejection_reason: { $exists: false } },
-        ],
-      }),
-
-      // Application status counts
-      RegistrationModel.countDocuments({ application_status: true }),
-      RegistrationModel.countDocuments({
-        application_status: false,
-        rejection_reason: { $exists: true, $ne: "" },
-      }),
-      RegistrationModel.countDocuments({
-        application_status: false,
-        $or: [
-          { rejection_reason: "" },
-          { rejection_reason: null },
-          { rejection_reason: { $exists: false } },
-        ],
-      }),
-
-      // Payment collection stats (joined with RegistrationModel)
+      // Payment collection stats grouped by Razorpay order status (created, paid, failed)
       RegistrationPaymentModel.aggregate([
-        {
-          $lookup: {
-            from: RegistrationModel.collection.name,
-            localField: "registrationId",
-            foreignField: "_id",
-            as: "reg",
-          },
-        },
-        { $unwind: "$reg" },
         {
           $group: {
             _id: null,
             totalCount: { $sum: 1 },
             totalAmount: { $sum: "$amount" },
-            approvedCount: {
-              $sum: { $cond: [{ $eq: ["$reg.payment_status", true] }, 1, 0] },
+            paidCount: {
+              $sum: { $cond: [{ $eq: ["$status", "paid"] }, 1, 0] },
             },
-            approvedAmount: {
+            paidAmount: {
               $sum: {
-                $cond: [{ $eq: ["$reg.payment_status", true] }, "$amount", 0],
+                $cond: [{ $eq: ["$status", "paid"] }, "$amount", 0],
               },
             },
-            rejectedCount: {
+            createdCount: {
+              $sum: { $cond: [{ $eq: ["$status", "created"] }, 1, 0] },
+            },
+            createdAmount: {
               $sum: {
-                $cond: [
-                  {
-                    $and: [
-                      { $eq: ["$reg.payment_status", false] },
-                      {
-                        $gt: [
-                          {
-                            $strLenCP: {
-                              $ifNull: ["$reg.payment_rejection_reason", ""],
-                            },
-                          },
-                          0,
-                        ],
-                      },
-                    ],
-                  },
-                  1,
-                  0,
-                ],
+                $cond: [{ $eq: ["$status", "created"] }, "$amount", 0],
               },
             },
-            rejectedAmount: {
-              $sum: {
-                $cond: [
-                  {
-                    $and: [
-                      { $eq: ["$reg.payment_status", false] },
-                      {
-                        $gt: [
-                          {
-                            $strLenCP: {
-                              $ifNull: ["$reg.payment_rejection_reason", ""],
-                            },
-                          },
-                          0,
-                        ],
-                      },
-                    ],
-                  },
-                  "$amount",
-                  0,
-                ],
-              },
+            failedCount: {
+              $sum: { $cond: [{ $eq: ["$status", "failed"] }, 1, 0] },
             },
-            pendingCount: {
+            failedAmount: {
               $sum: {
-                $cond: [
-                  {
-                    $and: [
-                      { $eq: ["$reg.payment_status", false] },
-                      {
-                        $eq: [
-                          {
-                            $strLenCP: {
-                              $ifNull: ["$reg.payment_rejection_reason", ""],
-                            },
-                          },
-                          0,
-                        ],
-                      },
-                    ],
-                  },
-                  1,
-                  0,
-                ],
-              },
-            },
-            pendingAmount: {
-              $sum: {
-                $cond: [
-                  {
-                    $and: [
-                      { $eq: ["$reg.payment_status", false] },
-                      {
-                        $eq: [
-                          {
-                            $strLenCP: {
-                              $ifNull: ["$reg.payment_rejection_reason", ""],
-                            },
-                          },
-                          0,
-                        ],
-                      },
-                    ],
-                  },
-                  "$amount",
-                  0,
-                ],
+                $cond: [{ $eq: ["$status", "failed"] }, "$amount", 0],
               },
             },
           },
@@ -207,12 +92,12 @@ export const getRegistrationDashboard = async (req, res) => {
     const pStats = paymentAgg[0] || {
       totalCount: 0,
       totalAmount: 0,
-      approvedCount: 0,
-      approvedAmount: 0,
-      rejectedCount: 0,
-      rejectedAmount: 0,
-      pendingCount: 0,
-      pendingAmount: 0,
+      paidCount: 0,
+      paidAmount: 0,
+      createdCount: 0,
+      createdAmount: 0,
+      failedCount: 0,
+      failedAmount: 0,
     };
 
     return res.status(200).json({
@@ -227,26 +112,20 @@ export const getRegistrationDashboard = async (req, res) => {
           students,
           free: freeRegistrations,
           paid: paidRegistrations,
-        },
-        registrationPaymentStatus: {
-          verified: paymentVerified,
-          pending: paymentPending,
-          rejected: paymentRejected,
-        },
-        applicationStatus: {
-          approved: applicationApproved,
-          pending: applicationPending,
-          rejected: applicationRejected,
+          registrationOnly,
+          registrationPlusStay,
+          earlyBird: earlyBirdCount,
+          standard: standardCount,
         },
         payments: {
           total: pStats.totalCount,
           totalAmount: pStats.totalAmount,
-          approved: pStats.approvedCount,
-          approvedAmount: pStats.approvedAmount,
-          pending: pStats.pendingCount,
-          pendingAmount: pStats.pendingAmount,
-          rejected: pStats.rejectedCount,
-          rejectedAmount: pStats.rejectedAmount,
+          paid: pStats.paidCount,
+          paidAmount: pStats.paidAmount,
+          created: pStats.createdCount,
+          createdAmount: pStats.createdAmount,
+          failed: pStats.failedCount,
+          failedAmount: pStats.failedAmount,
         },
         chartBreakdown: [
           { name: "LAA Members", count: laaMembers },

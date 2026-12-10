@@ -11,6 +11,7 @@ import {
   RefreshCw,
   Eye,
   ClipboardList,
+  Layers,
 } from "lucide-react";
 import {
   ResponsiveContainer,
@@ -29,28 +30,13 @@ const LABELS = {
   laa_members: "LAA Members",
   non_laa_members: "Non-LAA Members",
   students: "Students",
-  supporting_organisation: "Supporting Organisation",
+  supporting_organisation: "Supporting Org",
   other_architects: "Other Architects",
   registration: "Registration Only",
   registration_plus_stay: "Registration + Stay",
 };
 
 const PILLAR_COLORS = ["#dc2626", "#2563eb", "#16a34a"];
-
-const getPaymentStatus = (reg) => {
-  if (!reg) return "pending";
-  if (reg.step1?.price == null || reg.step1?.price === 0) return "free";
-  if (reg.payment_status) return "verified";
-  if (reg.payment_rejection_reason) return "rejected";
-  return "pending";
-};
-
-const getApplicationStatus = (reg) => {
-  if (!reg) return "pending";
-  if (reg.application_status) return "approved";
-  if (reg.rejection_reason) return "rejected";
-  return "pending";
-};
 
 const DashboardNew = () => {
   const navigate = useNavigate();
@@ -106,8 +92,6 @@ const DashboardNew = () => {
   }
 
   const regStats = data?.registrations || {};
-  const regPayStats = data?.registrationPaymentStatus || {};
-  const appStats = data?.applicationStatus || {};
   const payStats = data?.payments || {};
   const chartData = data?.chartBreakdown || [];
   const recentRegistrations = data?.recentRegistrations || [];
@@ -122,7 +106,7 @@ const DashboardNew = () => {
             Registration Dashboard
           </h1>
           <p className="text-sm text-neutral-500 mt-1">
-            Overview of registrations, verifications, and payments
+            Overview of registrations and Razorpay payments
           </p>
         </div>
 
@@ -209,64 +193,48 @@ const DashboardNew = () => {
         </div>
       </div>
 
-      {/* Verification & Payment Collection Summary (3 Cards) */}
-      <div className="grid grid-cols-1 lg:grid-cols-3 gap-4">
-        {/* Registration Payment Verification */}
+      {/* Registration Types & Razorpay Payments Summary (2 Cards) */}
+      <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
+        {/* Registration Types & Pricing Tiers */}
         <div className="bg-white rounded-2xl border border-neutral-200 p-5 shadow-sm space-y-3">
-          <h2 className="text-sm font-bold text-neutral-900">
-            Registration Payment Status
-          </h2>
-          <div className="grid grid-cols-3 gap-2 text-center">
-            <div className="p-3 rounded-xl bg-emerald-50 border border-emerald-100">
-              <CheckCircle2 size={16} className="text-emerald-600 mx-auto" />
-              <p className="text-lg font-bold text-emerald-700 mt-1">
-                {regPayStats.verified ?? 0}
-              </p>
-              <p className="text-[11px] font-medium text-emerald-700">Verified</p>
-            </div>
-            <div className="p-3 rounded-xl bg-amber-50 border border-amber-100">
-              <Clock size={16} className="text-amber-600 mx-auto" />
-              <p className="text-lg font-bold text-amber-700 mt-1">
-                {regPayStats.pending ?? 0}
-              </p>
-              <p className="text-[11px] font-medium text-amber-700">Pending</p>
-            </div>
-            <div className="p-3 rounded-xl bg-red-50 border border-red-100">
-              <XCircle size={16} className="text-red-600 mx-auto" />
-              <p className="text-lg font-bold text-red-700 mt-1">
-                {regPayStats.rejected ?? 0}
-              </p>
-              <p className="text-[11px] font-medium text-red-700">Rejected</p>
-            </div>
+          <div className="flex items-center justify-between">
+            <h2 className="text-sm font-bold text-neutral-900">
+              Registration Types & Pricing Tiers
+            </h2>
+            <Layers size={16} className="text-red-600" />
           </div>
-        </div>
-
-        {/* Application Status */}
-        <div className="bg-white rounded-2xl border border-neutral-200 p-5 shadow-sm space-y-3">
-          <h2 className="text-sm font-bold text-neutral-900">
-            Application Status
-          </h2>
-          <div className="grid grid-cols-3 gap-2 text-center">
-            <div className="p-3 rounded-xl bg-emerald-50 border border-emerald-100">
-              <CheckCircle2 size={16} className="text-emerald-600 mx-auto" />
-              <p className="text-lg font-bold text-emerald-700 mt-1">
-                {appStats.approved ?? 0}
+          <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 text-center">
+            <div className="p-3 rounded-xl bg-slate-50 border border-slate-200/80">
+              <p className="text-lg font-bold text-slate-800">
+                {regStats.registrationOnly ?? 0}
               </p>
-              <p className="text-[11px] font-medium text-emerald-700">Approved</p>
+              <p className="text-[11px] font-medium text-slate-600">
+                Reg. Only
+              </p>
+            </div>
+            <div className="p-3 rounded-xl bg-purple-50 border border-purple-100">
+              <p className="text-lg font-bold text-purple-700">
+                {regStats.registrationPlusStay ?? 0}
+              </p>
+              <p className="text-[11px] font-medium text-purple-700">
+                Reg + Stay
+              </p>
+            </div>
+            <div className="p-3 rounded-xl bg-teal-50 border border-teal-100">
+              <p className="text-lg font-bold text-teal-700">
+                {regStats.earlyBird ?? 0}
+              </p>
+              <p className="text-[11px] font-medium text-teal-700">
+                Early Bird
+              </p>
             </div>
             <div className="p-3 rounded-xl bg-amber-50 border border-amber-100">
-              <Clock size={16} className="text-amber-600 mx-auto" />
-              <p className="text-lg font-bold text-amber-700 mt-1">
-                {appStats.pending ?? 0}
+              <p className="text-lg font-bold text-amber-700">
+                {regStats.standard ?? 0}
               </p>
-              <p className="text-[11px] font-medium text-amber-700">Pending</p>
-            </div>
-            <div className="p-3 rounded-xl bg-red-50 border border-red-100">
-              <XCircle size={16} className="text-red-600 mx-auto" />
-              <p className="text-lg font-bold text-red-700 mt-1">
-                {appStats.rejected ?? 0}
+              <p className="text-[11px] font-medium text-amber-700">
+                Standard
               </p>
-              <p className="text-[11px] font-medium text-red-700">Rejected</p>
             </div>
           </div>
         </div>
@@ -275,39 +243,42 @@ const DashboardNew = () => {
         <div className="bg-white rounded-2xl border border-neutral-200 p-5 shadow-sm space-y-3">
           <div className="flex items-center justify-between">
             <h2 className="text-sm font-bold text-neutral-900">
-              Payments Collection
+              Razorpay Orders Summary
             </h2>
             <span className="inline-flex items-center gap-1 text-xs font-bold text-neutral-800">
               <CreditCard size={14} className="text-red-600" />
-              {payStats.total ?? 0} (₹ {(payStats.totalAmount ?? 0).toLocaleString("en-IN")})
+              {payStats.total ?? 0} Orders
             </span>
           </div>
           <div className="grid grid-cols-3 gap-2 text-center">
             <div className="p-3 rounded-xl bg-emerald-50 border border-emerald-100">
-              <p className="text-lg font-bold text-emerald-700">
-                {payStats.approved ?? 0}
+              <CheckCircle2 size={15} className="text-emerald-600 mx-auto" />
+              <p className="text-lg font-bold text-emerald-700 mt-1">
+                {payStats.paid ?? 0}
               </p>
-              <p className="text-[11px] font-medium text-emerald-700">Approved</p>
+              <p className="text-[11px] font-medium text-emerald-700">Paid</p>
               <p className="text-[10px] text-emerald-600 mt-0.5">
-                ₹ {(payStats.approvedAmount ?? 0).toLocaleString("en-IN")}
+                ₹ {(payStats.paidAmount ?? 0).toLocaleString("en-IN")}
               </p>
             </div>
             <div className="p-3 rounded-xl bg-amber-50 border border-amber-100">
-              <p className="text-lg font-bold text-amber-700">
-                {payStats.pending ?? 0}
+              <Clock size={15} className="text-amber-600 mx-auto" />
+              <p className="text-lg font-bold text-amber-700 mt-1">
+                {payStats.created ?? 0}
               </p>
-              <p className="text-[11px] font-medium text-amber-700">Pending</p>
+              <p className="text-[11px] font-medium text-amber-700">Created</p>
               <p className="text-[10px] text-amber-600 mt-0.5">
-                ₹ {(payStats.pendingAmount ?? 0).toLocaleString("en-IN")}
+                ₹ {(payStats.createdAmount ?? 0).toLocaleString("en-IN")}
               </p>
             </div>
             <div className="p-3 rounded-xl bg-red-50 border border-red-100">
-              <p className="text-lg font-bold text-red-700">
-                {payStats.rejected ?? 0}
+              <XCircle size={15} className="text-red-600 mx-auto" />
+              <p className="text-lg font-bold text-red-700 mt-1">
+                {payStats.failed ?? 0}
               </p>
-              <p className="text-[11px] font-medium text-red-700">Rejected</p>
+              <p className="text-[11px] font-medium text-red-700">Failed</p>
               <p className="text-[10px] text-red-600 mt-0.5">
-                ₹ {(payStats.rejectedAmount ?? 0).toLocaleString("en-IN")}
+                ₹ {(payStats.failedAmount ?? 0).toLocaleString("en-IN")}
               </p>
             </div>
           </div>
@@ -350,7 +321,13 @@ const DashboardNew = () => {
             <h2 className="text-base font-bold text-neutral-900">
               Recent Registrations
             </h2>
-            <span className="text-xs text-neutral-500">Latest 5</span>
+            <button
+              type="button"
+              onClick={() => navigate("/registrations")}
+              className="text-xs font-semibold text-red-600 hover:underline cursor-pointer"
+            >
+              View All
+            </button>
           </div>
 
           <div className="overflow-x-auto">
@@ -359,7 +336,7 @@ const DashboardNew = () => {
                 <tr className="border-b border-neutral-200 bg-neutral-50/80 text-[11px] font-semibold uppercase text-neutral-500">
                   <th className="py-3 px-4">Applicant</th>
                   <th className="py-3 px-4">Category</th>
-                  <th className="py-3 px-4">Status</th>
+                  <th className="py-3 px-4">Amount</th>
                   <th className="py-3 px-4 text-right">Action</th>
                 </tr>
               </thead>
@@ -373,6 +350,7 @@ const DashboardNew = () => {
                 ) : (
                   recentRegistrations.map((item) => {
                     const s1 = item.step1 || {};
+                    const isFree = s1.price == null || s1.price === 0;
                     return (
                       <tr key={item._id} className="hover:bg-neutral-50/70">
                         <td className="py-3 px-4">
@@ -381,16 +359,19 @@ const DashboardNew = () => {
                           </p>
                           <p className="text-xs text-neutral-500">{s1.phone}</p>
                         </td>
-                        <td className="py-3 px-4 text-xs text-neutral-700">
-                          {LABELS[s1.membership_type] || s1.membership_type}
+                        <td className="py-3 px-4">
+                          <span className="inline-block px-2 py-0.5 rounded-full text-[11px] font-semibold bg-neutral-100 text-neutral-700 border border-neutral-200">
+                            {LABELS[s1.membership_type] || s1.membership_type}
+                          </span>
                         </td>
-                        <td className="py-3 px-4 space-y-1">
-                          <div>
-                            <StatusBadge status={getPaymentStatus(item)} />
-                          </div>
-                          <div>
-                            <StatusBadge status={getApplicationStatus(item)} />
-                          </div>
+                        <td className="py-3 px-4">
+                          {isFree ? (
+                            <StatusBadge status="free" />
+                          ) : (
+                            <span className="font-semibold text-neutral-900">
+                              ₹ {(s1.price ?? 0).toLocaleString("en-IN")}
+                            </span>
+                          )}
                         </td>
                         <td className="py-3 px-4 text-right">
                           <button
@@ -416,7 +397,13 @@ const DashboardNew = () => {
             <h2 className="text-base font-bold text-neutral-900">
               Recent Payments
             </h2>
-            <span className="text-xs text-neutral-500">Latest 5</span>
+            <button
+              type="button"
+              onClick={() => navigate("/registration-payments")}
+              className="text-xs font-semibold text-red-600 hover:underline cursor-pointer"
+            >
+              View All
+            </button>
           </div>
 
           <div className="overflow-x-auto">
@@ -424,7 +411,7 @@ const DashboardNew = () => {
               <thead>
                 <tr className="border-b border-neutral-200 bg-neutral-50/80 text-[11px] font-semibold uppercase text-neutral-500">
                   <th className="py-3 px-4">Applicant</th>
-                  <th className="py-3 px-4">Amount</th>
+                  <th className="py-3 px-4">Order / Amount</th>
                   <th className="py-3 px-4">Status</th>
                   <th className="py-3 px-4">Date</th>
                 </tr>
@@ -438,21 +425,30 @@ const DashboardNew = () => {
                   </tr>
                 ) : (
                   recentPayments.map((p) => {
-                    const reg = p.registrationId || {};
-                    const s1 = reg.step1 || {};
+                    const s1 =
+                      p.registrationId?.step1 ||
+                      p.pending_registration?.step1 ||
+                      {};
                     return (
                       <tr key={p._id} className="hover:bg-neutral-50/70">
                         <td className="py-3 px-4">
                           <p className="font-semibold text-neutral-900">
-                            {s1.title} {s1.full_name}
+                            {s1.title} {s1.full_name || "—"}
                           </p>
                           <p className="text-xs text-neutral-500">{s1.phone}</p>
                         </td>
-                        <td className="py-3 px-4 font-semibold text-neutral-900">
-                          ₹ {(p.amount ?? 0).toLocaleString("en-IN")}
+                        <td className="py-3 px-4">
+                          <p className="font-semibold text-neutral-900">
+                            ₹ {(p.amount ?? 0).toLocaleString("en-IN")}
+                          </p>
+                          {p.razorpay_order_id && (
+                            <p className="font-mono text-[10px] text-neutral-500">
+                              {p.razorpay_order_id}
+                            </p>
+                          )}
                         </td>
                         <td className="py-3 px-4">
-                          <StatusBadge status={getPaymentStatus(reg)} />
+                          <StatusBadge status={p.status || "created"} />
                         </td>
                         <td className="py-3 px-4 text-xs text-neutral-500 whitespace-nowrap">
                           {p.createdAt

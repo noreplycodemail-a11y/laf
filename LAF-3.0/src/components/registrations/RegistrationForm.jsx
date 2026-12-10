@@ -134,6 +134,7 @@ const RegistrationForm = () => {
   const set = (field, value) => {
     if (loading) return;
     setBanner(null);
+    setPendingPayment(null);
     setFormData((prev) => ({ ...prev, [field]: value }));
   };
 
@@ -257,7 +258,6 @@ const RegistrationForm = () => {
               method: "POST",
               headers: { "Content-Type": "application/json" },
               body: JSON.stringify({
-                registrationId: payment.registrationId,
                 razorpay_order_id: response.razorpay_order_id,
                 razorpay_payment_id: response.razorpay_payment_id,
                 razorpay_signature: response.razorpay_signature,
@@ -384,9 +384,8 @@ const RegistrationForm = () => {
         return;
       }
 
-      const paymentData = { ...payment, registrationId: registration._id };
-      setPendingPayment(paymentData);
-      openRazorpayModal(paymentData);
+      setPendingPayment(payment);
+      openRazorpayModal(payment);
     } catch (error) {
       const errorMsg =
         error.message || "Something went wrong. Please try again.";
