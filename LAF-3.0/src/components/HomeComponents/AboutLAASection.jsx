@@ -928,78 +928,7 @@ const AboutLAASection = () => {
         {/* =====================================================
             MENTOR & PATRONS SHOWCASE (RED CURVED ARCH DESIGN)
         ====================================================== */}
-        <div className="mt-14 sm:mt-16 mb-8">
-          <div className="flex flex-col lg:flex-row items-center lg:items-start justify-center gap-12 sm:gap-14 lg:gap-24 xl:gap-28 max-w-7xl mx-auto">
-            {/* 1. MENTOR SECTION */}
-            <div className="flex flex-col items-center shrink-0">
-              <h3 className="font-sans font-bold text-2xl sm:text-3xl md:text-4xl text-[#1E3A8A] text-center mb-6 sm:mb-8 tracking-tight">
-                Mentor
-              </h3>
-
-              <motion.div
-                initial={{ opacity: 0, y: 15 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ duration: 0.4 }}
-                className="group flex flex-col items-center text-center w-full max-w-[160px]"
-              >
-                {/* Red Curved Arch Frame (Equal Box) */}
-                <div className="relative w-28 h-40 sm:w-32 sm:h-44 md:w-36 md:h-48 rounded-t-full border-2 border-[#D8232A] bg-white overflow-hidden flex items-end justify-center shadow-xs group-hover:shadow-[0_8px_24px_rgba(216,35,42,0.18)] transition-all duration-300">
-                  <img
-                    src={mentorData.image}
-                    alt={mentorData.name}
-                    className="w-full aspect-square object-cover object-bottom group-hover:scale-105 transition-transform duration-500"
-                    loading="lazy"
-                  />
-                </div>
-
-                {/* Name Only */}
-                <div className="mt-3.5 w-full flex flex-col items-center">
-                  <h4 className="font-sans font-bold text-xs sm:text-sm md:text-base text-neutral-800 group-hover:text-[#D8232A] transition-colors leading-snug">
-                    {mentorData.name}
-                  </h4>
-                </div>
-              </motion.div>
-            </div>
-
-            {/* 2. PATRONS SECTION */}
-            <div className="flex flex-col items-center">
-              <h3 className="font-sans font-bold text-2xl sm:text-3xl md:text-4xl text-[#1E3A8A] text-center mb-6 sm:mb-8 tracking-tight">
-                Patrons
-              </h3>
-
-              <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 sm:gap-6 md:gap-8 justify-items-center">
-                {patronsData.map((person, index) => (
-                  <motion.div
-                    key={person.name}
-                    initial={{ opacity: 0, y: 15 }}
-                    whileInView={{ opacity: 1, y: 0 }}
-                    viewport={{ once: true }}
-                    transition={{ duration: 0.35, delay: index * 0.08 }}
-                    className="group flex flex-col items-center text-center w-full max-w-[160px]"
-                  >
-                    {/* Red Curved Arch Frame (Equal Box) */}
-                    <div className="relative w-28 h-40 sm:w-32 sm:h-44 md:w-36 md:h-48 rounded-t-full border-2 border-[#D8232A] bg-white overflow-hidden flex items-end justify-center shadow-xs group-hover:shadow-[0_8px_24px_rgba(216,35,42,0.18)] transition-all duration-300">
-                      <img
-                        src={person.image}
-                        alt={person.name}
-                        className="w-full aspect-square object-cover object-bottom group-hover:scale-105 transition-transform duration-500"
-                        loading="lazy"
-                      />
-                    </div>
-
-                    {/* Name Only */}
-                    <div className="mt-3.5 w-full flex flex-col items-center">
-                      <h4 className="font-sans font-bold text-xs sm:text-sm md:text-base text-neutral-800 group-hover:text-[#D8232A] transition-colors leading-snug">
-                        {person.name}
-                      </h4>
-                    </div>
-                  </motion.div>
-                ))}
-              </div>
-            </div>
-          </div>
-        </div>
+        <MentorAndPatronsShowcase />
 
         {/* =====================================================
             LAA COMMITTEES FOR LAF 3.0 SHOWCASE
@@ -1029,59 +958,7 @@ const AboutLAASection = () => {
           </div>
 
           {/* 3 COLUMNS PER ROW GRID (DESIGNED ONLY FOR FOLDERS PRESENT) */}
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 sm:gap-10 lg:gap-12">
-            {laaCommitteesDisplay.map((committee, idx) => (
-              <motion.div
-                key={committee.id}
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ duration: 0.4, delay: idx * 0.08 }}
-                className="flex flex-col items-center text-center"
-              >
-                {/* Committee Title */}
-                <h3 className="font-sans font-bold text-lg sm:text-xl text-[#1E3A8A] text-center mb-6 min-h-[3rem] flex items-center justify-center">
-                  {committee.title}
-                </h3>
-
-                {/* 2 Leads in Red Curved Arch Boxes side-by-side */}
-                <div className="grid grid-cols-2 gap-4 sm:gap-5 w-full max-w-sm justify-items-center">
-                  {committee.leads.map((lead) => (
-                    <div key={lead.name} className="group flex flex-col items-center text-center w-28 sm:w-32 md:w-36">
-                      {/* Red Curved Arch Frame (Matching Intellect Council Box Size) */}
-                      <div className="relative w-28 h-32 sm:w-32 sm:h-36 md:w-36 md:h-40 rounded-t-full border-2 border-[#D8232A] bg-white overflow-hidden flex items-end justify-center shadow-xs group-hover:shadow-[0_8px_24px_rgba(216,35,42,0.18)] transition-all duration-300">
-                        <img
-                          src={lead.image}
-                          alt={lead.name}
-                          className="w-full h-[84%] object-cover object-top group-hover:scale-105 transition-transform duration-500"
-                          loading="lazy"
-                        />
-                      </div>
-
-                      {/* Lead Name */}
-                      <h4 className="mt-3 font-sans font-bold text-xs sm:text-[13px] text-neutral-800 group-hover:text-[#D8232A] transition-colors leading-tight text-center">
-                        {lead.name}
-                      </h4>
-
-                      {/* Members List Under Lead */}
-                      {lead.members && lead.members.length > 0 && (
-                        <div className="mt-2 flex flex-col items-center gap-0.5 w-full">
-                          {lead.members.map((m) => (
-                            <p
-                              key={m}
-                              className="text-[11px] sm:text-xs text-neutral-600 leading-snug text-center"
-                            >
-                              {m}
-                            </p>
-                          ))}
-                        </div>
-                      )}
-                    </div>
-                  ))}
-                </div>
-              </motion.div>
-            ))}
-          </div>
+          <LaaCommitteesGrid />
         </div>
 
         {/* CLOSING STATEMENT BANNER (THEMED RED) */}
@@ -1128,5 +1005,140 @@ const AboutLAASection = () => {
     </section>
   );
 };
+
+export function MentorAndPatronsShowcase({ className = "mt-14 sm:mt-16 mb-8" }) {
+  return (
+    <div className={className}>
+      <div className="flex flex-col lg:flex-row items-center lg:items-start justify-center gap-12 sm:gap-14 lg:gap-24 xl:gap-28 max-w-7xl mx-auto">
+        {/* 1. MENTOR SECTION */}
+        <div className="flex flex-col items-center shrink-0">
+          <h3 className="font-sans font-bold text-2xl sm:text-3xl md:text-4xl text-[#1E3A8A] text-center mb-6 sm:mb-8 tracking-tight">
+            Mentor
+          </h3>
+
+          <motion.div
+            initial={{ opacity: 0, y: 15 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.4 }}
+            className="group flex flex-col items-center text-center w-full max-w-[160px]"
+          >
+            {/* Red Curved Arch Frame (Equal Box) */}
+            <div className="relative w-28 h-40 sm:w-32 sm:h-44 md:w-36 md:h-48 rounded-t-full border-2 border-[#D8232A] bg-white overflow-hidden flex items-end justify-center shadow-xs group-hover:shadow-[0_8px_24px_rgba(216,35,42,0.18)] transition-all duration-300">
+              <img
+                src={mentorData.image}
+                alt={mentorData.name}
+                className="w-full aspect-square object-cover object-bottom group-hover:scale-105 transition-transform duration-500"
+                loading="lazy"
+              />
+            </div>
+
+            {/* Name Only */}
+            <div className="mt-3.5 w-full flex flex-col items-center">
+              <h4 className="font-sans font-bold text-xs sm:text-sm md:text-base text-neutral-800 group-hover:text-[#D8232A] transition-colors leading-snug">
+                {mentorData.name}
+              </h4>
+            </div>
+          </motion.div>
+        </div>
+
+        {/* 2. PATRONS SECTION */}
+        <div className="flex flex-col items-center">
+          <h3 className="font-sans font-bold text-2xl sm:text-3xl md:text-4xl text-[#1E3A8A] text-center mb-6 sm:mb-8 tracking-tight">
+            Patrons
+          </h3>
+
+          <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 sm:gap-6 md:gap-8 justify-items-center">
+            {patronsData.map((person, index) => (
+              <motion.div
+                key={person.name}
+                initial={{ opacity: 0, y: 15 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{ duration: 0.35, delay: index * 0.08 }}
+                className="group flex flex-col items-center text-center w-full max-w-[160px]"
+              >
+                {/* Red Curved Arch Frame (Equal Box) */}
+                <div className="relative w-28 h-40 sm:w-32 sm:h-44 md:w-36 md:h-48 rounded-t-full border-2 border-[#D8232A] bg-white overflow-hidden flex items-end justify-center shadow-xs group-hover:shadow-[0_8px_24px_rgba(216,35,42,0.18)] transition-all duration-300">
+                  <img
+                    src={person.image}
+                    alt={person.name}
+                    className="w-full aspect-square object-cover object-bottom group-hover:scale-105 transition-transform duration-500"
+                    loading="lazy"
+                  />
+                </div>
+
+                {/* Name Only */}
+                <div className="mt-3.5 w-full flex flex-col items-center">
+                  <h4 className="font-sans font-bold text-xs sm:text-sm md:text-base text-neutral-800 group-hover:text-[#D8232A] transition-colors leading-snug">
+                    {person.name}
+                  </h4>
+                </div>
+              </motion.div>
+            ))}
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+export function LaaCommitteesGrid() {
+  return (
+    <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 sm:gap-10 lg:gap-12">
+      {laaCommitteesDisplay.map((committee, idx) => (
+        <motion.div
+          key={committee.id}
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.4, delay: idx * 0.08 }}
+          className="flex flex-col items-center text-center"
+        >
+          {/* Committee Title */}
+          <h3 className="font-sans font-bold text-lg sm:text-xl text-[#1E3A8A] text-center mb-6 min-h-[3rem] flex items-center justify-center">
+            {committee.title}
+          </h3>
+
+          {/* 2 Leads in Red Curved Arch Boxes side-by-side */}
+          <div className="grid grid-cols-2 gap-4 sm:gap-5 w-full max-w-sm justify-items-center">
+            {committee.leads.map((lead) => (
+              <div key={lead.name} className="group flex flex-col items-center text-center w-28 sm:w-32 md:w-36">
+                {/* Red Curved Arch Frame (Matching Intellect Council Box Size) */}
+                <div className="relative w-28 h-32 sm:w-32 sm:h-36 md:w-36 md:h-40 rounded-t-full border-2 border-[#D8232A] bg-white overflow-hidden flex items-end justify-center shadow-xs group-hover:shadow-[0_8px_24px_rgba(216,35,42,0.18)] transition-all duration-300">
+                  <img
+                    src={lead.image}
+                    alt={lead.name}
+                    className="w-full h-[84%] object-cover object-top group-hover:scale-105 transition-transform duration-500"
+                    loading="lazy"
+                  />
+                </div>
+
+                {/* Lead Name */}
+                <h4 className="mt-3 font-sans font-bold text-xs sm:text-[13px] text-neutral-800 group-hover:text-[#D8232A] transition-colors leading-tight text-center">
+                  {lead.name}
+                </h4>
+
+                {/* Members List Under Lead */}
+                {lead.members && lead.members.length > 0 && (
+                  <div className="mt-2 flex flex-col items-center gap-0.5 w-full">
+                    {lead.members.map((m) => (
+                      <p
+                        key={m}
+                        className="text-[11px] sm:text-xs text-neutral-600 leading-snug text-center"
+                      >
+                        {m}
+                      </p>
+                    ))}
+                  </div>
+                )}
+              </div>
+            ))}
+          </div>
+        </motion.div>
+      ))}
+    </div>
+  );
+}
 
 export default AboutLAASection;

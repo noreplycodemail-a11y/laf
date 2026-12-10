@@ -153,7 +153,7 @@ export function CorporateCommitteePage({ isEmbedded = true }) {
             </h2>
           </div>
 
-          <div className="flex flex-wrap items-start justify-start gap-3 sm:gap-3.5 md:gap-4 max-w-7xl">
+          <div className="flex flex-wrap items-start justify-center gap-3 sm:gap-3.5 md:gap-4 max-w-7xl mx-auto">
             {corporateCommitteeMembers.map((member, index) => (
               <motion.div
                 key={member.id}
@@ -184,118 +184,136 @@ export function CorporateCommitteePage({ isEmbedded = true }) {
         </div>
 
         {/* 1. Office Bearers Section */}
-        <div className="mb-14 sm:mb-16">
-          <h2 className="font-sans font-bold text-2xl sm:text-3xl md:text-4xl text-[#1E3A8A] text-center mb-8 sm:mb-10 tracking-tight uppercase">
-            Office Bearers
-          </h2>
-
-          <div className="flex flex-wrap items-start justify-center gap-3 sm:gap-3.5 md:gap-4 max-w-7xl mx-auto">
-            {officeBearersMembers.map((member, index) => (
-              <motion.div
-                key={member.id}
-                initial={{ opacity: 0, y: 15 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.35, delay: index * 0.06 }}
-                className="group flex flex-col items-center text-center w-28 sm:w-32 md:w-36"
-              >
-                {/* Red Curved Arch Frame */}
-                <div className="relative w-28 h-32 sm:w-32 sm:h-36 md:w-36 md:h-40 rounded-t-full border-2 border-[#D8232A] bg-white overflow-hidden flex items-end justify-center shadow-xs group-hover:shadow-[0_8px_24px_rgba(216,35,42,0.18)] transition-all duration-300">
-                  <img
-                    src={member.image}
-                    alt={member.name}
-                    className="w-full h-[95%] object-cover object-top group-hover:scale-105 transition-transform duration-500"
-                    loading="lazy"
-                  />
-                </div>
-
-                {/* Name & Role */}
-                <div className="mt-3 w-full flex flex-col items-center">
-                  <h3 className="font-sans font-bold text-xs sm:text-sm text-neutral-800 group-hover:text-[#D8232A] transition-colors leading-snug">
-                    {member.name}
-                  </h3>
-                  {member.role && (
-                    <p className="mt-1 font-sans font-bold text-[10px] sm:text-xs text-neutral-700 tracking-wide uppercase leading-tight">
-                      {member.role}
-                    </p>
-                  )}
-                </div>
-              </motion.div>
-            ))}
-          </div>
-        </div>
+        <OfficeBearersSection />
 
         {/* 2. Executive Committee Section */}
-        <div className="mb-14 sm:mb-16">
-          <h2 className="font-sans font-bold text-2xl sm:text-3xl md:text-4xl text-[#1E3A8A] text-center mb-8 sm:mb-10 tracking-tight uppercase">
-            Executive Committee
-          </h2>
-
-          <div className="flex flex-wrap items-start justify-center gap-3 sm:gap-3.5 md:gap-4 max-w-7xl mx-auto">
-            {executiveCommitteeMembers.map((member, index) => (
-              <motion.div
-                key={member.id}
-                initial={{ opacity: 0, y: 15 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.35, delay: index * 0.04 }}
-                className="group flex flex-col items-center text-center w-28 sm:w-32 md:w-36"
-              >
-                {/* Red Curved Arch Frame */}
-                <div className="relative w-28 h-32 sm:w-32 sm:h-36 md:w-36 md:h-40 rounded-t-full border-2 border-[#D8232A] bg-white overflow-hidden flex items-end justify-center shadow-xs group-hover:shadow-[0_8px_24px_rgba(216,35,42,0.18)] transition-all duration-300">
-                  <img
-                    src={member.image}
-                    alt={member.name}
-                    className="w-full h-[90%] object-cover object-top group-hover:scale-105 transition-transform duration-500"
-                    loading="lazy"
-                  />
-                </div>
-
-                {/* Name Only */}
-                <div className="mt-3 w-full flex flex-col items-center">
-                  <h3 className="font-sans font-bold text-xs sm:text-sm text-neutral-800 group-hover:text-[#D8232A] transition-colors leading-snug">
-                    {member.name}
-                  </h3>
-                </div>
-              </motion.div>
-            ))}
-          </div>
-        </div>
+        <ExecutiveCommitteeSection />
 
         {/* 3. Intellect Council Section */}
-        <div className="mb-8 sm:mb-10">
-          <h2 className="font-sans font-bold text-2xl sm:text-3xl md:text-4xl text-[#1E3A8A] text-center mb-8 sm:mb-10 tracking-tight uppercase">
-            Intellect Council
-          </h2>
+        <IntellectCouncilSection />
 
-          <div className="flex flex-wrap items-start justify-center gap-3 sm:gap-3.5 md:gap-4 max-w-7xl mx-auto">
-            {intellectCouncilMembers.map((member, index) => (
-              <motion.div
-                key={member.id}
-                initial={{ opacity: 0, y: 15 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.35, delay: index * 0.05 }}
-                className="group flex flex-col items-center text-center w-28 sm:w-32 md:w-36"
-              >
-                {/* Red Curved Arch Frame */}
-                <div className="relative w-28 h-32 sm:w-32 sm:h-36 md:w-36 md:h-40 rounded-t-full border-2 border-[#D8232A] bg-white overflow-hidden flex items-end justify-center shadow-xs group-hover:shadow-[0_8px_24px_rgba(216,35,42,0.18)] transition-all duration-300">
-                  <img
-                    src={member.image}
-                    alt={member.name}
-                    className="w-full h-[84%] object-cover object-top group-hover:scale-105 transition-transform duration-500"
-                    loading="lazy"
-                  />
-                </div>
+      </div>
+    </div>
+  );
+}
 
-                {/* Name Only */}
-                <div className="mt-3 w-full flex flex-col items-center">
-                  <h3 className="font-sans font-bold text-xs sm:text-sm text-neutral-800 group-hover:text-[#D8232A] transition-colors leading-snug">
-                    {member.name}
-                  </h3>
-                </div>
-              </motion.div>
-            ))}
-          </div>
-        </div>
+export function OfficeBearersSection({ className = "mb-14 sm:mb-16" }) {
+  return (
+    <div className={className}>
+      <h2 className="font-sans font-bold text-2xl sm:text-3xl md:text-4xl text-[#1E3A8A] text-center mb-8 sm:mb-10 tracking-tight uppercase">
+        Office Bearers
+      </h2>
 
+      <div className="flex flex-wrap items-start justify-center gap-3 sm:gap-3.5 md:gap-4 max-w-7xl mx-auto">
+        {officeBearersMembers.map((member, index) => (
+          <motion.div
+            key={member.id}
+            initial={{ opacity: 0, y: 15 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.35, delay: index * 0.06 }}
+            className="group flex flex-col items-center text-center w-28 sm:w-32 md:w-36"
+          >
+            {/* Red Curved Arch Frame */}
+            <div className="relative w-28 h-32 sm:w-32 sm:h-36 md:w-36 md:h-40 rounded-t-full border-2 border-[#D8232A] bg-white overflow-hidden flex items-end justify-center shadow-xs group-hover:shadow-[0_8px_24px_rgba(216,35,42,0.18)] transition-all duration-300">
+              <img
+                src={member.image}
+                alt={member.name}
+                className="w-full h-[95%] object-cover object-top group-hover:scale-105 transition-transform duration-500"
+                loading="lazy"
+              />
+            </div>
+
+            {/* Name & Role */}
+            <div className="mt-3 w-full flex flex-col items-center">
+              <h3 className="font-sans font-bold text-xs sm:text-sm text-neutral-800 group-hover:text-[#D8232A] transition-colors leading-snug">
+                {member.name}
+              </h3>
+              {member.role && (
+                <p className="mt-1 font-sans font-bold text-[10px] sm:text-xs text-neutral-700 tracking-wide uppercase leading-tight">
+                  {member.role}
+                </p>
+              )}
+            </div>
+          </motion.div>
+        ))}
+      </div>
+    </div>
+  );
+}
+
+export function ExecutiveCommitteeSection({ className = "mb-14 sm:mb-16" }) {
+  return (
+    <div className={className}>
+      <h2 className="font-sans font-bold text-2xl sm:text-3xl md:text-4xl text-[#1E3A8A] text-center mb-8 sm:mb-10 tracking-tight uppercase">
+        Executive Committee
+      </h2>
+
+      <div className="flex flex-wrap items-start justify-center gap-3 sm:gap-3.5 md:gap-4 max-w-7xl mx-auto">
+        {executiveCommitteeMembers.map((member, index) => (
+          <motion.div
+            key={member.id}
+            initial={{ opacity: 0, y: 15 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.35, delay: index * 0.04 }}
+            className="group flex flex-col items-center text-center w-28 sm:w-32 md:w-36"
+          >
+            {/* Red Curved Arch Frame */}
+            <div className="relative w-28 h-32 sm:w-32 sm:h-36 md:w-36 md:h-40 rounded-t-full border-2 border-[#D8232A] bg-white overflow-hidden flex items-end justify-center shadow-xs group-hover:shadow-[0_8px_24px_rgba(216,35,42,0.18)] transition-all duration-300">
+              <img
+                src={member.image}
+                alt={member.name}
+                className="w-full h-[90%] object-cover object-top group-hover:scale-105 transition-transform duration-500"
+                loading="lazy"
+              />
+            </div>
+
+            {/* Name Only */}
+            <div className="mt-3 w-full flex flex-col items-center">
+              <h3 className="font-sans font-bold text-xs sm:text-sm text-neutral-800 group-hover:text-[#D8232A] transition-colors leading-snug">
+                {member.name}
+              </h3>
+            </div>
+          </motion.div>
+        ))}
+      </div>
+    </div>
+  );
+}
+
+export function IntellectCouncilSection({ className = "mb-8 sm:mb-10" }) {
+  return (
+    <div className={className}>
+      <h2 className="font-sans font-bold text-2xl sm:text-3xl md:text-4xl text-[#1E3A8A] text-center mb-8 sm:mb-10 tracking-tight uppercase">
+        Intellect Council
+      </h2>
+
+      <div className="flex flex-wrap items-start justify-center gap-3 sm:gap-3.5 md:gap-4 max-w-7xl mx-auto">
+        {intellectCouncilMembers.map((member, index) => (
+          <motion.div
+            key={member.id}
+            initial={{ opacity: 0, y: 15 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.35, delay: index * 0.05 }}
+            className="group flex flex-col items-center text-center w-28 sm:w-32 md:w-36"
+          >
+            {/* Red Curved Arch Frame */}
+            <div className="relative w-28 h-32 sm:w-32 sm:h-36 md:w-36 md:h-40 rounded-t-full border-2 border-[#D8232A] bg-white overflow-hidden flex items-end justify-center shadow-xs group-hover:shadow-[0_8px_24px_rgba(216,35,42,0.18)] transition-all duration-300">
+              <img
+                src={member.image}
+                alt={member.name}
+                className="w-full h-[84%] object-cover object-top group-hover:scale-105 transition-transform duration-500"
+                loading="lazy"
+              />
+            </div>
+
+            {/* Name Only */}
+            <div className="mt-3 w-full flex flex-col items-center">
+              <h3 className="font-sans font-bold text-xs sm:text-sm text-neutral-800 group-hover:text-[#D8232A] transition-colors leading-snug">
+                {member.name}
+              </h3>
+            </div>
+          </motion.div>
+        ))}
       </div>
     </div>
   );

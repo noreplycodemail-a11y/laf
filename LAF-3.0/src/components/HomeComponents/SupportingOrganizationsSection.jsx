@@ -180,17 +180,7 @@ export default function SupportingOrganizationsSection() {
         {/* =====================================================
             COMBINED ITEMS GRID (8 ITEMS - 2 ROWS OF 4)
         ====================================================== */}
-        <motion.div
-          variants={containerVariants}
-          initial="hidden"
-          whileInView="show"
-          viewport={{ once: true, margin: "-40px" }}
-          className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5 lg:gap-6"
-        >
-          {organizations.map((item) => (
-            <OrgCard key={item.id} item={item} />
-          ))}
-        </motion.div>
+        <SupportingOrganizationsCards items={organizations} />
 
         {/* =====================================================
             BOTTOM FOOTNOTE RIBBON
@@ -209,8 +199,24 @@ export default function SupportingOrganizationsSection() {
   );
 }
 
+export function SupportingOrganizationsCards({ items = organizations }) {
+  return (
+    <motion.div
+      variants={containerVariants}
+      initial="hidden"
+      whileInView="show"
+      viewport={{ once: true, margin: "-40px" }}
+      className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5 lg:gap-6"
+    >
+      {items.map((item) => (
+        <OrgCard key={item.id || item.badge} item={item} />
+      ))}
+    </motion.div>
+  );
+}
+
 // Individual Supporting Organization (Thin Red Box, Red Curved Arch Portrait)
-function OrgCard({ item }) {
+export function OrgCard({ item }) {
   return (
     <motion.div
       variants={cardVariants}

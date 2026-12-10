@@ -64,7 +64,7 @@ const quickLinks = [
 ];
 
 const festivalLinks = [
-  { label: "Committees", href: "/committees", icon: Users },
+  { label: "Committees", href: "#committees", icon: Users },
   { label: "Location", href: "/location", icon: MapPin },
   { label: "Contact", href: "#contact", icon: Mail },
   // { label: "Registration", href: "/register", icon: Award },

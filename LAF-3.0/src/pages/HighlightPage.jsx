@@ -228,7 +228,7 @@ const HighlightPage = () => {
         "Present your portfolio and build collaborations with regional developers."
       ],
       cta: "Register as Architect Delegate",
-      ctaLink: "/participate"
+      ctaLink: "/register"
     },
     brands: {
       title: "For Brands, Manufacturers & Suppliers",
@@ -252,7 +252,7 @@ const HighlightPage = () => {
         "Network with top design studios for internships and career opportunities."
       ],
       cta: "Join Student Volunteers",
-      ctaLink: "/team/student-volunteers"
+      ctaLink: "/register"
     },
     realestate: {
       title: "For Developers & Government Authorities",
@@ -341,7 +341,7 @@ const HighlightPage = () => {
               </div>
 
               <div className="flex flex-wrap items-center gap-3 pt-1">
-                <Link to="/participate" className="inline-flex items-center gap-2 rounded-full bg-[#D8232A] hover:bg-[#BF1E24] px-6 py-3 text-[11px] font-extrabold uppercase tracking-wider text-white shadow-[0_8px_20px_rgba(216,35,42,0.25)] transition-all hover:-translate-y-0.5 hover:shadow-lg">
+                <Link to="/register" className="inline-flex items-center gap-2 rounded-full bg-[#D8232A] hover:bg-[#BF1E24] px-6 py-3 text-[11px] font-extrabold uppercase tracking-wider text-white shadow-[0_8px_20px_rgba(216,35,42,0.25)] transition-all hover:-translate-y-0.5 hover:shadow-lg">
                   <Sparkles className="w-4 h-4" />
                   Register for LAF 3.0
                 </Link>

@@ -1,5 +1,5 @@
 import React from "react";
-// import { NavLink } from "react-router-dom"; 
+import { Link } from "react-router-dom";
 import { motion } from "framer-motion";
 import { Clock3, MapPin, Download } from "lucide-react";
 import LAFLogo from "../../assets/images/logo.webp";
@@ -250,6 +250,26 @@ const AgendaSection = () => {
               </div>
             </div>
           </a>
+
+          {/* 4. EVENT VENUE & DIRECTIONS */}
+          <Link
+            to="/location"
+            className="group relative flex items-center justify-between p-4 sm:p-5 rounded-2xl bg-[#18181B] border border-neutral-700/80 hover:border-[#D8232A] shadow-sm hover:shadow-md hover:scale-[1.01] active:scale-[0.99] transition-all duration-300 overflow-hidden"
+          >
+            <div className="flex items-center gap-3.5 min-w-0 z-10">
+              <div className="w-11 h-11 rounded-xl bg-white/10 border border-white/10 flex items-center justify-center text-[#D8232A] group-hover:bg-[#D8232A] group-hover:text-white transition-all duration-300 shrink-0 shadow-xs">
+                <MapPin className="w-4.5 h-4.5 group-hover:translate-y-0.5 transition-transform" />
+              </div>
+              <div className="text-left truncate">
+                <div className="text-[11.5px] sm:text-[12.5px] font-bold uppercase tracking-wider text-white transition-colors truncate">
+                  EVENT VENUE &amp; DIRECTIONS
+                </div>
+                <div className="text-[10.5px] text-neutral-400 truncate mt-0.5">
+                  Explore Venue &amp; Location Details
+                </div>
+              </div>
+            </div>
+          </Link>
         </motion.div>
 
         {/* FOOTER META */}

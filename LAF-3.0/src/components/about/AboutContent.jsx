@@ -211,7 +211,7 @@ const AboutContent = () => {
                 <div className="absolute -bottom-16 -left-16 w-48 h-48 rounded-full bg-neutral-100/60 blur-2xl pointer-events-none" />
 
                 {/* Section About Image */}
-                <div className="relative w-full rounded-2xl overflow-hidden border border-[#E7E2DA] bg-[#FAF8F5] group">
+                <div className="relative z-10 w-full rounded-2xl overflow-hidden border border-[#E7E2DA] bg-[#FAF8F5] group">
                   <img
                     src={secAboutImg}
                     alt="Uttar Pradesh Heritage and Architecture"
@@ -225,7 +225,7 @@ const AboutContent = () => {
                 </div>
 
                 {/* Festival Logo Footer */}
-                <div className="pt-4 px-2 w-full flex items-center justify-between border-t border-neutral-100 mt-4">
+                <div className="relative z-10 pt-4 px-2 w-full flex items-center justify-between border-t border-neutral-100 mt-4">
                   <div className="flex items-center gap-3">
                     <img
                       src={lafLogo}

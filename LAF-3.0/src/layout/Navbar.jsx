@@ -2,14 +2,10 @@ import React, { useState, useEffect, useRef } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { useNavigate, useLocation, Link, NavLink } from 'react-router-dom';
 import {
-  // Sparkles,
   ChevronDown,
   ChevronRight,
   Menu,
   X,
-  Users,
-  Award,
-  GraduationCap,
   Home,
   Sparkles
 } from 'lucide-react';
@@ -17,13 +13,16 @@ import {
 import laaLogo from '../assets/images/download.webp';
 import LAFLogo from '../assets/images/logo.webp';
 import taskLogo from '../assets/images/TASK LOGO BIG PNG.webp';
+import { LAF_TEAM_NAV_ITEMS } from '../data/lafTeamData';
+import { LAA_COMMITTEE_NAV_ITEMS } from '../data/laaCommitteeData';
 
 const Navbar = () => {
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
-  const [isTeamOpen, setIsTeamOpen] = useState(false);
-  const [isMobileTeamOpen, setIsMobileTeamOpen] = useState(false); // Naya state mobile accordion ke liye
+  const [openDesktopDropdown, setOpenDesktopDropdown] = useState(null);
+  const [openMobileDropdown, setOpenMobileDropdown] = useState(null);
   const [isScrolled, setIsScrolled] = useState(false);
-  const teamMenuRef = useRef(null);
+  const dropdownRefs = useRef({});
+  const hoverOpenedAtRef = useRef({ key: null, time: 0 });
 
   useEffect(() => {
     const handleScroll = () => {
@@ -39,15 +38,27 @@ const Navbar = () => {
     return () => { document.body.style.overflow = ''; };
   }, [isMobileMenuOpen]);
 
-  // Close dropdown on click outside
+  // Close dropdown on click outside or Escape key
   useEffect(() => {
     const handleClickOutside = (e) => {
-      if (teamMenuRef.current && !teamMenuRef.current.contains(e.target)) {
-        setIsTeamOpen(false);
+      const clickedInsideAny = Object.values(dropdownRefs.current).some(
+        (el) => el && el.contains(e.target)
+      );
+      if (!clickedInsideAny) {
+        setOpenDesktopDropdown(null);
+      }
+    };
+    const handleKeyDown = (e) => {
+      if (e.key === 'Escape') {
+        setOpenDesktopDropdown(null);
       }
     };
     document.addEventListener('mousedown', handleClickOutside);
-    return () => document.removeEventListener('mousedown', handleClickOutside);
+    document.addEventListener('keydown', handleKeyDown);
+    return () => {
+      document.removeEventListener('mousedown', handleClickOutside);
+      document.removeEventListener('keydown', handleKeyDown);
+    };
   }, []);
 
   const navigate = useNavigate();
@@ -90,32 +101,19 @@ const Navbar = () => {
     { name: 'Agenda', href: '/agenda' },
     { name: 'Participate', href: '/participate' },
     {
-      name: 'Team',
-      href: '/team',
-      dropdown: [
-        {
-          name: 'Core Committee',
-          href: '/team/core-committee',
-          desc: 'Organizing leadership & Curators',
-          icon: Users
-        },
-        {
-          name: 'Advisors & Mentors',
-          href: '/team/advisors-mentors',
-          desc: 'Veteran architects & mentors',
-          icon: Award
-        },
-        {
-          name: 'Student Volunteers',
-          href: '/team/student-volunteers',
-          desc: 'Future architects & team',
-          icon: GraduationCap
-        }
-      ]
+      name: 'LAF Team',
+      dropdownKey: 'team',
+      activePrefix: '/team',
+      dropdown: LAF_TEAM_NAV_ITEMS
     },
     { name: 'Gallery', href: '/gallery' },
-    { name: 'Committees', href: '/committees' },
-    { name: 'Location', href: '/location' }
+    {
+      name: 'LAA Committee',
+      dropdownKey: 'committee',
+      activePrefix: '/committees',
+      dropdown: LAA_COMMITTEE_NAV_ITEMS
+    },
+    { name: 'Contact Us', href: '/contact' }
   ];
 
   return (
@@ -269,100 +267,117 @@ const Navbar = () => {
                       );
                     }
 
-                    const isRoute = !item.href.startsWith('#');
-                    const isTeamActive = item.name === 'Team' && (location.pathname.startsWith('/team') || location.hash === '#festival-team');
-                    const isHashActive = location.pathname === '/' && location.hash === item.href;
+                    const isRoute = Boolean(item.href) && !item.href.startsWith('#');
+                    const isDropdownOpen = Boolean(item.dropdown) && openDesktopDropdown === item.dropdownKey;
+                    const isDropdownActive = Boolean(item.dropdown) && location.pathname.startsWith(item.activePrefix);
+                    const isHashActive = Boolean(item.href) && location.pathname === '/' && location.hash === item.href;
 
                     return (
                       <div
                         key={item.name}
-                        ref={item.dropdown ? teamMenuRef : null}
+                        ref={(el) => {
+                          if (item.dropdownKey) {
+                            dropdownRefs.current[item.dropdownKey] = el;
+                          }
+                        }}
                         className="relative group py-1 flex items-center"
-                        onMouseEnter={() => { if (item.dropdown) setIsTeamOpen(true); }}
-                        onMouseLeave={() => { if (item.dropdown) setIsTeamOpen(false); }}
+                        onMouseEnter={() => {
+                          if (item.dropdown && openDesktopDropdown !== item.dropdownKey) {
+                            hoverOpenedAtRef.current = { key: item.dropdownKey, time: Date.now() };
+                            setOpenDesktopDropdown(item.dropdownKey);
+                          }
+                        }}
+                        onMouseLeave={() => {
+                          if (item.dropdown) {
+                            setOpenDesktopDropdown((prev) =>
+                              prev === item.dropdownKey ? null : prev
+                            );
+                          }
+                        }}
                       >
-                        {isRoute ? (
+                        {item.dropdown ? (
+                          <button
+                            type="button"
+                            onClick={() => {
+                              if (
+                                isDropdownOpen &&
+                                hoverOpenedAtRef.current.key === item.dropdownKey &&
+                                Date.now() - hoverOpenedAtRef.current.time < 250
+                              ) {
+                                return;
+                              }
+                              setOpenDesktopDropdown((prev) =>
+                                prev === item.dropdownKey ? null : item.dropdownKey
+                              );
+                            }}
+                            aria-expanded={isDropdownOpen}
+                            aria-haspopup="menu"
+                            className={`relative text-[11px] lg:text-[12px] font-bold uppercase tracking-[0.05em] whitespace-nowrap transition-all duration-200 px-2.5 lg:px-3 py-1 rounded-full flex items-center gap-1 cursor-pointer ${
+                              isDropdownActive ? 'text-white bg-[#D8232A] shadow-xs' : 'text-white/85 hover:text-white hover:bg-white/10'
+                            }`}
+                          >
+                            <span>{item.name}</span>
+                            <ChevronDown className={`w-3 h-3 opacity-80 group-hover:opacity-100 transition-transform duration-300 ${isDropdownOpen ? 'rotate-180' : ''}`} />
+                          </button>
+                        ) : isRoute ? (
                           <NavLink
                             to={item.href}
-                            onClick={() => {
-                              setIsMobileMenuOpen(false);
-                              if (item.dropdown) setIsTeamOpen(false);
-                            }}
+                            onClick={() => setIsMobileMenuOpen(false)}
                             className={({ isActive }) =>
-                              `relative text-[11px] lg:text-[12px] font-bold uppercase tracking-[0.05em] transition-all duration-200 px-2.5 lg:px-3 py-1 rounded-full flex items-center gap-1 cursor-pointer ${
-                                isActive || isTeamActive ? 'text-white bg-[#D8232A] shadow-xs' : 'text-white/85 hover:text-white hover:bg-white/10'
+                              `relative text-[11px] lg:text-[12px] font-bold uppercase tracking-[0.05em] whitespace-nowrap transition-all duration-200 px-2.5 lg:px-3 py-1 rounded-full flex items-center gap-1 cursor-pointer ${
+                                isActive ? 'text-white bg-[#D8232A] shadow-xs' : 'text-white/85 hover:text-white hover:bg-white/10'
                               }`
                             }
                           >
                             <span>{item.name}</span>
-                            {item.dropdown && (
-                              <ChevronDown className={`w-3 h-3 opacity-80 group-hover:opacity-100 transition-transform duration-300 ${isTeamOpen ? 'rotate-180' : ''}`} />
-                            )}
                           </NavLink>
                         ) : (
                           <a
                             href={item.href}
-                            onClick={(e) => {
-                              if (item.dropdown) setIsTeamOpen((prev) => !prev);
-                              handleNavClick(e, item.href);
-                            }}
+                            onClick={(e) => handleNavClick(e, item.href)}
                             className={`relative text-[11px] lg:text-[12px] font-bold uppercase tracking-[0.05em] transition-all duration-200 px-2.5 lg:px-3 py-1 rounded-full flex items-center gap-1 cursor-pointer ${
-                              isHashActive || isTeamActive ? 'text-white bg-[#D8232A] shadow-xs' : 'text-white/85 hover:text-white hover:bg-white/10'
-                            }`
-                            }
+                              isHashActive ? 'text-white bg-[#D8232A] shadow-xs' : 'text-white/85 hover:text-white hover:bg-white/10'
+                            }`}
                           >
                             <span>{item.name}</span>
-                            {item.dropdown && (
-                              <ChevronDown className={`w-3 h-3 opacity-80 group-hover:opacity-100 transition-transform duration-300 ${isTeamOpen ? 'rotate-180' : ''}`} />
-                            )}
                           </a>
                         )}
 
-                        {/* Team Dropdown */}
+                        {/* Dropdown Menu */}
                         {item.dropdown && (
                           <AnimatePresence>
-                            {isTeamOpen && (
+                            {isDropdownOpen && (
                               <motion.div
                                 initial={{ opacity: 0, y: 8, scale: 0.97 }}
                                 animate={{ opacity: 1, y: 0, scale: 1 }}
                                 exit={{ opacity: 0, y: 6, scale: 0.97 }}
                                 transition={{ duration: 0.2, ease: [0.16, 1, 0.3, 1] }}
-                                className="absolute left-1/2 -translate-x-1/2 top-full pt-2 w-72 z-[110]"
+                                className="absolute left-1/2 -translate-x-1/2 top-full pt-2 w-64 z-[110]"
                               >
-                                <div className="bg-[#18181B] border border-neutral-700/80 rounded-2xl shadow-[0_12px_30px_rgba(0,0,0,0.5)] p-2 backdrop-blur-2xl overflow-hidden relative group/card">
-                                  <div className="absolute top-0 left-1/2 -translate-x-1/2 w-3/4 h-[1px] bg-gradient-to-r from-transparent via-[#D8232A]/60 to-transparent pointer-events-none" />
-                                  <div className="px-3 pt-2 pb-2 flex items-center justify-between text-[10px] font-mono tracking-[0.18em] uppercase text-neutral-300 border-b border-neutral-800 mb-1.5">
-                                    <span className="flex items-center gap-1.5">
-                                      <span className="text-[#D8232A]">✦</span> Team Directories
-                                    </span>
-                                    <span className="h-1.5 w-1.5 rounded-full bg-[#D8232A] animate-pulse" />
-                                  </div>
-                                  <div className="space-y-1">
+                                <div className="bg-[#18181B] border border-neutral-700/80 rounded-2xl shadow-[0_12px_30px_rgba(0,0,0,0.55)] p-1.5 backdrop-blur-2xl overflow-hidden relative group/card">
+                                  <div className="absolute top-0 left-1/2 -translate-x-1/2 w-3/4 h-[1px] bg-gradient-to-r from-transparent via-[#D8232A]/70 to-transparent pointer-events-none" />
+                                  <div role="menu" className="space-y-0.5">
                                     {item.dropdown.map((subItem) => {
                                       const IconComponent = subItem.icon;
                                       return (
                                         <NavLink
-                                          key={subItem.name}
+                                          key={subItem.href}
                                           to={subItem.href}
-                                          onClick={() => setIsTeamOpen(false)}
+                                          role="menuitem"
+                                          onClick={() => setOpenDesktopDropdown(null)}
                                           className={({ isActive }) =>
-                                            `group/item flex items-center gap-3 px-3 py-2.5 rounded-xl transition-all duration-200 border ${
-                                              isActive ? 'bg-[#D8232A] border-red-500/40 text-white font-semibold' : 'hover:bg-white/10 border-transparent hover:border-white/10 text-white/90'
+                                            `group/item flex items-center gap-2.5 px-2.5 py-2 rounded-xl transition-all duration-200 border ${
+                                              isActive ? 'bg-[#D8232A] border-red-500/40 text-white font-semibold shadow-xs' : 'hover:bg-white/10 border-transparent hover:border-white/10 text-white/90'
                                             }`
                                           }
                                         >
-                                          <div className="w-9 h-9 rounded-xl bg-white/10 border border-white/10 flex items-center justify-center text-white group-hover/item:text-white group-hover/item:border-white/20 group-hover/item:bg-white/15 transition-all duration-300 shrink-0">
-                                            <IconComponent className="w-4 h-4" />
+                                          <div className="w-7 h-7 rounded-lg bg-white/10 border border-white/10 flex items-center justify-center text-white group-hover/item:border-white/20 group-hover/item:bg-white/15 transition-all duration-200 shrink-0">
+                                            <IconComponent className="w-3.5 h-3.5" />
                                           </div>
-                                          <div className="flex-1 min-w-0">
-                                            <div className="text-[12.5px] font-medium text-white transition-colors flex items-center justify-between">
-                                              <span>{subItem.name}</span>
-                                              <ChevronRight className="w-3.5 h-3.5 text-white/60 opacity-0 -translate-x-1.5 group-hover/item:opacity-100 group-hover/item:translate-x-0 transition-all duration-200" />
-                                            </div>
-                                            <div className="text-[10.5px] text-white/60 group-hover/item:text-white/80 transition-colors truncate">
-                                              {subItem.desc}
-                                            </div>
-                                          </div>
+                                          <span className="flex-1 min-w-0 text-[12px] font-medium text-white truncate">
+                                            {subItem.name}
+                                          </span>
+                                          <ChevronRight className="w-3.5 h-3.5 text-white/60 opacity-0 -translate-x-1 group-hover/item:opacity-100 group-hover/item:translate-x-0 transition-all duration-200 shrink-0" />
                                         </NavLink>
                                       );
                                     })}
@@ -428,24 +443,30 @@ const Navbar = () => {
                         );
                       }
 
-                      const isRoute = !item.href.startsWith('#');
-                      const isTeamActive = item.name === 'Team' && (location.pathname.startsWith('/team') || location.hash === '#festival-team');
-                      const isHashActive = location.pathname === '/' && location.hash === item.href;
+                      const isRoute = Boolean(item.href) && !item.href.startsWith('#');
+                      const isMobileDropdownOpen = Boolean(item.dropdown) && openMobileDropdown === item.dropdownKey;
+                      const isDropdownActive = Boolean(item.dropdown) && location.pathname.startsWith(item.activePrefix);
+                      const isHashActive = Boolean(item.href) && location.pathname === '/' && location.hash === item.href;
 
                       return (
                         <div key={item.name} className="border-b border-white/10 pb-1.5">
                           
-                          {/* Team Toggle Fix for Mobile */}
+                          {/* Dropdown Toggle for Mobile */}
                           {item.dropdown ? (
                             <button
                               type="button"
-                              onClick={() => setIsMobileTeamOpen((prev) => !prev)}
+                              onClick={() =>
+                                setOpenMobileDropdown((prev) =>
+                                  prev === item.dropdownKey ? null : item.dropdownKey
+                                )
+                              }
+                              aria-expanded={isMobileDropdownOpen}
                               className={`w-full flex items-center justify-between py-1.5 text-sm font-semibold uppercase tracking-wider transition-colors ${
-                                isTeamActive ? 'text-amber-300' : 'text-white hover:text-amber-300'
+                                isDropdownActive ? 'text-amber-300' : 'text-white hover:text-amber-300'
                               }`}
                             >
                               <span>{item.name}</span>
-                              <ChevronDown className={`w-4 h-4 transition-transform duration-300 ${isMobileTeamOpen ? 'rotate-180' : ''}`} />
+                              <ChevronDown className={`w-4 h-4 transition-transform duration-300 ${isMobileDropdownOpen ? 'rotate-180' : ''}`} />
                             </button>
                           ) : isRoute ? (
                             <NavLink
@@ -453,7 +474,7 @@ const Navbar = () => {
                               onClick={() => setIsMobileMenuOpen(false)}
                               className={({ isActive }) =>
                                 `block py-1.5 text-sm font-semibold uppercase tracking-wider transition-colors ${
-                                  isActive || isTeamActive ? 'text-amber-300' : 'text-white hover:text-amber-300'
+                                  isActive ? 'text-amber-300' : 'text-white hover:text-amber-300'
                                 }`
                               }
                             >
@@ -464,17 +485,17 @@ const Navbar = () => {
                               href={item.href}
                               onClick={(e) => handleNavClick(e, item.href)}
                               className={`block py-1.5 text-sm font-semibold uppercase tracking-wider transition-colors ${
-                                isHashActive || isTeamActive ? 'text-amber-300' : 'text-white hover:text-amber-300'
+                                isHashActive ? 'text-amber-300' : 'text-white hover:text-amber-300'
                               }`}
                             >
                               {item.name}
                             </a>
                           )}
 
-                          {/* Mobile Team Submenu Accordion */}
+                          {/* Mobile Submenu Accordion */}
                           {item.dropdown && (
                             <AnimatePresence>
-                              {isMobileTeamOpen && (
+                              {isMobileDropdownOpen && (
                                 <motion.div
                                   initial={{ height: 0, opacity: 0 }}
                                   animate={{ height: 'auto', opacity: 1 }}
@@ -487,9 +508,9 @@ const Navbar = () => {
                                       const SubIcon = sub.icon;
                                       return (
                                         <NavLink
-                                          key={sub.name}
+                                          key={sub.href}
                                           to={sub.href}
-                                          onClick={() => { setIsMobileMenuOpen(false); setIsMobileTeamOpen(false); }}
+                                          onClick={() => { setIsMobileMenuOpen(false); setOpenMobileDropdown(null); }}
                                           className={({ isActive }) =>
                                             `flex items-center gap-2 py-1 text-xs transition-colors ${
                                               isActive ? 'text-amber-300 font-semibold' : 'text-white/70 hover:text-amber-300'

@@ -1,5 +1,5 @@
-import React, { lazy, Suspense } from 'react';
-import { Routes, Route } from 'react-router-dom';
+import { lazy, Suspense } from 'react';
+import { Routes, Route, Navigate } from 'react-router-dom';
 import Home from '../pages/Home';
 import RegistrationPage from '../pages/RegistrationPage';
 import Registration from '../pages/Registration';
@@ -9,6 +9,13 @@ import Registration from '../pages/Registration';
 // Route-level Code Splitting for secondary pages
 const About = lazy(() => import('../pages/About'));
 const TeamPage = lazy(() => import('../pages/TeamPage'));
+const ConvenorsPage = lazy(() => import('../pages/team/ConvenorsPage'));
+const CuratorsPage = lazy(() => import('../pages/team/CuratorsPage'));
+const CuratorialDirectorsPage = lazy(() => import('../pages/team/CuratorialDirectorsPage'));
+const CoordinatorsPage = lazy(() => import('../pages/team/CoordinatorsPage'));
+const JointCoordinatorsPage = lazy(() => import('../pages/team/JointCoordinatorsPage'));
+const CorporateCommitteeTeamPage = lazy(() => import('../pages/team/CorporateCommitteeTeamPage'));
+const SupportingOrganizationsPage = lazy(() => import('../pages/team/SupportingOrganizationsPage'));
 const ParticipatePage = lazy(() => import('../pages/ParticipatePage'));
 const HighlightPage = lazy(() => import('../pages/HighlightPage'));
 const GalleryPage = lazy(() => import('../pages/GalleryPage'));
@@ -17,7 +24,12 @@ const PrePublicityPage = lazy(() => import('../pages/PrePublicityPage'));
 const VisitorsProfilePage = lazy(() => import('../pages/VisitorsProfilePage'));
 const OpportunitiesPage = lazy(() => import('../pages/OpportunitiesPage'));
 const AgendaPage = lazy(() => import('../pages/AgendaPage'));
-const CommitteesPage = lazy(() => import('../pages/CommitteesPage'));
+// const CommitteesPage = lazy(() => import('../pages/CommitteesPage'));
+const MentorsAndPatronsPage = lazy(() => import('../pages/committees/MentorsAndPatronsPage'));
+const OfficeBearersPage = lazy(() => import('../pages/committees/OfficeBearersPage'));
+const ExecutiveCommitteePage = lazy(() => import('../pages/committees/ExecutiveCommitteePage'));
+const IntellectCouncilPage = lazy(() => import('../pages/committees/IntellectCouncilPage'));
+const LaaCommunityPage = lazy(() => import('../pages/committees/LaaCommunityPage'));
 
 // Fallback loader while route chunk is loading
 const PageFallback = () => (
@@ -40,12 +52,24 @@ const AppRoutes = () => {
         <Route path="/highlights" element={<HighlightPage />} />
         <Route path="/agenda" element={<AgendaPage />} />
         <Route path="/gallery" element={<GalleryPage />} />
-        <Route path="/location" element={<LocationPage />} />
+        <Route path="/contact" element={<LocationPage />} />
+        <Route path="/location" element={<Navigate to="/contact" replace />} />
         <Route path="/participate" element={<ParticipatePage />} />
         <Route path="/participation" element={<ParticipatePage />} />
         <Route path="/team" element={<TeamPage />} />
-        <Route path="/team/:submenu" element={<TeamPage />} />
-        <Route path="/committees" element={<CommitteesPage />} />
+        <Route path="/team/convenors" element={<ConvenorsPage />} />
+        <Route path="/team/curators" element={<CuratorsPage />} />
+        <Route path="/team/curatorial-directors" element={<CuratorialDirectorsPage />} />
+        <Route path="/team/coordinators" element={<CoordinatorsPage />} />
+        <Route path="/team/joint-coordinators" element={<JointCoordinatorsPage />} />
+        <Route path="/team/corporate-committee" element={<CorporateCommitteeTeamPage />} />
+        <Route path="/team/supporting-organizations" element={<SupportingOrganizationsPage />} />
+        {/* <Route path="/committees" element={<CommitteesPage />} /> */}
+        <Route path="/committees/mentors-and-patrons" element={<MentorsAndPatronsPage />} />
+        <Route path="/committees/office-bearers" element={<OfficeBearersPage />} />
+        <Route path="/committees/executive-committee" element={<ExecutiveCommitteePage />} />
+        <Route path="/committees/intellect-council" element={<IntellectCouncilPage />} />
+        <Route path="/committees/laa-community" element={<LaaCommunityPage />} />
         <Route path="/pre-publicity" element={<PrePublicityPage />} />
         <Route path="/outreach" element={<PrePublicityPage />} />
         <Route path="/visitors-profile" element={<VisitorsProfilePage />} />
