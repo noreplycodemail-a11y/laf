@@ -1,6 +1,6 @@
 import React from 'react';
 import HeroSection from '../components/HomeComponents/HeroSection';
-import AboutSection from '../components/HomeComponents/AboutSection'; 
+import AboutSection from '../components/HomeComponents/AboutSection';
 import HighlightsSection from '../components/HomeComponents/HighlightsSection';
 import AgendaSection from '../components/HomeComponents/AgendaSection';
 import PrePublicitySection from '../components/HomeComponents/PrePublicitySection';
@@ -22,21 +22,23 @@ const Home = () => {
     <div className="w-full">
       <HeroSection />
       <AboutSection />
-      <LAFHistory/>
-      <HighlightsSection/>
-      <AgendaSection/>
-      <PrePublicitySection/>
-      <VisitorsProfileSection/>
-      <OpportunitiesSection/>
+      <LAFHistory />
+      <HighlightsSection />
+      <AgendaSection />
+      <OpportunitiesSection />
+      <PrePublicitySection />
+      <VisitorsProfileSection />
       <TeamPage isEmbedded={true} />
       <CorporateCommitteePage isEmbedded={true} />
-      <SupportingOrganizationsSection/>
-      <AboutLAASection/>
-      <LastEventGlanceSection/>
-      <LafInMediaSection/>
-      <BrandShowcase/>
-      <LocationLayoutSection/>
-      <GetInTouchSection/>
+      <SupportingOrganizationsSection />
+      <AboutLAASection />
+      <LastEventGlanceSection />
+      <LafInMediaSection />
+      <BrandShowcase />
+      <LocationLayoutSection />
+      <div id="get-in-touch" className="scroll-mt-28">
+        <GetInTouchSection />
+      </div>
     </div>
   );
 };

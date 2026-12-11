@@ -26,6 +26,12 @@ import {
 // ==========================================
 // IMAGES IMPORTS
 // ==========================================
+import {
+  OfficeBearersSection,
+  FormerExecutiveBearersSection,
+  ExecutiveCommitteeSection,
+  IntellectCouncilSection,
+} from "./CorporateCommitteePage";
 import lucknowImg from "../../assets/images/lucknow-img.webp";
 // Mentor & Patrons from src/assets/LAF/
 import mentorImage from "../../assets/LAF/Mentor/Ar. D.C. Thapar.webp";
@@ -931,20 +937,50 @@ const AboutLAASection = () => {
         <MentorAndPatronsShowcase />
 
         {/* =====================================================
+            OFFICE BEARERS, FORMER EXECUTIVE BEARERS, EXECUTIVE COMMITTEE & INTELLECT COUNCIL
+        ====================================================== */}
+        <div className="mt-14 sm:mt-16">
+          <OfficeBearersSection />
+          <FormerExecutiveBearersSection />
+
+          {/* HEADER: THEMED RED BADGE + LAF 3.0 LOGO */}
+          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-6 pb-6 border-b border-[#E6DFD3] mb-10 sm:mb-12 mt-14 sm:mt-16">
+            <div className="flex flex-col items-start gap-1">
+              <h2 className="bg-[#D8232A] text-white px-3.5 py-1 text-2xl sm:text-3xl md:text-4xl font-bold tracking-tight inline-block leading-tight">
+                LAA Committee
+              </h2>
+              <span className="bg-[#D8232A] text-white px-3.5 py-1 text-2xl sm:text-3xl md:text-4xl font-bold tracking-tight inline-block leading-tight">
+                for LAF 3.0
+              </span>
+            </div>
+
+            {/* Right: LAF Logo */}
+            <div className="hidden sm:flex items-center">
+              <img
+                src={lafLogo}
+                alt="Lucknow Architecture Festival LAF 3.0"
+                className="h-11 sm:h-13 md:h-14 w-auto object-contain drop-shadow-sm"
+              />
+            </div>
+          </div>
+
+          <ExecutiveCommitteeSection />
+          <IntellectCouncilSection />
+        </div>
+
+        {/* =====================================================
             LAA COMMITTEES FOR LAF 3.0 SHOWCASE
         ====================================================== */}
         <div id="committees" className="mt-20 sm:mt-24">
           {/* HEADER: THEMED RED BADGE + LAF 3.0 LOGO */}
           <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-6 pb-6 border-b border-[#E6DFD3] mb-12 sm:mb-14">
-            <div>
-              <div className="inline-block bg-[#D8232A] text-white px-4 py-2 sm:px-5 sm:py-2.5 rounded-xl shadow-xs">
-                <h2 className="text-xl sm:text-2xl md:text-3xl font-extrabold tracking-tight leading-tight">
-                  LAA Committee
-                </h2>
-                <div className="text-xs sm:text-sm font-bold text-white/90 tracking-wide mt-0.5">
-                  for LAF 3.0
-                </div>
-              </div>
+            <div className="flex flex-col items-start gap-1">
+              <h2 className="bg-[#D8232A] text-white px-3.5 py-1 text-2xl sm:text-3xl md:text-4xl font-bold tracking-tight inline-block leading-tight">
+                LAA Committee
+              </h2>
+              <span className="bg-[#D8232A] text-white px-3.5 py-1 text-2xl sm:text-3xl md:text-4xl font-bold tracking-tight inline-block leading-tight">
+                for LAF 3.0
+              </span>
             </div>
 
             {/* Right: LAF Logo */}

@@ -9,11 +9,12 @@ import {
   ChevronRight,
   ArrowUpRight,
   Sparkles,
+  MessageCircle,
 } from "lucide-react";
 
 import taskLogo from "../assets/images/TASK LOGO BIG PNG.webp";
 import laaLogo from "../assets/images/download.webp";
-import lucknowImg from "../assets/images/lucknow-img.webp";
+import lucknowImg from "../assets/images/image (14).webp";
 
 const contactCards = [
   {
@@ -93,23 +94,20 @@ const LocationPage = () => {
       {/* Main Content */}
       <div className="relative z-10 max-w-[1400px] mx-auto px-5 sm:px-8 lg:px-12 py-8 sm:py-12 space-y-10 sm:space-y-12">
         {/* Page Heading */}
-        <header className="pb-6 border-b border-[#E7E2DA]">
-          <div className="flex items-center gap-2 mb-2">
-            <span className="h-2 w-2 rounded-full bg-[#D8232A]" />
-            <span className="text-[11px] font-mono font-bold tracking-[0.24em] uppercase text-[#D8232A]">
-              LAF 3.0 · OFFICIAL CONTACTS
-            </span>
+        <header className="space-y-4 pb-6 border-b border-[#E7E2DA]">
+          <div className="inline-flex items-center gap-2 rounded-full border border-[#E7E2DA] bg-white/90 px-4 py-2 text-[10px] sm:text-xs font-bold uppercase tracking-[0.2em] text-[#D8232A] shadow-xs">
+            <Sparkles className="w-3.5 h-3.5" />
+            <span>LAF 3.0 · Official Contacts</span>
           </div>
-          <h1 className="font-serif text-3xl sm:text-4xl lg:text-[42px] font-bold tracking-tight text-[#141416] leading-[1.12]">
-            Contact{" "}
-            <span className="italic font-serif font-normal text-[#D8232A]">
-              Us
-            </span>
-          </h1>
-          <div className="mt-3 h-[3px] w-20 rounded-full bg-gradient-to-r from-[#D8232A] to-[#D4AF37]" />
-          <p className="mt-3 text-sm sm:text-base text-neutral-600 max-w-2xl leading-relaxed">
-            Connect with us for event participation and queries.
-          </p>
+
+          <div className="space-y-3">
+            <h1 className="font-serif text-[2.8rem] sm:text-6xl lg:text-[4.5rem] leading-[0.98] tracking-tight text-[#171717]">
+              Contact <span className="text-[#D8232A]">Us</span>
+            </h1>
+            <p className="max-w-2xl text-sm sm:text-base lg:text-lg leading-relaxed text-neutral-600">
+              Connect with us for event participation and queries.
+            </p>
+          </div>
         </header>
 
         {/* Contact Information Cards */}
@@ -254,32 +252,93 @@ const LocationPage = () => {
         </section>
 
         {/* Registration CTA Banner */}
-        <section className="pb-6">
-          <div className="text-white rounded-[24px] sm:rounded-[32px] p-8 sm:p-12 border border-neutral-800 bg-[#18181B] shadow-xl relative overflow-hidden flex flex-col md:flex-row items-center justify-between gap-8">
-            <div className="space-y-4 max-w-xl text-center md:text-left relative z-10">
-              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/10 border border-[#D8232A]/40 text-[#D8232A] text-xs font-mono uppercase tracking-widest font-bold">
-                <Sparkles className="w-3.5 h-3.5" />
-                <span>LAF 3.0 Registration</span>
-              </div>
-              <h2 className="font-serif text-3xl sm:text-4xl text-white font-bold">
-                Join Us in Lucknow for{" "}
-                <span className="italic text-[#D8232A]">LAF 3.0</span>
-              </h2>
-              <p className="text-neutral-400 text-xs sm:text-sm">
-                Be a part of Lucknow Architecture Festival 3.0.
-              </p>
-            </div>
+        {/* Registration & Get In Touch CTA */}
+<section className="pb-6">
+  <div
+    className="
+      relative overflow-hidden
+      rounded-[24px] sm:rounded-[32px]
+      bg-[#18181B] border border-neutral-800
+      px-6 py-8 sm:px-10 sm:py-10 lg:px-12
+      shadow-xl
+      flex flex-col xl:flex-row
+      items-center justify-between gap-7
+    "
+  >
+    {/* Left Content */}
+    <div className="relative z-10 flex-1 space-y-4 text-center xl:text-left">
 
-            <div className="flex items-center justify-center relative z-10 shrink-0">
-              <Link
-                to="/register"
-                className="px-6 py-3 rounded-full text-white font-bold text-xs uppercase tracking-wider bg-[#D8232A] hover:bg-[#BF1E24] shadow-md hover:scale-105 transition-all"
-              >
-                REGISTER FOR LAF 3.0
-              </Link>
-            </div>
-          </div>
-        </section>
+      <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/10 border border-[#D8232A]/40 text-[#D8232A] text-xs font-mono uppercase tracking-widest font-bold">
+        <Sparkles className="w-3.5 h-3.5" />
+        <span>Connect with LAF 3.0</span>
+      </div>
+
+      <h2 className="font-serif text-2xl sm:text-3xl lg:text-4xl text-white font-bold leading-tight">
+        Join Us in Lucknow for{" "}
+        <span className="text-[#D8232A]">
+          LAF 3.0
+        </span>
+      </h2>
+
+      <p className="text-neutral-400 text-sm leading-relaxed max-w-xl mx-auto xl:mx-0">
+        Be a part of Lucknow Architecture Festival 3.0.
+        Register to participate or connect with our team
+        for enquiries.
+      </p>
+
+    </div>
+
+    {/* Right Side Buttons */}
+    <div className="relative z-10 flex flex-col sm:flex-row items-center justify-center gap-3 w-full sm:w-auto shrink-0">
+
+      {/* Registration Button */}
+      <Link
+        to="/register"
+        className="
+          inline-flex items-center justify-center
+          w-full sm:w-auto min-h-[46px]
+          px-6 py-3 rounded-full
+          text-white font-bold text-xs
+          uppercase tracking-wider whitespace-nowrap
+          bg-[#D8232A] hover:bg-[#BF1E24]
+          shadow-md transition-all duration-300
+        "
+      >
+        Register for LAF 3.0
+      </Link>
+
+      {/* Get In Touch Button */}
+      <Link
+        to="/#get-in-touch"
+        className="
+          group inline-flex items-center justify-center gap-2
+          w-full sm:w-auto min-h-[46px]
+          px-6 py-3 rounded-full
+          text-white font-bold text-xs
+          uppercase tracking-wider whitespace-nowrap
+          bg-white/[0.07] border border-white/20
+          hover:border-[#D8232A]
+          hover:bg-[#D8232A]/10
+          transition-all duration-300
+        "
+      >
+        <MessageCircle className="w-4 h-4" />
+
+        <span>Get In Touch</span>
+
+        <ArrowUpRight
+          className="
+            w-3.5 h-3.5
+            transition-transform duration-300
+            group-hover:translate-x-0.5
+            group-hover:-translate-y-0.5
+          "
+        />
+      </Link>
+
+    </div>
+  </div>
+</section>
       </div>
     </div>
   );

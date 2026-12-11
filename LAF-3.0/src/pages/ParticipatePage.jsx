@@ -26,6 +26,7 @@ import {
   Sparkles,
   ShieldCheck,
 } from "lucide-react";
+import layoutPdf from "../assets/lafpdf/layout.pdf";
 
 /* =========================================================
    BOUQUET OF OPPORTUNITIES DATA
@@ -593,7 +594,10 @@ export default function ParticipatePage() {
                 </Link>
 
                 <a
-                  href="#"
+                  href={layoutPdf}
+                  download="LAF3.0 LAYOUT PLAN.pdf"
+                  target="_blank"
+                  rel="noopener noreferrer"
                   className="group flex items-center justify-between px-4 py-3.5 rounded-xl bg-white/10 hover:bg-white/20 border border-white/20 hover:border-white/40 text-white font-bold transition-all duration-300"
                 >
                   <span className="text-[9px] tracking-[0.14em] uppercase font-bold">

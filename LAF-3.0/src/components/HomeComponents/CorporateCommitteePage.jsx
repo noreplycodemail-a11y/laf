@@ -20,11 +20,18 @@ import corp6Img from "../../assets/LAF/CORPORATE COMMITTEE/Mr. Sandeep Singhal.w
 // Office Bearers Images
 import obPrashant from "../../assets/LAF/Office Bearers/Ar. PRASHANT PAL SINGH.webp";
 import obRepunjay from "../../assets/LAF/Office Bearers/Ar. Repunjay Patel.webp";
-import obAvinash from "../../assets/LAF/Office Bearers/Ar. AVINASH GHAI.webp";
+import obDevesh from "../../assets/LAF/CURATORIAL DIRECTORS/Ar. Devesh Mani Tripathi.webp";
 import obAshutosh from "../../assets/LAF/Office Bearers/Ar. ASHUTOSH VERMA.webp";
+import obAvanish from "../../assets/LAF/COORDINATORS/Ar. Avanish Gangwar.webp";
 import obPushpendra from "../../assets/LAF/Office Bearers/Ar. Pushpendra Kumar.webp";
-import obRahul from "../../assets/LAF/Office Bearers/Ar. Rahul Jadon.webp";
-import obNaveen from "../../assets/LAF/Office Bearers/Ar. NAVEEN SINGH.webp";
+
+// Former Executive Bearers Images
+import febAvinash from "../../assets/LAF/Office Bearers/Ar. AVINASH GHAI.webp";
+import febNaveen from "../../assets/LAF/Office Bearers/Ar. NAVEEN SINGH.webp";
+import febRahul from "../../assets/LAF/Office Bearers/Ar. Rahul Jadon.webp";
+import febShubhendra from "../../assets/LAF/COORDINATORS/Ar. Shubhendra Bajpal.webp";
+import febShubhra from "../../assets/LAF/Cultural & Exhibition Committee/Ar. Shubhra Mittal.webp";
+import febSmita from "../../assets/LAF/Spouses Committee/Ar. Smita Nigam.webp";
 
 // Executive Committee Images
 import ecGopal from "../../assets/LAF/Executive Comittee/Ar. GOPAL TRIPATHI.webp";
@@ -65,15 +72,23 @@ export const corporateCommitteeMembers = [
 ];
 
 export const officeBearersMembers = [
-  { id: "ob-2", name: "Ar. Repunjay Patel", role: "PRESIDENT", image: obRepunjay },
-  { id: "ob-3", name: "Ar. Avinash Ghai", role: "VICE PRESIDENT", image: obAvinash },
-  { id: "ob-4", name: "Ar. Ashutosh Verma", role: "GENERAL SECRETARY", image: obAshutosh },
-  { id: "ob-5", name: "Ar. Pushpendra Kumar", role: "JOINT SECRETARY", image: obPushpendra },
-  { id: "ob-6", name: "Ar. Rahul Jadon", role: "JOINT SECRETARY", image: obRahul },
-  { id: "ob-7", name: "Ar. Naveen Singh", role: "TREASURER", image: obNaveen }, 
-   { id: "ob-1", name: "Ar. Prashant Pal Singh", role: "IMMEDIATE PAST PRESIDENT", image: obPrashant },
+  { id: "ob-1", name: "Ar. Prashant Pal Singh", role: "PRESIDENT", image: obPrashant },
+  { id: "ob-2", name: "Ar. Repunjay Patel", role: "VICE PRESIDENT", image: obRepunjay },
+  { id: "ob-3", name: "Ar. Devesh Mani Tripathi", role: "GENERAL SECRETARY", image: obDevesh },
+  { id: "ob-4", name: "Ar. Ashutosh Verma", role: "JOINT SECRETARY", image: obAshutosh },
+  { id: "ob-5", name: "Ar. Avanish Gangwar", role: "JOINT SECRETARY", image: obAvanish },
+  { id: "ob-6", name: "Ar. Pushpendra Kumar", role: "Treasurer", image: obPushpendra },
+];
 
-
+export const formerExecutiveBearersMembers = [
+  { id: "feb-1", name: "Ar. Alok Kumar Verma", role: "Executive Member", image: ecAlok },
+  { id: "feb-2", name: "Ar. Avinash Ghai", role: "Executive Member", image: febAvinash },
+  { id: "feb-3", name: "Ar. Himanshu Diwakar", role: "Executive Member", image: ecHimanshu },
+  { id: "feb-4", name: "Ar. Naveen Singh", role: "Executive Member", image: febNaveen },
+  { id: "feb-5", name: "Ar. Rahul Jadon", role: "Executive Member", image: febRahul },
+  { id: "feb-6", name: "Ar. Shubhendra Bajpai", role: "Executive Member", image: febShubhendra },
+  { id: "feb-7", name: "Ar. Shubhra Mittal", role: "Executive Member", image: febShubhra },
+  { id: "feb-8", name: "Ar. Smita Nigam", role: "Executive Member", image: febSmita },
 ];
 
 export const executiveCommitteeMembers = [
@@ -143,7 +158,7 @@ export function CorporateCommitteePage({ isEmbedded = true }) {
       <div className={`relative z-10 max-w-[1400px] mx-auto px-5 sm:px-8 lg:px-12 ${isEmbedded ? "pt-0 pb-4" : "pt-12 pb-24"}`}>
         
         {/* Corporate Committee Members Section */}
-        <div className="mb-14 sm:mb-16">
+        <div className="mb-4 sm:mb-6">
           <div className="flex flex-col items-start gap-1 mb-8">
             <span className="bg-[#D8232A] text-white px-3.5 py-1 text-2xl sm:text-3xl font-bold tracking-tight inline-block leading-tight">
               LAF 3.0
@@ -183,29 +198,23 @@ export function CorporateCommitteePage({ isEmbedded = true }) {
           </div>
         </div>
 
-        {/* 1. Office Bearers Section */}
-        <OfficeBearersSection />
-
-        {/* 2. Executive Committee Section */}
-        <ExecutiveCommitteeSection />
-
-        {/* 3. Intellect Council Section */}
-        <IntellectCouncilSection />
-
       </div>
     </div>
   );
 }
 
-export function OfficeBearersSection({ className = "mb-14 sm:mb-16" }) {
+/**
+ * Renders a committee member grid using the red curved arch frame layout.
+ */
+function CommitteeArchSection({ title, members, className = "mb-14 sm:mb-16" }) {
   return (
     <div className={className}>
       <h2 className="font-sans font-bold text-2xl sm:text-3xl md:text-4xl text-[#1E3A8A] text-center mb-8 sm:mb-10 tracking-tight uppercase">
-        Office Bearers
+        {title}
       </h2>
 
       <div className="flex flex-wrap items-start justify-center gap-3 sm:gap-3.5 md:gap-4 max-w-7xl mx-auto">
-        {officeBearersMembers.map((member, index) => (
+        {members.map((member, index) => (
           <motion.div
             key={member.id}
             initial={{ opacity: 0, y: 15 }}
@@ -238,6 +247,26 @@ export function OfficeBearersSection({ className = "mb-14 sm:mb-16" }) {
         ))}
       </div>
     </div>
+  );
+}
+
+export function OfficeBearersSection({ className = "mb-14 sm:mb-16" }) {
+  return (
+    <CommitteeArchSection
+      title="Office Bearers"
+      members={officeBearersMembers}
+      className={className}
+    />
+  );
+}
+
+export function FormerExecutiveBearersSection({ className = "mb-14 sm:mb-16" }) {
+  return (
+    <CommitteeArchSection
+      title="Former Executive Bearers"
+      members={formerExecutiveBearersMembers}
+      className={className}
+    />
   );
 }
 
