@@ -77,16 +77,25 @@ const BankDetails = () => {
           </h4>
           <div className="space-y-1.5">
             <p className="text-sm text-gray-700">
-              Rashi Agarwal —{" "}
-              <span className="font-semibold">+91 9935508749</span>
+              <a
+                href="mailto:lucknowarchitects@gmail.com"
+                className="font-semibold hover:underline hover:text-blue-400"
+              >
+                lucknowarchitects@gmail.com
+              </a>
             </p>
             <p className="text-sm text-gray-700">
-              Devesh Mani Tripathi —{" "}
-              <span className="font-semibold">+91 9335210024</span>
-            </p>
-            <p className="text-sm text-gray-700">
-              Ashutosh Verma —{" "}
-              <span className="font-semibold">+91 9415106890</span>
+              <a href="tel:+918400112222" className="font-semibold hover:underline hover:text-blue-400">
+                84001 12222
+              </a>
+              {" , "}
+              <a href="tel:+919335210024" className="font-semibold hover:underline hover:text-blue-400">
+                93352 10024
+              </a>
+              {" , "}
+              <a href="tel:+919140020320" className="font-semibold hover:underline hover:text-blue-400">
+                91400 20320
+              </a>
             </p>
           </div>
         </div>
