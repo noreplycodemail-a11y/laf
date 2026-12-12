@@ -4,7 +4,7 @@ import { Download } from "lucide-react";
 import layoutImage from "../../assets/images/LAFmap.webp";
 
 // PDFs
-import brochurePdf from "../../assets/lafpdf/laf-(1).pdf";
+import brochurePdf from "../../assets/lafpdf/lafbroucher.pdf";
 import layoutPdf from "../../assets/lafpdf/layout.pdf";
 
 // Participating Chapters Logos

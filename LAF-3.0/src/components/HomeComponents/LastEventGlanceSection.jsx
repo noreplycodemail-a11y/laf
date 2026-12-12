@@ -90,7 +90,7 @@ import eventBack11 from "../../assets/images/Events/LAF-3-event/laf11.webp";
 import eventBack12 from "../../assets/images/LAFevent13.webp"; // Exhibition Entry Arch & Welcome Lounge
 
 // PDF Imports for Downloads Ribbon
-import lafPdf from "../../assets/lafpdf/laf-(1).pdf";
+import lafPdf from "../../assets/lafpdf/lafbroucher.pdf";
 import layoutPdf from "../../assets/lafpdf/layout.pdf";
 
 /* =========================================================
