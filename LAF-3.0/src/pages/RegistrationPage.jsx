@@ -2408,9 +2408,9 @@ const RegistrationPage = () => {
                     <span>+91 88711 84076</span>
                   </a>
                 </div>
-                <a href="mailto:lucknowarchitects@gmail.com" className="flex items-center gap-2.5 text-neutral-700 hover:text-[#D8232A] transition-colors font-medium">
+                <a href="mailto:lucknowarchitecturefestival@gmail.com" className="flex items-center gap-2.5 text-neutral-700 hover:text-[#D8232A] transition-colors font-medium">
                   <Mail className="w-4 h-4 text-[#D8232A]" />
-                  <span>lucknowarchitects@gmail.com</span>
+                  <span>lucknowarchitecturefestival@gmail.com</span>
                 </a>
                 <div className="flex items-start gap-2.5 text-neutral-500 text-[11px] pt-1">
                   <MapPin className="w-4 h-4 text-[#D8232A] shrink-0 mt-0.5" />

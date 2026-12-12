@@ -78,10 +78,10 @@ const BankDetails = () => {
           <div className="space-y-1.5">
             <p className="text-sm text-gray-700">
               <a
-                href="mailto:lucknowarchitects@gmail.com"
+                href="mailto:lucknowarchitecturefestival@gmail.com"
                 className="font-semibold hover:underline hover:text-blue-400"
               >
-                lucknowarchitects@gmail.com
+                lucknowarchitecturefestival@gmail.com
               </a>
             </p>
             <p className="text-sm text-gray-700">

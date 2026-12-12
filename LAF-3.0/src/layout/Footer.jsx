@@ -368,7 +368,7 @@ export default function Footer() {
             </div>
 
             <a
-              href="mailto:lucknowarchitects@gmail.com"
+              href="mailto:lucknowarchitecturefestival@gmail.com"
               className="group flex items-center gap-3 py-1 px-2 rounded-xl hover:bg-white/[0.04] transition-colors"
             >
               <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-neutral-800/80 border border-neutral-700 text-[#D8232A] group-hover:border-[#D8232A] group-hover:bg-[#D8232A] group-hover:text-white transition-all duration-300 shrink-0">
@@ -379,7 +379,7 @@ export default function Footer() {
                   EMAIL ENQUIRIES
                 </p>
                 <span className="text-xs sm:text-sm font-semibold text-white group-hover:text-[#D8232A] transition-colors break-all">
-                  lucknowarchitects@gmail.com
+                  lucknowarchitecturefestival@gmail.com
                 </span>
               </div>
             </a>

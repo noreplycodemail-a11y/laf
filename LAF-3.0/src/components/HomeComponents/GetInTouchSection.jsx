@@ -435,10 +435,10 @@ const GetInTouchSection = () => {
                       Email
                     </h4>
                     <a
-                      href="mailto:lucknowarchitects@gmail.com"
+                      href="mailto:lucknowarchitecturefestival@gmail.com"
                       className="text-sm font-semibold text-[#0F172A] hover:text-[#D8232A] transition-colors break-all"
                     >
-                      lucknowarchitects@gmail.com
+                      lucknowarchitecturefestival@gmail.com
                     </a>
                   </div>
                 </div>

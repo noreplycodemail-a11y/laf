@@ -35,7 +35,7 @@ const contactCards = [
     logoAlt: "Lucknow Architects Association",
     phoneDisplay: "+91 9335210024",
     phoneHref: "tel:+919335210024",
-    email: "lucknowarchitects@gmail.com",
+    email: "lucknowarchitecturefestival@gmail.com",
   },
 ];
 
