@@ -532,7 +532,7 @@ const Navbar = () => {
                     })}
 
                     {/* Mobile Registration Button */}
-                    {/* <div className="pt-2">
+                    <div className="pt-2">
                       <Link
                         to="/register"
                         onClick={() => setIsMobileMenuOpen(false)}
@@ -541,7 +541,7 @@ const Navbar = () => {
                         <Sparkles className="w-4 h-4 fill-white text-white" />
                         <span>LAF Registration</span>
                       </Link>
-                    </div> */}
+                    </div>
 
                   </div>
                 </motion.div>
