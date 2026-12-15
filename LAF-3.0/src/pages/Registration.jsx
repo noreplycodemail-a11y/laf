@@ -123,14 +123,14 @@ const Registration = () => {
                   <span className="inline-block px-2 py-0.5 rounded bg-green-500 text-white font-bold text-xs mr-2">
                     EARLY BIRD
                   </span>
-                  Till 20 Dec 2026
+                  Till 25 Dec 2026
                 </>
               ) : (
                 <>
                   <span className="inline-block px-2 py-0.5 rounded bg-gray-500 text-white font-bold text-xs mr-2">
                     STANDARD
                   </span>
-                  From 21 Dec 2026
+                  From 25 Dec to 5 Dec 2026
                 </>
               )}
             </p>

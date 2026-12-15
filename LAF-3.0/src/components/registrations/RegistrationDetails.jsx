@@ -36,6 +36,13 @@ const RegistrationDetails = () => {
     {
       name: "Package C",
       duration: "Two night stay",
+      dates: "22nd & 23rd Jan 2027",
+      early: ["₹17,500", "₹5,500", "₹6,000", "₹3,000", "₹4,500"],
+      standard: ["₹20,000", "₹6,500", "₹7,000", "₹3,000", "₹4,500"],
+    },
+    {
+      name: "Package D",
+      duration: "Two night stay",
       dates: "23rd & 24th Jan 2027",
       early: ["₹17,500", "₹5,500", "₹6,000", "₹3,000", "₹4,500"],
       standard: ["₹20,000", "₹6,500", "₹7,000", "₹3,000", "₹4,500"],
