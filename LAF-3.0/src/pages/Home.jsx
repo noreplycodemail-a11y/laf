@@ -1,4 +1,4 @@
-import React from 'react';
+import ArtContestModal from '../components/HomeComponents/ArtContestModal';
 import HeroSection from '../components/HomeComponents/HeroSection';
 import AboutSection from '../components/HomeComponents/AboutSection';
 import HighlightsSection from '../components/HomeComponents/HighlightsSection';
@@ -20,6 +20,7 @@ import CorporateCommitteePage from '../components/HomeComponents/CorporateCommit
 const Home = () => {
   return (
     <div className="w-full">
+      <ArtContestModal />
       <HeroSection />
       <AboutSection />
       <LAFHistory />
