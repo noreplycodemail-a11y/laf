@@ -12,7 +12,6 @@ import {
 
 import laaLogo from '../assets/images/download.webp';
 import LAFLogo from '../assets/images/logo.webp';
-import taskLogo from '../assets/images/TASK LOGO BIG PNG.webp';
 import { LAF_TEAM_NAV_ITEMS } from '../data/lafTeamData';
 import { LAA_COMMITTEE_NAV_ITEMS } from '../data/laaCommitteeData';
 
@@ -133,9 +132,9 @@ const Navbar = () => {
             </svg>
           </div>
 
-          <div className="w-full max-w-[1400px] mx-auto px-3 sm:px-8 lg:px-12 relative z-10 flex flex-row items-center justify-between gap-2 sm:gap-4">
+          <div className="w-full max-w-[1000px] mx-auto px-3 sm:px-8 lg:px-12 relative z-10 flex items-center justify-between">
             {/* LAA Logo - Background removed, only logo icon */}
-            <div className="flex items-center justify-center flex-1 min-w-0">
+            <div className="flex items-center justify-start min-w-0">
               <Link
                 to="/"
                 className="group flex items-center justify-center transition-transform duration-300 hover:scale-105"
@@ -148,15 +147,8 @@ const Navbar = () => {
               </Link>
             </div>
 
-            {/* Left Divider - Mobile pe hide */}
-            <div className="hidden md:flex flex-col items-center justify-center text-[#D4AF37]/40 px-2">
-              <div className="w-[1px] h-5 bg-gradient-to-b from-transparent via-[#D4AF37]/40 to-transparent" />
-              <span className="text-[8px] my-0.5 text-[#D4AF37]/70">❖</span>
-              <div className="w-[1px] h-5 bg-gradient-to-b from-transparent via-[#D4AF37]/40 to-transparent" />
-            </div>
-
             {/* Main LAF Logo - Highlighted */}
-            <div className="flex items-center justify-center flex-initial min-w-0">
+            <div className="flex items-center justify-end min-w-0">
               <Link
                 to="/"
                 className="group relative bg-white hover:bg-white rounded-xl md:rounded-2xl px-3.5 py-1 sm:px-5 sm:py-1.5 border-2 border-[#D4AF37]/60 hover:border-[#D4AF37] shadow-[0_4px_20px_rgba(212,175,55,0.22)] hover:shadow-[0_6px_25px_rgba(212,175,55,0.32)] transition-all duration-300 inline-flex items-center justify-center w-auto transform hover:scale-[1.02]"
@@ -169,23 +161,7 @@ const Navbar = () => {
               </Link>
             </div>
 
-            {/* Right Divider - Mobile pe hide */}
-            <div className="hidden md:flex flex-col items-center justify-center text-[#D4AF37]/40 px-2">
-              <div className="w-[1px] h-5 bg-gradient-to-b from-transparent via-[#D4AF37]/40 to-transparent" />
-              <span className="text-[8px] my-0.5 text-[#D4AF37]/70">❖</span>
-              <div className="w-[1px] h-5 bg-gradient-to-b from-transparent via-[#D4AF37]/40 to-transparent" />
-            </div>
-
-            {/* Task Logo - Background removed, only logo icon */}
-            <div className="flex items-center justify-center flex-1 min-w-0">
-              <div className="group flex items-center justify-center transition-transform duration-300 hover:scale-105">
-                <img
-                  src={taskLogo}
-                  alt="Task Marketing Solutions"
-                  className="h-7 sm:h-10 md:h-12 lg:h-[54px] w-auto max-w-full object-contain mix-blend-multiply transition-transform duration-300 group-hover:scale-105"
-                />
-              </div>
-            </div>
+            <div className="absolute left-1/2 top-1/2 h-10 sm:h-12 w-px -translate-x-1/2 -translate-y-1/2 bg-[#D4AF37]/35" aria-hidden="true" />
           </div>
         </div>
       </header>

@@ -1,5 +1,6 @@
-import React, { useState } from "react";
+import React, { useRef, useState } from "react";
 import { motion } from "framer-motion";
+import { toast } from "react-toastify";
 import {
   MapPin,
   Phone,
@@ -7,7 +8,6 @@ import {
   Send,
   ArrowUpRight,
   Share2,
-  CheckCircle2,
 } from "lucide-react";
 
 const InstagramIcon = () => (
@@ -61,13 +61,13 @@ const GetInTouchSection = () => {
     message: "",
   });
 
-  const [submitted, setSubmitted] = useState(false);
   const [submitting, setSubmitting] = useState(false);
   const [error, setError] = useState("");
+  const isSubmittingRef = useRef(false);
 
   const handleSubmit = async (e) => {
     e.preventDefault();
-    if (submitting) return;
+    if (submitting || isSubmittingRef.current) return;
 
     const trimmedFirstName = formData.firstName.trim();
     const trimmedEmail = formData.email.trim();
@@ -75,21 +75,28 @@ const GetInTouchSection = () => {
     const trimmedContactNumber = formData.contactNumber.trim();
 
     if (!trimmedFirstName) {
-      setError("Please enter your first name.");
+      const msg = "Please enter your first name.";
+      setError(msg);
+      toast.error(msg);
       return;
     }
 
     if (!trimmedEmail || !/^\S+@\S+\.\S+$/.test(trimmedEmail)) {
-      setError("Please enter a valid email address.");
+      const msg = "Please enter a valid email address.";
+      setError(msg);
+      toast.error(msg);
       return;
     }
 
     if (!trimmedMessage) {
-      setError("Please enter your message.");
+      const msg = "Please enter your message.";
+      setError(msg);
+      toast.error(msg);
       return;
     }
 
     try {
+      isSubmittingRef.current = true;
       setSubmitting(true);
       setError("");
 
@@ -108,21 +115,21 @@ const GetInTouchSection = () => {
         }),
       });
 
-      const result = await response.json();
+      const result = await response.json().catch(() => ({}));
 
       if (!response.ok || !result.success) {
         throw new Error(result.message || "Failed to submit enquiry.");
       }
 
-      setSubmitted(true);
       setFormData({ firstName: "", contactNumber: "", email: "", message: "" });
-      setTimeout(() => {
-        setSubmitted(false);
-      }, 5000);
+      toast.success("Thank you! Your message has been sent successfully.");
     } catch (err) {
       console.error("Contact Form Error:", err);
-      setError(err.message || "Something went wrong. Please try again.");
+      const msg = err.message || "Something went wrong. Please try again.";
+      setError(msg);
+      toast.error(msg);
     } finally {
+      isSubmittingRef.current = false;
       setSubmitting(false);
     }
   };
@@ -210,24 +217,7 @@ const GetInTouchSection = () => {
               </span>
             </div>
 
-            {submitted ? (
-              <motion.div
-                initial={{ opacity: 0, scale: 0.95 }}
-                animate={{ opacity: 1, scale: 1 }}
-                className="py-16 text-center bg-neutral-50 rounded-2xl border border-neutral-200 p-8"
-              >
-                <div className="w-14 h-14 mx-auto mb-4 rounded-full bg-[#D8232A] flex items-center justify-center text-white shadow-md">
-                  <CheckCircle2 size={30} />
-                </div>
-                <h4 className="font-serif text-2xl font-bold text-[#18181B]">
-                  Thank You!
-                </h4>
-                <p className="mt-2 text-sm text-neutral-600 max-w-sm mx-auto">
-                  Your message has been submitted successfully. Our team will get back to you shortly.
-                </p>
-              </motion.div>
-            ) : (
-              <form onSubmit={handleSubmit} className="space-y-6 flex-1 flex flex-col justify-between">
+            <form onSubmit={handleSubmit} className="space-y-6 flex-1 flex flex-col justify-between">
                 <div className="space-y-6">
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
                     {/* FIRST NAME */}
@@ -310,7 +300,6 @@ const GetInTouchSection = () => {
                   </button>
                 </div>
               </form>
-            )}
           </motion.div>
 
           {/* ================= RIGHT COLUMN: CONTACT INFO ================= */}
