@@ -12,32 +12,39 @@ export const pricingTable = {
       package_a: { early: 10000, late: 12000 },
       package_b: { early: 10000, late: 12000 },
       package_c: { early: 17500, late: 20000 },
+      package_d: { early: 17500, late: 20000 },
     },
     architects: {
       package_a: { early: 3000, late: 4000 },
       package_b: { early: 3000, late: 4000 },
       package_c: { early: 5500, late: 6500 },
+      package_d: { early: 5500, late: 6500 },
     },
     accompanying_partner_spouse: {
       package_a: { early: 3500, late: 4500 },
       package_b: { early: 3500, late: 4500 },
       package_c: { early: 6000, late: 7000 },
+      package_d: { early: 6000, late: 7000 },
     },
     accompanying_child_under_10: {
       package_a: { early: 2000, late: 2000 },
       package_b: { early: 2000, late: 2000 },
       package_c: { early: 3000, late: 3000 },
+      package_d: { early: 3000, late: 3000 },
     },
     accompanying_child_over_10: {
       package_a: { early: 3000, late: 3000 },
       package_b: { early: 3000, late: 3000 },
       package_c: { early: 4500, late: 4500 },
+      package_d: { early: 4500, late: 4500 },
     },
   },
 };
 
+const addGst = (base) => (base === 0 ? 0 : base + Math.round(base * 0.18));
+
 /**
- * Returns price (number) or null if combination invalid
+ * Returns final GST-included price (number) or null if combination invalid
  */
 export function calculatePrice({
   registration_type,
@@ -58,7 +65,7 @@ export function calculatePrice({
         : membership_type;
     const entry = pricingTable.registration[key];
     if (!entry) return null;
-    return entry[tier];
+    return addGst(entry[tier]);
   }
 
   if (registration_type === "registration_plus_stay") {
@@ -66,7 +73,7 @@ export function calculatePrice({
     const entry =
       pricingTable.registration_plus_stay[stay_category]?.[pkg];
     if (!entry) return null;
-    return entry[tier];
+    return addGst(entry[tier]);
   }
 
   return null;
@@ -76,8 +83,8 @@ export function calculatePrice({
  * Decide early_bird / standard / closed based on today
  */
 export function resolvePricingTier(now = new Date()) {
-  const EARLY_BIRD_END = new Date("2026-12-20T23:59:59");
-  const CLOSE_DATE = new Date("2027-01-10T23:59:59");
+  const EARLY_BIRD_END = new Date("2026-12-24T23:59:59");
+  const CLOSE_DATE = new Date("2027-01-05T23:59:59");
 
   if (now > CLOSE_DATE) return { closed: true, tier: null };
   if (now <= EARLY_BIRD_END) return { closed: false, tier: "early_bird" };

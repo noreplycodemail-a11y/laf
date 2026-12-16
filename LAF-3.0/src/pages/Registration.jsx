@@ -46,8 +46,8 @@ const Inclusions = () => {
 /* ==================== INLINE: Bank Details ==================== */
 const BankDetails = () => {
   return (
-    <div className="h-full">
-      <div className="overflow-hidden rounded-xl border border-gray-200 bg-white shadow-sm h-full">
+    <div className="h-auto">
+      <div className="overflow-hidden rounded-xl border border-gray-200 bg-white shadow-sm h-auto">
         <div className="bg-[#2a2a2a] px-4 py-2.5">
           <h3 className="text-sm font-bold text-white uppercase tracking-wide">
             Bank Details
@@ -105,8 +105,10 @@ const BankDetails = () => {
 };
 
 /* ==================== MAIN ==================== */
+
 const Registration = () => {
-  const isEarlyBird = new Date() <= new Date("2026-12-20T23:59:59");
+  // const isEarlyBird = false;
+  const isEarlyBird = new Date() <= new Date("2026-12-24T23:59:59");
 
   return (
     <div className="min-h-screen bg-gray-50 py-8 px-4">
@@ -117,24 +119,29 @@ const Registration = () => {
             <h1 className="text-2xl md:text-3xl font-bold mb-2">
               Lucknow Architecture Festival Registration
             </h1>
-            <p className="text-sm text-gray-300">
-              {isEarlyBird ? (
-                <>
-                  <span className="inline-block px-2 py-0.5 rounded bg-green-500 text-white font-bold text-xs mr-2">
-                    EARLY BIRD
-                  </span>
-                  Till 25 Dec 2026
-                </>
-              ) : (
-                <>
-                  <span className="inline-block px-2 py-0.5 rounded bg-gray-500 text-white font-bold text-xs mr-2">
-                    STANDARD
-                  </span>
-                  From 25 Dec to 5 Dec 2026
-                </>
-              )}
+            <p className="text-sm text-gray-300 flex items-center justify-center gap-3 flex-wrap">
+              <span
+                className={`inline-block px-2 py-1 rounded font-bold text-xs ${isEarlyBird
+                    ? "bg-green-500 text-white"
+                    : "bg-zinc-300 text-black"
+                  }`}
+              >
+                EARLY BIRD
+              </span>
+              <span className="text-xs">Till 25 Dec 2026</span>
+
+              <span
+                className={`inline-block px-2 py-1 rounded font-bold text-xs ${!isEarlyBird
+                    ? "bg-green-500 text-white"
+                    : "bg-zinc-300 text-black"
+                  }`}
+              >
+                STANDARD
+              </span>
+              <span className="text-xs">25 Dec 2026 to 5 Jan 2027</span>
             </p>
           </div>
+
           <a
             href="/"
             className="absolute top-4 right-4 text-sm text-[#ff6b4a] hover:text-white underline transition-colors"
@@ -143,24 +150,25 @@ const Registration = () => {
           </a>
         </div>
 
-        {/* MAIN: Details + Form (70:30) */}
-        <div className="grid grid-cols-1 lg:grid-cols-10 gap-6 mb-6 items-center">
+        {/* FIRST ROW: Details + Form + Bank Details */}
+        <div className="grid grid-cols-1 lg:grid-cols-10 gap-6 mb-6 items-start">
+
+          {/* LEFT: Registration Details */}
           <div className="lg:col-span-7">
             <RegistrationDetails />
           </div>
-          <div className="lg:col-span-3">
-            <RegistrationForm />
-          </div>
-        </div>
 
-        {/* BOTTOM: Inclusions + BankDetails (70:30) */}
-        <div className="grid grid-cols-1 lg:grid-cols-10 gap-6">
-          <div className="lg:col-span-7">
-            <Inclusions />
-          </div>
-          <div className="lg:col-span-3">
+          {/* RIGHT: Form + Bank Details */}
+          <div className="lg:col-span-3 flex flex-col gap-6">
+            <RegistrationForm />
             <BankDetails />
           </div>
+
+        </div>
+
+        {/* SECOND ROW: Full Width Inclusions */}
+        <div className="w-full">
+          <Inclusions />
         </div>
       </div>
     </div>

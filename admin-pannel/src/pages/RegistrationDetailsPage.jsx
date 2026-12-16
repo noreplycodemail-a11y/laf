@@ -25,9 +25,10 @@ const LABELS = {
   accompanying_partner_spouse: "Accompanying Partner / Spouse",
   accompanying_child_under_10: "Accompanying Child (under 10 yrs)",
   accompanying_child_over_10: "Accompanying Child (over 10 yrs)",
-  package_a: "Package A (20th Jan)",
-  package_b: "Package B (21st Jan)",
-  package_c: "Package C (20th–23rd Jan)",
+  package_a: "Package A (22nd Jan 2027)",
+  package_b: "Package B (23rd Jan 2027)",
+  package_c: "Package C (22nd & 23rd Jan 2027)",
+  package_d: "Package D (23rd & 24th Jan 2027)",
 };
 
 const DetailItem = ({ label, value }) => (

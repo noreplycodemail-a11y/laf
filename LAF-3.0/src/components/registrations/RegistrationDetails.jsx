@@ -2,12 +2,26 @@
 import React from "react";
 import { Download } from "lucide-react";
 
+const PriceCell = ({ amount }) => {
+  if (amount === 0) return <span>Free</span>;
+  const gst = Math.round(amount * 0.18);
+  const total = amount + gst;
+  return (
+    <div className="leading-tight">
+      <div>₹{total.toLocaleString("en-IN")}</div>
+      <div className="mt-0.5 text-[10px] font-normal text-gray-500 whitespace-nowrap">
+        ({amount.toLocaleString("en-IN")} + {gst.toLocaleString("en-IN")} GST)
+      </div>
+    </div>
+  );
+};
+
 const RegistrationDetails = () => {
   const regCategories = [
-    { name: "LAA Members", early: "Free", standard: "₹500" },
-    { name: "Supporting Organisation", early: "₹2,000", standard: "₹3,000" },
-    { name: "Other Architects", early: "₹3,000", standard: "₹4,000" },
-    { name: "Students", early: "Free", standard: "₹200" },
+    { name: "LAA Members", early: 0, standard: 500 },
+    { name: "Supporting Organisation", early: 2000, standard: 3000 },
+    { name: "Other Architects", early: 3000, standard: 4000 },
+    { name: "Students", early: 0, standard: 200 },
   ];
 
   const packageCategories = [
@@ -23,29 +37,29 @@ const RegistrationDetails = () => {
       name: "Package A",
       duration: "One night stay",
       dates: "22nd Jan 2027",
-      early: ["₹10,000", "₹3,000", "₹3,500", "₹2,000", "₹3,000"],
-      standard: ["₹12,000", "₹4,000", "₹4,500", "₹2,000", "₹3,000"],
+      early: [10000, 3000, 3500, 2000, 3000],
+      standard: [12000, 4000, 4500, 2000, 3000],
     },
     {
       name: "Package B",
       duration: "One night stay",
       dates: "23rd Jan 2027",
-      early: ["₹10,000", "₹3,000", "₹3,500", "₹2,000", "₹3,000"],
-      standard: ["₹12,000", "₹4,000", "₹4,500", "₹2,000", "₹3,000"],
+      early: [10000, 3000, 3500, 2000, 3000],
+      standard: [12000, 4000, 4500, 2000, 3000],
     },
     {
       name: "Package C",
       duration: "Two night stay",
       dates: "22nd & 23rd Jan 2027",
-      early: ["₹17,500", "₹5,500", "₹6,000", "₹3,000", "₹4,500"],
-      standard: ["₹20,000", "₹6,500", "₹7,000", "₹3,000", "₹4,500"],
+      early: [17500, 5500, 6000, 3000, 4500],
+      standard: [20000, 6500, 7000, 3000, 4500],
     },
     {
       name: "Package D",
       duration: "Two night stay",
       dates: "23rd & 24th Jan 2027",
-      early: ["₹17,500", "₹5,500", "₹6,000", "₹3,000", "₹4,500"],
-      standard: ["₹20,000", "₹6,500", "₹7,000", "₹3,000", "₹4,500"],
+      early: [17500, 5500, 6000, 3000, 4500],
+      standard: [20000, 6500, 7000, 3000, 4500],
     },
   ];
 
@@ -99,7 +113,7 @@ const RegistrationDetails = () => {
                         key={c.name}
                         className="px-2 py-3 text-center font-bold text-amber-700 border-r border-gray-200 last:border-r-0 text-sm"
                       >
-                        {c.early}
+                        <PriceCell amount={c.early} />
                       </td>
                     ))}
                   </tr>
@@ -113,7 +127,7 @@ const RegistrationDetails = () => {
                         key={c.name}
                         className="px-2 py-3 text-center font-bold text-gray-800 border-r border-gray-200 last:border-r-0 text-sm"
                       >
-                        {c.standard}
+                        <PriceCell amount={c.standard} />
                       </td>
                     ))}
                   </tr>
@@ -177,7 +191,7 @@ const RegistrationDetails = () => {
                           key={i}
                           className="px-1.5 py-3 text-center font-bold text-amber-700 border-r border-gray-200 last:border-r-0 text-sm"
                         >
-                          {p}
+                          <PriceCell amount={p} />
                         </td>
                       ))}
                     </tr>
@@ -192,7 +206,7 @@ const RegistrationDetails = () => {
                           key={i}
                           className="px-1.5 py-3 text-center font-bold text-gray-800 border-r border-gray-200 last:border-r-0 text-sm"
                         >
-                          {p}
+                          <PriceCell amount={p} />
                         </td>
                       ))}
                     </tr>
