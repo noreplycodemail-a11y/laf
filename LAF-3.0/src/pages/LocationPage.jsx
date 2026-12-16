@@ -23,8 +23,9 @@ const contactCards = [
     role: "Event & Marketing Partner",
     logo: taskLogo,
     logoAlt: "Task Marketing Solutions",
-    phoneDisplay: "+91 8874184076",
-    phoneHref: "tel:+918874184076",
+    phones: [
+      { display: "+91 8874184076", href: "tel:+918874184076" },
+    ],
     email: "info@taskmarketingsolutions.in",
   },
   {
@@ -33,8 +34,10 @@ const contactCards = [
     role: "Organizing Body",
     logo: laaLogo,
     logoAlt: "Lucknow Architects Association",
-    phoneDisplay: "+91 9335210024",
-    phoneHref: "tel:+919335210024",
+    phones: [
+      { display: "+91 70079 73079", href: "tel:+917007973079" },
+      { display: "+91 84001 12222", href: "tel:+918400112222" },
+    ],
     email: "lucknowarchitecturefestival@gmail.com",
   },
 ];
@@ -137,10 +140,7 @@ const LocationPage = () => {
                 </div>
 
                 <div className="pt-5 space-y-3.5">
-                  <a
-                    href={card.phoneHref}
-                    className="group flex items-center gap-3.5 rounded-xl px-3 py-2.5 bg-[#FAF8F5] border border-[#E7E2DA] hover:border-[#D8232A]/50 transition-colors"
-                  >
+                  <div className="flex items-center gap-3.5 rounded-xl px-3 py-2.5 bg-[#FAF8F5] border border-[#E7E2DA] hover:border-[#D8232A]/50 transition-colors">
                     <div className="w-9 h-9 rounded-lg bg-white border border-[#E7E2DA] flex items-center justify-center text-[#D8232A] shrink-0">
                       <Phone className="w-4 h-4" />
                     </div>
@@ -148,11 +148,21 @@ const LocationPage = () => {
                       <span className="block text-[10px] font-mono uppercase tracking-widest text-neutral-500">
                         Contact Number
                       </span>
-                      <span className="text-sm sm:text-base font-semibold text-[#141416] group-hover:text-[#D8232A] transition-colors">
-                        {card.phoneDisplay}
-                      </span>
+                      <div className="flex flex-wrap items-center gap-x-2 gap-y-0.5 text-sm sm:text-base font-semibold text-[#141416]">
+                        {card.phones.map((phone, idx) => (
+                          <span key={phone.href} className="inline-flex items-center gap-2">
+                            {idx > 0 && <span className="text-neutral-300 font-normal">|</span>}
+                            <a
+                              href={phone.href}
+                              className="hover:text-[#D8232A] transition-colors"
+                            >
+                              {phone.display}
+                            </a>
+                          </span>
+                        ))}
+                      </div>
                     </div>
-                  </a>
+                  </div>
 
                   <a
                     href={`mailto:${card.email}`}
