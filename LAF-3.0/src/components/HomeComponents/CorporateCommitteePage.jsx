@@ -158,7 +158,7 @@ export function CorporateCommitteePage({ isEmbedded = true }) {
         
         {/* Corporate Committee Members Section */}
         <div className="mb-4 sm:mb-6">
-          <div className="flex flex-col items-start gap-1 mb-8">
+          <div className="flex flex-col items-center text-center gap-1 mb-8">
             <span className="bg-[#D8232A] text-white px-3.5 py-1 text-2xl sm:text-3xl font-bold tracking-tight inline-block leading-tight">
               LAF 3.0
             </span>
@@ -269,11 +269,11 @@ export function FormerExecutiveBearersSection({ className = "mb-14 sm:mb-16" }) 
   );
 }
 
-export function ExecutiveCommitteeSection({ className = "mb-14 sm:mb-16" }) {
+export function ExecutiveCommitteeSection({ className = "mb-14 sm:mb-16", heading}) {
   return (
     <div className={className}>
       <h2 className="font-sans font-bold text-2xl sm:text-3xl md:text-4xl text-[#1E3A8A] text-center mb-8 sm:mb-10 tracking-tight uppercase">
-        Executive Committee
+        {heading}
       </h2>
 
       <div className="flex flex-wrap items-start justify-center gap-3 sm:gap-3.5 md:gap-4 max-w-7xl mx-auto">
@@ -308,11 +308,11 @@ export function ExecutiveCommitteeSection({ className = "mb-14 sm:mb-16" }) {
   );
 }
 
-export function IntellectCouncilSection({ className = "mb-8 sm:mb-10" }) {
+export function IntellectCouncilSection({ className = "mb-8 sm:mb-10",heading }) {
   return (
     <div className={className}>
       <h2 className="font-sans font-bold text-2xl sm:text-3xl md:text-4xl text-[#1E3A8A] text-center mb-8 sm:mb-10 tracking-tight uppercase">
-        Intellect Council
+        {heading}
       </h2>
 
       <div className="flex flex-wrap items-start justify-center gap-3 sm:gap-3.5 md:gap-4 max-w-7xl mx-auto">
