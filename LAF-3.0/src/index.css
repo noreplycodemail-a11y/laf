@@ -109,3 +109,59 @@ a {
   -ms-overflow-style: none;
   scrollbar-width: none;
 }
+
+/* LAF 3.0 Global Toastify Styling */
+.laf-toast-container {
+  --toastify-color-light: #ffffff;
+  --toastify-text-color-light: #000000;
+  --toastify-icon-color-success: #16a34a;
+  --toastify-icon-color-error: #D8232A;
+  --toastify-color-progress-success: #D8232A;
+  --toastify-color-progress-error: #D8232A;
+  --toastify-color-progress-light: #D8232A;
+  --toastify-toast-bd-radius: 14px;
+  --toastify-toast-shadow: 0 10px 30px rgba(20, 20, 22, 0.12), 0 2px 8px rgba(20, 20, 22, 0.06);
+  --toastify-toast-top: 72px;
+  --toastify-toast-right: 20px;
+  --toastify-toast-width: 360px;
+  --toastify-font-family: "At Aero", "Plus Jakarta Sans", "Inter", sans-serif;
+  z-index: 9999;
+}
+
+.laf-toast-container .laf-toast {
+  background: #ffffff;
+  color: #000000;
+  border: 1px solid #e7e2da;
+  border-radius: 14px;
+  box-shadow: 0 10px 30px rgba(20, 20, 22, 0.12), 0 2px 8px rgba(20, 20, 22, 0.06);
+  padding: 14px 16px;
+  font-size: 0.875rem;
+  font-weight: 500;
+  line-height: 1.45;
+}
+
+.laf-toast-container .laf-toast-progress {
+  background: #D8232A;
+  opacity: 1;
+}
+
+.laf-toast-container .Toastify__progress-bar--bg {
+  background: rgba(216, 35, 42, 0.14);
+  opacity: 1;
+}
+
+@media only screen and (max-width: 639px) {
+  .laf-toast-container.Toastify__toast-container--top-right {
+    top: calc(60px + env(safe-area-inset-top));
+    left: 12px;
+    right: 12px;
+    width: auto;
+    padding: 0;
+  }
+
+  .laf-toast-container .laf-toast {
+    width: 100%;
+    border-radius: 14px;
+    margin-bottom: 10px;
+  }
+}
