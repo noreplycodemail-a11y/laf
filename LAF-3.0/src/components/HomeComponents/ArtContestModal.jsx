@@ -7,12 +7,12 @@ const registrations = [
   {
     title: 'Junior Registration',
     classes: 'Classes 5 to 8',
-    href: '/art-contest-junior.pdf',
+    href: '/ART_CONTEST_JUNIOR.pdf',
   },
   {
     title: 'Senior Registration',
     classes: 'Classes 9 to 12',
-    href: '/art-contest-senior.pdf',
+    href: '/ART_CONTEST_SENIOR.pdf',
   },
 ];
 
@@ -99,7 +99,7 @@ const ArtContestModal = () => {
         </div>
         <div className="flex min-h-0 flex-1 items-center justify-center overflow-hidden bg-white">
           <img
-            src="/images/art-contest-poster.webp"
+            src="/images/ART_POSTER 2027 FINAL.webp"
             alt="Lucknow Architecture Festival 3.0 Art Contest poster"
             className="h-auto max-h-[calc(92dvh-132px)] w-auto max-w-full object-contain max-[639px]:max-h-[calc(92dvh-190px)]"
           />
