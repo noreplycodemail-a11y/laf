@@ -322,7 +322,7 @@ export const createRegistration = async (req, res) => {
     if (closed) {
       return res.status(400).json({
         success: false,
-        message: "Registration closed. (Last date: 10th Jan 2027)",
+        message: "Registration closed. (Last date: 5th Jan 2027)",
       });
     }
 

@@ -63,6 +63,7 @@ const PACKAGE_LABELS = {
   package_a: "Pkg A",
   package_b: "Pkg B",
   package_c: "Pkg C",
+  package_d: "Pkg D",
 };
 
 const STAY_CATEGORY_LABELS = {

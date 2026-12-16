@@ -74,7 +74,7 @@ const step1Schema = new Schema(
     },
     package: {
       type: String,
-      enum: ["package_a", "package_b", "package_c", ""],
+      enum: ["package_a", "package_b", "package_c", "package_d", ""],
       default: "",
     },
 

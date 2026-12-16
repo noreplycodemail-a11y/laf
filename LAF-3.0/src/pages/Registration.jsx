@@ -106,7 +106,7 @@ const BankDetails = () => {
 
 /* ==================== MAIN ==================== */
 const Registration = () => {
-  const isEarlyBird = new Date() <= new Date("2026-12-20T23:59:59");
+  const isEarlyBird = new Date() <= new Date("2026-12-24T23:59:59");
 
   return (
     <div className="min-h-screen bg-gray-50 py-8 px-4">
@@ -130,7 +130,7 @@ const Registration = () => {
                   <span className="inline-block px-2 py-0.5 rounded bg-gray-500 text-white font-bold text-xs mr-2">
                     STANDARD
                   </span>
-                  From 25 Dec to 5 Dec 2026
+                  25 Dec 2026 to 5 Jan 2027
                 </>
               )}
             </p>

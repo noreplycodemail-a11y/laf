@@ -25,31 +25,36 @@ const pricingTable = {
       package_a: { early: 10000, late: 12000 },
       package_b: { early: 10000, late: 12000 },
       package_c: { early: 17500, late: 20000 },
+      package_d: { early: 17500, late: 20000 },
     },
     architects: {
       package_a: { early: 3000, late: 4000 },
       package_b: { early: 3000, late: 4000 },
       package_c: { early: 5500, late: 6500 },
+      package_d: { early: 5500, late: 6500 },
     },
     accompanying_partner_spouse: {
       package_a: { early: 3500, late: 4500 },
       package_b: { early: 3500, late: 4500 },
       package_c: { early: 6000, late: 7000 },
+      package_d: { early: 6000, late: 7000 },
     },
     accompanying_child_under_10: {
       package_a: { early: 2000, late: 2000 },
       package_b: { early: 2000, late: 2000 },
       package_c: { early: 3000, late: 3000 },
+      package_d: { early: 3000, late: 3000 },
     },
     accompanying_child_over_10: {
       package_a: { early: 3000, late: 3000 },
       package_b: { early: 3000, late: 3000 },
       package_c: { early: 4500, late: 4500 },
+      package_d: { early: 4500, late: 4500 },
     },
   },
 };
 
-const EARLY_BIRD_END = new Date("2026-12-20T23:59:59");
+const EARLY_BIRD_END = new Date("2026-12-24T23:59:59");
 const isEarlyBird = () => new Date() <= EARLY_BIRD_END;
 
 /* ==================== FIELD ==================== */
@@ -146,7 +151,7 @@ const RegistrationForm = () => {
     return "";
   }, [formData.membership_type, formData.non_laa_sub_type]);
 
-  const price = useMemo(() => {
+  const basePrice = useMemo(() => {
     if (formData.registration_type === "registration") {
       if (!pricingKey) return 0;
       const e = pricingTable.registration[pricingKey];
@@ -169,6 +174,13 @@ const RegistrationForm = () => {
     formData.stay_category,
     formData.package,
   ]);
+
+  const gstAmount = useMemo(
+    () => (basePrice === 0 ? 0 : Math.round(basePrice * 0.18)),
+    [basePrice]
+  );
+
+  const price = basePrice + gstAmount;
 
   const isPriceComputed = useMemo(() => {
     if (formData.registration_type === "registration") return !!pricingKey;
@@ -688,10 +700,13 @@ const RegistrationForm = () => {
                   disabled={loading}
                 >
                   <option value="">Select Package</option>
-                  <option value="package_a">Package A (20th Jan)</option>
-                  <option value="package_b">Package B (21st Jan)</option>
+                  <option value="package_a">Package A (22nd Jan 2027)</option>
+                  <option value="package_b">Package B (23rd Jan 2027)</option>
                   <option value="package_c">
-                    Package C (20th–23rd Jan)
+                    Package C (22nd & 23rd Jan 2027)
+                  </option>
+                  <option value="package_d">
+                    Package D (23rd & 24th Jan 2027)
                   </option>
                 </select>
               </Field>
@@ -707,9 +722,17 @@ const RegistrationForm = () => {
                     : "bg-blue-50 text-blue-700 border border-blue-200"
                 }`}
               >
-                {isFree
-                  ? "FREE (Early Bird Offer)"
-                  : `₹ ${price.toLocaleString("en-IN")}`}
+                {isFree ? (
+                  "FREE (Early Bird Offer)"
+                ) : (
+                  <div>
+                    <div>₹ {price.toLocaleString("en-IN")}</div>
+                    <div className="text-xs font-normal text-blue-600">
+                      (₹ {basePrice.toLocaleString("en-IN")} + ₹{" "}
+                      {gstAmount.toLocaleString("en-IN")} GST)
+                    </div>
+                  </div>
+                )}
               </div>
             </Field>
           )}
