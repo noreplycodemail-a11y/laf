@@ -34,20 +34,21 @@ export const submitContact = async (req, res) => {
       });
     }
 
-    const contact = new Contact({
-      firstName: firstName.trim(),
-      contactNumber: typeof contactNumber === "string" ? contactNumber.trim() : "",
-      email: email.trim().toLowerCase(),
-      message: message.trim(),
+    const contact = await Contact.create({
+      firstName: firstName,
+      contactNumber: contactNumber,
+      email: email,
+      message: message,
     });
 
-    await contact.save();
+    // await contact.save();
 
     return res.status(201).json({
       success: true,
       message: "Thank you for reaching out! Your message has been sent successfully.",
       data: {
         id: contact._id,
+        user : contact,
         createdAt: contact.createdAt,
       },
     });
