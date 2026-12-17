@@ -394,6 +394,37 @@ export const createRegistration = async (req, res) => {
         message: "Non-LAA sub type is required",
       });
     }
+    if (
+      step1.membership_type === "non_laa_members" &&
+      step1.non_laa_sub_type === "supporting_organisation"
+    ) {
+      const supportingOrganisationFields = [
+        ["supporting_organisation_name", "Name of Supporting Organization"],
+        [
+          "supporting_organisation_president_name",
+          "Name of President/General Secretary",
+        ],
+        [
+          "supporting_organisation_contact_number",
+          "Organisation Contact Number",
+        ],
+      ];
+      for (const [field, label] of supportingOrganisationFields) {
+        if (!String(step1[field] || "").trim()) {
+          return res.status(400).json({
+            success: false,
+            message: `${label} is required`,
+          });
+        }
+      }
+      if (!/^[6-9]\d{9}$/.test(step1.supporting_organisation_contact_number)) {
+        return res.status(400).json({
+          success: false,
+          message:
+            "Enter a valid 10-digit Organisation Contact Number starting with 6, 7, 8, or 9",
+        });
+      }
+    }
     if (step1.membership_type === "laa_members") {
       if (!step1.proposer_laa_name || !step1.laa_membership_no) {
         return res.status(400).json({
@@ -420,6 +451,21 @@ export const createRegistration = async (req, res) => {
     const normalizedStep1 = {
       ...step1,
       registration_type: registrationType,
+      supporting_organisation_name:
+        step1.membership_type === "non_laa_members" &&
+        step1.non_laa_sub_type === "supporting_organisation"
+          ? String(step1.supporting_organisation_name).trim()
+          : "",
+      supporting_organisation_president_name:
+        step1.membership_type === "non_laa_members" &&
+        step1.non_laa_sub_type === "supporting_organisation"
+          ? String(step1.supporting_organisation_president_name).trim()
+          : "",
+      supporting_organisation_contact_number:
+        step1.membership_type === "non_laa_members" &&
+        step1.non_laa_sub_type === "supporting_organisation"
+          ? String(step1.supporting_organisation_contact_number).trim()
+          : "",
       stay_category:
         registrationType === "registration_plus_stay" ? stayCategories : [],
       package: registrationType === "registration_plus_stay" ? step1.package : "",

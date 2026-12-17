@@ -228,10 +228,28 @@ const RegistrationDetailsPage = () => {
               />
 
               {s1.membership_type === "non_laa_members" && (
-                <DetailItem
-                  label="Non-LAA Sub-Category"
-                  value={LABELS[s1.non_laa_sub_type] || s1.non_laa_sub_type}
-                />
+                <>
+                  <DetailItem
+                    label="Non-LAA Sub-Category"
+                    value={LABELS[s1.non_laa_sub_type] || s1.non_laa_sub_type}
+                  />
+                  {s1.non_laa_sub_type === "supporting_organisation" && (
+                    <>
+                      <DetailItem
+                        label="Name of Supporting Organization"
+                        value={s1.supporting_organisation_name}
+                      />
+                      <DetailItem
+                        label="Name of President/General Secretary"
+                        value={s1.supporting_organisation_president_name}
+                      />
+                      <DetailItem
+                        label="Organisation Contact Number"
+                        value={s1.supporting_organisation_contact_number}
+                      />
+                    </>
+                  )}
+                </>
               )}
 
               {s1.membership_type === "laa_members" && (

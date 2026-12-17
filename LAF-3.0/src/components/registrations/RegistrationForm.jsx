@@ -135,6 +135,9 @@ const initialFormData = {
   registration_type: "",
   membership_type: "",
   non_laa_sub_type: "",
+  supporting_organisation_name: "",
+  supporting_organisation_president_name: "",
+  supporting_organisation_contact_number: "",
   proposer_laa_name: "",
   laa_membership_no: "",
   coa_certificate: null,
@@ -246,6 +249,17 @@ const RegistrationForm = () => {
       !formData.non_laa_sub_type
     )
       return "Select non-LAA sub-category";
+    if (
+      formData.membership_type === "non_laa_members" &&
+      formData.non_laa_sub_type === "supporting_organisation"
+    ) {
+      if (!formData.supporting_organisation_name.trim())
+        return "Name of Supporting Organization is required";
+      if (!formData.supporting_organisation_president_name.trim())
+        return "Name of President/General Secretary is required";
+      if (!/^[6-9]\d{9}$/.test(formData.supporting_organisation_contact_number))
+        return "Enter a valid 10-digit Organisation Contact Number starting with 6, 7, 8, or 9";
+    }
     if (formData.membership_type === "laa_members") {
       if (!formData.proposer_laa_name.trim())
         return "Proposer LAA Member Name is required";
@@ -276,6 +290,12 @@ const RegistrationForm = () => {
           : formData.registration_type,
       membership_type: formData.membership_type,
       non_laa_sub_type: formData.non_laa_sub_type,
+      supporting_organisation_name:
+        formData.supporting_organisation_name.trim(),
+      supporting_organisation_president_name:
+        formData.supporting_organisation_president_name.trim(),
+      supporting_organisation_contact_number:
+        formData.supporting_organisation_contact_number,
       proposer_laa_name: formData.proposer_laa_name.trim(),
       laa_membership_no: formData.laa_membership_no.trim(),
       stay_category: formData.stay_category,
@@ -629,6 +649,9 @@ const RegistrationForm = () => {
                   stay_category: [],
                   package: "",
                   non_laa_sub_type: "",
+                  supporting_organisation_name: "",
+                  supporting_organisation_president_name: "",
+                  supporting_organisation_contact_number: "",
                   proposer_laa_name: "",
                   laa_membership_no: "",
                   coa_certificate: null,
@@ -650,7 +673,22 @@ const RegistrationForm = () => {
             <Field label="Non-LAA Type" required>
               <select
                 value={formData.non_laa_sub_type}
-                onChange={(e) => set("non_laa_sub_type", e.target.value)}
+                onChange={(e) => {
+                  const subType = e.target.value;
+                  setFormData((prev) => ({
+                    ...prev,
+                    non_laa_sub_type: subType,
+                    ...(subType === "supporting_organisation"
+                      ? {}
+                      : {
+                          supporting_organisation_name: "",
+                          supporting_organisation_president_name: "",
+                          supporting_organisation_contact_number: "",
+                        }),
+                  }));
+                  setBanner(null);
+                  setPendingPayment(null);
+                }}
                 className={inputCls}
                 disabled={loading}
               >
@@ -662,6 +700,59 @@ const RegistrationForm = () => {
               </select>
             </Field>
           )}
+
+          {formData.membership_type === "non_laa_members" &&
+            formData.non_laa_sub_type === "supporting_organisation" && (
+              <>
+                <Field label="Name of Supporting Organization" required>
+                  <input
+                    type="text"
+                    value={formData.supporting_organisation_name}
+                    onChange={(e) =>
+                      set("supporting_organisation_name", e.target.value)
+                    }
+                    className={inputCls}
+                    placeholder="Enter supporting organization name"
+                    disabled={loading}
+                  />
+                </Field>
+                <Field label="Name of President/General Secretary" required>
+                  <input
+                    type="text"
+                    value={formData.supporting_organisation_president_name}
+                    onChange={(e) =>
+                      set(
+                        "supporting_organisation_president_name",
+                        e.target.value
+                      )
+                    }
+                    className={inputCls}
+                    placeholder="Enter President/General Secretary name"
+                    disabled={loading}
+                  />
+                </Field>
+                <Field label="Organisation Contact Number" required>
+                  <input
+                    type="tel"
+                    inputMode="numeric"
+                    maxLength={10}
+                    value={formData.supporting_organisation_contact_number}
+                    onChange={(e) => {
+                      const digitsOnly = e.target.value
+                        .replace(/\D/g, "")
+                        .slice(0, 10);
+                      set(
+                        "supporting_organisation_contact_number",
+                        digitsOnly
+                      );
+                    }}
+                    className={inputCls}
+                    placeholder="Enter 10-digit mobile number"
+                    disabled={loading}
+                  />
+                </Field>
+              </>
+            )}
 
           {formData.membership_type !== "students" && (
             <Field label="Registration Type" required>

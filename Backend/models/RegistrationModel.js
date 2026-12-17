@@ -55,6 +55,17 @@ const step1Schema = new Schema(
       enum: ["supporting_organisation", "other_architects", ""],
       default: "",
     },
+    supporting_organisation_name: { type: String, default: "", trim: true },
+    supporting_organisation_president_name: {
+      type: String,
+      default: "",
+      trim: true,
+    },
+    supporting_organisation_contact_number: {
+      type: String,
+      default: "",
+      trim: true,
+    },
 
     proposer_laa_name: { type: String, default: "", trim: true },
     laa_membership_no: { type: String, default: "", trim: true },
