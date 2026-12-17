@@ -33,7 +33,14 @@ const Inclusions = () => {
                   size={16}
                   className="mt-0.5 shrink-0 text-amber-600"
                 />
-                <span>{item}</span>
+                <span className="flex flex-wrap items-center gap-2">
+                  {item}
+                  {[1, 2, 3].includes(idx) && (
+                    <span className="inline-flex items-center rounded-md bg-red-100 px-2 py-0.5 text-[10px] font-bold tracking-wide text-red-700">
+                      EXCEPT STUDENTS
+                    </span>
+                  )}
+                </span>
               </li>
             ))}
           </ul>
@@ -122,8 +129,8 @@ const Registration = () => {
             <p className="text-sm text-gray-300 flex items-center justify-center gap-3 flex-wrap">
               <span
                 className={`inline-block px-2 py-1 rounded font-bold text-xs ${isEarlyBird
-                    ? "bg-green-500 text-white"
-                    : "bg-zinc-300 text-black"
+                  ? "bg-green-500 text-white"
+                  : "bg-zinc-300 text-black"
                   }`}
               >
                 EARLY BIRD
@@ -132,8 +139,8 @@ const Registration = () => {
 
               <span
                 className={`inline-block px-2 py-1 rounded font-bold text-xs ${!isEarlyBird
-                    ? "bg-green-500 text-white"
-                    : "bg-zinc-300 text-black"
+                  ? "bg-green-500 text-white"
+                  : "bg-zinc-300 text-black"
                   }`}
               >
                 STANDARD
@@ -151,25 +158,21 @@ const Registration = () => {
         </div>
 
         {/* FIRST ROW: Details + Form + Bank Details */}
-        <div className="grid grid-cols-1 lg:grid-cols-10 gap-6 mb-6 items-start">
+<div className="grid grid-cols-1 lg:grid-cols-10 gap-6 items-start">
 
-          {/* LEFT: Registration Details */}
-          <div className="lg:col-span-7">
-            <RegistrationDetails />
-          </div>
+  {/* LEFT: Registration Details + Inclusions */}
+  <div className="lg:col-span-7 flex flex-col gap-6">
+    <RegistrationDetails />
+    <Inclusions />
+  </div>
 
-          {/* RIGHT: Form + Bank Details */}
-          <div className="lg:col-span-3 flex flex-col gap-6">
-            <RegistrationForm />
-            <BankDetails />
-          </div>
+  {/* RIGHT: Form + Bank Details */}
+  <div className="lg:col-span-3 flex flex-col gap-6">
+    <RegistrationForm />
+    <BankDetails />
+  </div>
 
-        </div>
-
-        {/* SECOND ROW: Full Width Inclusions */}
-        <div className="w-full">
-          <Inclusions />
-        </div>
+</div>
       </div>
     </div>
   );
