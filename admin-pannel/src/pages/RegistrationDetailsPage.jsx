@@ -250,8 +250,17 @@ const RegistrationDetailsPage = () => {
               {s1.registration_type === "registration_plus_stay" && (
                 <>
                   <DetailItem
-                    label="Stay Category"
-                    value={LABELS[s1.stay_category] || s1.stay_category}
+                    label="Stay Categories"
+                    value={
+                      (Array.isArray(s1.stay_category)
+                        ? s1.stay_category
+                        : s1.stay_category
+                          ? [s1.stay_category]
+                          : []
+                      )
+                        .map((category) => LABELS[category] || category)
+                        .join(", ")
+                    }
                   />
                   <DetailItem
                     label="Selected Package"

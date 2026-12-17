@@ -233,8 +233,16 @@ const buildRegistrationDetails = (doc) => {
   }
 
   if (s1.registration_type === "registration_plus_stay") {
-    if (s1.stay_category) {
-      rows.push(["Stay Category", LABELS[s1.stay_category] || s1.stay_category]);
+    const stayCategories = Array.isArray(s1.stay_category)
+      ? s1.stay_category
+      : s1.stay_category
+        ? [s1.stay_category]
+        : [];
+    if (stayCategories.length) {
+      rows.push([
+        "Stay Categories",
+        stayCategories.map((category) => LABELS[category] || category).join(", "),
+      ]);
     }
     if (s1.package) {
       rows.push(["Package", LABELS[s1.package] || s1.package]);

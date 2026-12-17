@@ -215,6 +215,12 @@ const RegistrationDetails = () => {
               </div>
             </div>
           ))}
+          <p className="text-[11px] leading-relaxed text-gray-600">
+            Registration + Stay prices are calculated for each selected
+            outstation category. Non-LAA bookings include one additional
+            registration fee per booking. GST is included in the displayed
+            totals.
+          </p>
         </div>
       </div>
     </div>

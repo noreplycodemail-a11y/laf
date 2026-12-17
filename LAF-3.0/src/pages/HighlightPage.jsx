@@ -227,8 +227,8 @@ const HighlightPage = () => {
         "Participate in symposia focusing on Sustainable Urban Development & SCR - U.P.",
         "Present your portfolio and build collaborations with regional developers."
       ],
-      // cta: "Register as Architect Delegate",
-      // ctaLink: "/register"
+      cta: "Register as Architect Delegate",
+      ctaLink: "/register"
     },
     brands: {
       title: "For Brands, Manufacturers & Suppliers",
@@ -251,8 +251,8 @@ const HighlightPage = () => {
         "Participate in live design competitions with exciting prizes and recognition.",
         "Network with top design studios for internships and career opportunities."
       ],
-      // cta: "Join Student Volunteers",
-      // ctaLink: "/register"
+      cta: "Join Student Volunteers",
+      ctaLink: "/register"
     },
     realestate: {
       title: "For Developers & Government Authorities",
@@ -341,10 +341,10 @@ const HighlightPage = () => {
               </div>
 
               <div className="flex flex-wrap items-center gap-3 pt-1">
-                {/* <Link to="/register" className="inline-flex items-center gap-2 rounded-full bg-[#D8232A] hover:bg-[#BF1E24] px-6 py-3 text-[11px] font-extrabold uppercase tracking-wider text-white shadow-[0_8px_20px_rgba(216,35,42,0.25)] transition-all hover:-translate-y-0.5 hover:shadow-lg">
+                <Link to="/register" className="inline-flex items-center gap-2 rounded-full bg-[#D8232A] hover:bg-[#BF1E24] px-6 py-3 text-[11px] font-extrabold uppercase tracking-wider text-white shadow-[0_8px_20px_rgba(216,35,42,0.25)] transition-all hover:-translate-y-0.5 hover:shadow-lg">
                   <Sparkles className="w-4 h-4" />
                   Register for LAF 3.0
-                </Link> */}
+                </Link>
                 <a href="#overview" className="inline-flex items-center gap-2 rounded-full border border-[#E7E2DA] bg-white px-5 py-3 text-[11px] font-bold uppercase tracking-wider text-[#171717] transition-all hover:border-[#D8232A] hover:text-[#D8232A]">
                   Explore Highlights <ChevronRight className="w-4 h-4" />
                 </a>
@@ -737,7 +737,7 @@ const HighlightPage = () => {
                   </div>
                 </div>
 
-                {/* <div className="md:col-span-4 flex flex-col items-center md:items-end justify-center p-6 bg-white/[0.04] border border-white/10 rounded-2xl text-center md:text-right space-y-4 relative overflow-hidden backdrop-blur-xs">
+                <div className="md:col-span-4 flex flex-col items-center md:items-end justify-center p-6 bg-white/[0.04] border border-white/10 rounded-2xl text-center md:text-right space-y-4 relative overflow-hidden backdrop-blur-xs">
                   <div className="absolute top-0 right-0 w-32 h-32 bg-[#D8232A]/10 rounded-full blur-2xl pointer-events-none" />
                   <span className="text-xs font-mono text-neutral-400 uppercase tracking-widest font-medium">
                     Ready to participate?
@@ -748,7 +748,7 @@ const HighlightPage = () => {
                   >
                     {rolePerspectives[activeRoleTab].cta}
                   </Link>
-                </div> */}
+                </div>
               </motion.div>
             )}
           </div>

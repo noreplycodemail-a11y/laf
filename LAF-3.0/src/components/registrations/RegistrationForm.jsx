@@ -54,6 +54,21 @@ const pricingTable = {
   },
 };
 
+const stayCategories = [
+  { value: "govt_sponsored_architects", label: "Govt. Sponsored Architects" },
+  { value: "architects", label: "Architects" },
+  { value: "accompanying_partner_spouse", label: "Accompanying Partner / Spouse" },
+  { value: "accompanying_child_under_10", label: "Accompanying Child (under 10 yrs)" },
+  { value: "accompanying_child_over_10", label: "Accompanying Child (over 10 yrs)" },
+];
+
+const packages = [
+  { value: "package_a", label: "Package A (22nd Jan 2027)" },
+  { value: "package_b", label: "Package B (23rd Jan 2027)" },
+  { value: "package_c", label: "Package C (22nd & 23rd Jan 2027)" },
+  { value: "package_d", label: "Package D (23rd & 24th Jan 2027)" },
+];
+
 const EARLY_BIRD_END = new Date("2026-12-24T23:59:59");
 const isEarlyBird = () => new Date() <= EARLY_BIRD_END;
 
@@ -123,7 +138,7 @@ const initialFormData = {
   proposer_laa_name: "",
   laa_membership_no: "",
   coa_certificate: null,
-  stay_category: "",
+  stay_category: [],
   package: "",
   declaration: false,
 };
@@ -151,28 +166,39 @@ const RegistrationForm = () => {
     return "";
   }, [formData.membership_type, formData.non_laa_sub_type]);
 
+  const tier = isEarlyBird() ? "early" : "late";
+  const registrationFee = pricingKey
+    ? pricingTable.registration[pricingKey]?.[tier] ?? 0
+    : 0;
+  const stayBreakdown = useMemo(() => {
+    if (!formData.package) return [];
+    return formData.stay_category.map((category) => ({
+      category,
+      label: stayCategories.find((item) => item.value === category)?.label || category,
+      price:
+        pricingTable.registration_plus_stay[category]?.[formData.package]?.[
+          tier
+        ] ?? 0,
+    }));
+  }, [formData.package, formData.stay_category, tier]);
+
   const basePrice = useMemo(() => {
     if (formData.registration_type === "registration") {
-      if (!pricingKey) return 0;
-      const e = pricingTable.registration[pricingKey];
-      if (!e) return 0;
-      return isEarlyBird() ? e.early : e.late;
+      return registrationFee;
     }
     if (formData.registration_type === "registration_plus_stay") {
-      if (!formData.stay_category || !formData.package) return 0;
-      const e =
-        pricingTable.registration_plus_stay[formData.stay_category]?.[
-          formData.package
-        ];
-      if (!e) return 0;
-      return isEarlyBird() ? e.early : e.late;
+      const stayTotal = stayBreakdown.reduce((total, item) => total + item.price, 0);
+      return (
+        stayTotal +
+        (formData.membership_type === "non_laa_members" ? registrationFee : 0)
+      );
     }
     return 0;
   }, [
     formData.registration_type,
-    pricingKey,
-    formData.stay_category,
-    formData.package,
+    formData.membership_type,
+    registrationFee,
+    stayBreakdown,
   ]);
 
   const gstAmount = useMemo(
@@ -185,10 +211,15 @@ const RegistrationForm = () => {
   const isPriceComputed = useMemo(() => {
     if (formData.registration_type === "registration") return !!pricingKey;
     if (formData.registration_type === "registration_plus_stay")
-      return !!(formData.stay_category && formData.package);
+      return !!(
+        formData.package &&
+        formData.stay_category.length &&
+        (formData.membership_type !== "non_laa_members" || pricingKey)
+      );
     return false;
   }, [
     formData.registration_type,
+    formData.membership_type,
     pricingKey,
     formData.stay_category,
     formData.package,
@@ -204,8 +235,12 @@ const RegistrationForm = () => {
     if (!formData.phone.trim()) return "Phone is required";
     if (!/^[6-9]\d{9}$/.test(formData.phone.trim()))
       return "Enter a valid 10-digit phone number starting with 6, 7, 8, or 9";
-    if (!formData.registration_type) return "Select registration type";
     if (!formData.membership_type) return "Select membership type";
+    if (
+      formData.membership_type !== "students" &&
+      !formData.registration_type
+    )
+      return "Select registration type";
     if (
       formData.membership_type === "non_laa_members" &&
       !formData.non_laa_sub_type
@@ -218,8 +253,9 @@ const RegistrationForm = () => {
         return "LAA Membership No is required";
     }
     if (formData.registration_type === "registration_plus_stay") {
-      if (!formData.stay_category) return "Select outstation category";
       if (!formData.package) return "Select package";
+      if (!formData.stay_category.length)
+        return "Select at least one outstation category";
     }
     if (!formData.declaration) return "Accept the declaration";
     return null;
@@ -234,7 +270,10 @@ const RegistrationForm = () => {
       phone: formData.phone.trim(),
       firm_name_and_address: formData.firm_name_and_address.trim(),
       coa_number: formData.coa_number.trim(),
-      registration_type: formData.registration_type,
+      registration_type:
+        formData.membership_type === "students"
+          ? "registration"
+          : formData.registration_type,
       membership_type: formData.membership_type,
       non_laa_sub_type: formData.non_laa_sub_type,
       proposer_laa_name: formData.proposer_laa_name.trim(),
@@ -577,34 +616,25 @@ const RegistrationForm = () => {
             />
           </Field>
 
-          <Field label="Registration Type" required>
-            <select
-              value={formData.registration_type}
-              onChange={(e) => {
-                set("registration_type", e.target.value);
-                set("stay_category", "");
-                set("package", "");
-              }}
-              className={inputCls}
-              disabled={loading}
-            >
-              <option value="">Select Registration Type</option>
-              <option value="registration">Registration Only</option>
-              <option value="registration_plus_stay">
-                Registration + Stay
-              </option>
-            </select>
-          </Field>
-
           <Field label="Membership Type" required>
             <select
               value={formData.membership_type}
               onChange={(e) => {
-                set("membership_type", e.target.value);
-                set("non_laa_sub_type", "");
-                set("proposer_laa_name", "");
-                set("laa_membership_no", "");
-                set("coa_certificate", null);
+                const membershipType = e.target.value;
+                setFormData((prev) => ({
+                  ...prev,
+                  membership_type: membershipType,
+                  registration_type:
+                    membershipType === "students" ? "registration" : "",
+                  stay_category: [],
+                  package: "",
+                  non_laa_sub_type: "",
+                  proposer_laa_name: "",
+                  laa_membership_no: "",
+                  coa_certificate: null,
+                }));
+                setBanner(null);
+                setPendingPayment(null);
               }}
               className={inputCls}
               disabled={loading}
@@ -629,6 +659,27 @@ const RegistrationForm = () => {
                   Supporting Organisation
                 </option>
                 <option value="other_architects">Other Architects</option>
+              </select>
+            </Field>
+          )}
+
+          {formData.membership_type !== "students" && (
+            <Field label="Registration Type" required>
+              <select
+                value={formData.registration_type}
+                onChange={(e) => {
+                  set("registration_type", e.target.value);
+                  set("stay_category", []);
+                  set("package", "");
+                }}
+                className={inputCls}
+                disabled={loading || !formData.membership_type}
+              >
+                <option value="">Select Registration Type</option>
+                <option value="registration">Registration Only</option>
+                <option value="registration_plus_stay">
+                  Registration + Stay
+                </option>
               </select>
             </Field>
           )}
@@ -669,29 +720,6 @@ const RegistrationForm = () => {
 
           {formData.registration_type === "registration_plus_stay" && (
             <>
-              <Field label="Package for Outstation Architects" required>
-                <select
-                  value={formData.stay_category}
-                  onChange={(e) => set("stay_category", e.target.value)}
-                  className={inputCls}
-                  disabled={loading}
-                >
-                  <option value="">Select Category</option>
-                  <option value="govt_sponsored_architects">
-                    Govt. Sponsored Architects
-                  </option>
-                  <option value="architects">Architects</option>
-                  <option value="accompanying_partner_spouse">
-                    Accompanying Partner / Spouse
-                  </option>
-                  <option value="accompanying_child_under_10">
-                    Accompanying Child (under 10 yrs)
-                  </option>
-                  <option value="accompanying_child_over_10">
-                    Accompanying Child (over 10 yrs)
-                  </option>
-                </select>
-              </Field>
               <Field label="Package" required>
                 <select
                   value={formData.package}
@@ -700,15 +728,47 @@ const RegistrationForm = () => {
                   disabled={loading}
                 >
                   <option value="">Select Package</option>
-                  <option value="package_a">Package A (22nd Jan 2027)</option>
-                  <option value="package_b">Package B (23rd Jan 2027)</option>
-                  <option value="package_c">
-                    Package C (22nd & 23rd Jan 2027)
-                  </option>
-                  <option value="package_d">
-                    Package D (23rd & 24th Jan 2027)
-                  </option>
+                  {packages.map((item) => (
+                    <option key={item.value} value={item.value}>
+                      {item.label}
+                    </option>
+                  ))}
                 </select>
+              </Field>
+              <Field label="Package for Outstation Architects" required>
+                <div
+                  className={`space-y-2 rounded-md border border-gray-300 p-3 ${
+                    !formData.package ? "opacity-60" : ""
+                  }`}
+                >
+                  {!formData.package && (
+                    <p className="text-xs text-gray-500">
+                      Select a package first.
+                    </p>
+                  )}
+                  {stayCategories.map((item) => (
+                    <label
+                      key={item.value}
+                      className="flex items-start gap-2 text-sm text-gray-700"
+                    >
+                      <input
+                        type="checkbox"
+                        checked={formData.stay_category.includes(item.value)}
+                        onChange={(e) => {
+                          const selectedCategories = e.target.checked
+                            ? [...formData.stay_category, item.value]
+                            : formData.stay_category.filter(
+                                (category) => category !== item.value
+                              );
+                          set("stay_category", selectedCategories);
+                        }}
+                        className="mt-0.5 accent-[#a92200]"
+                        disabled={loading || !formData.package}
+                      />
+                      <span>{item.label}</span>
+                    </label>
+                  ))}
+                </div>
               </Field>
             </>
           )}
@@ -725,11 +785,43 @@ const RegistrationForm = () => {
                 {isFree ? (
                   "FREE (Early Bird Offer)"
                 ) : (
-                  <div>
-                    <div>₹ {price.toLocaleString("en-IN")}</div>
-                    <div className="text-xs font-normal text-blue-600">
-                      (₹ {basePrice.toLocaleString("en-IN")} + ₹{" "}
-                      {gstAmount.toLocaleString("en-IN")} GST)
+                  <div className="space-y-1">
+                    {formData.registration_type === "registration_plus_stay" &&
+                      stayBreakdown.map((item) => (
+                        <div
+                          key={item.category}
+                          className="flex justify-between gap-3 text-xs font-normal"
+                        >
+                          <span>{item.label}</span>
+                          <span>₹ {item.price.toLocaleString("en-IN")}</span>
+                        </div>
+                      ))}
+                    {formData.registration_type === "registration_plus_stay" &&
+                      formData.membership_type === "non_laa_members" && (
+                        <div className="flex justify-between gap-3 text-xs font-normal">
+                          <span>Non-LAA registration fee (once)</span>
+                          <span>
+                            ₹ {registrationFee.toLocaleString("en-IN")}
+                          </span>
+                        </div>
+                      )}
+                    {formData.registration_type === "registration" && (
+                      <div className="flex justify-between gap-3 text-xs font-normal">
+                        <span>Registration fee</span>
+                        <span>₹ {basePrice.toLocaleString("en-IN")}</span>
+                      </div>
+                    )}
+                    <div className="flex justify-between gap-3 border-t border-blue-200 pt-1 text-xs font-normal">
+                      <span>Subtotal</span>
+                      <span>₹ {basePrice.toLocaleString("en-IN")}</span>
+                    </div>
+                    <div className="flex justify-between gap-3 text-xs font-normal">
+                      <span>GST (18%)</span>
+                      <span>₹ {gstAmount.toLocaleString("en-IN")}</span>
+                    </div>
+                    <div className="flex justify-between gap-3 border-t border-blue-200 pt-1">
+                      <span>Total including GST</span>
+                      <span>₹ {price.toLocaleString("en-IN")}</span>
                     </div>
                   </div>
                 )}

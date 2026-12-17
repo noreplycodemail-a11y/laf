@@ -61,16 +61,19 @@ const step1Schema = new Schema(
     coa_certificate: { type: fileSchema, default: null },
 
     stay_category: {
-      type: String,
-      enum: [
-        "govt_sponsored_architects",
-        "architects",
-        "accompanying_partner_spouse",
-        "accompanying_child_under_10",
-        "accompanying_child_over_10",
-        "",
+      type: [
+        {
+          type: String,
+          enum: [
+            "govt_sponsored_architects",
+            "architects",
+            "accompanying_partner_spouse",
+            "accompanying_child_under_10",
+            "accompanying_child_over_10",
+          ],
+        },
       ],
-      default: "",
+      default: [],
     },
     package: {
       type: String,

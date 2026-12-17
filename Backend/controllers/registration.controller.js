@@ -331,7 +331,6 @@ export const createRegistration = async (req, res) => {
       "full_name",
       "email",
       "phone",
-      "registration_type",
       "membership_type",
     ];
     for (const f of required) {
@@ -341,6 +340,42 @@ export const createRegistration = async (req, res) => {
           message: `Missing required field: ${f}`,
         });
       }
+    }
+
+    if (
+      !["laa_members", "non_laa_members", "students"].includes(
+        step1.membership_type
+      )
+    ) {
+      return res.status(400).json({
+        success: false,
+        message: "Invalid membership type",
+      });
+    }
+
+    const registrationType =
+      step1.membership_type === "students"
+        ? "registration"
+        : step1.registration_type;
+    if (!["registration", "registration_plus_stay"].includes(registrationType)) {
+      return res.status(400).json({
+        success: false,
+        message: "Select a valid registration type",
+      });
+    }
+
+    if (step1.declaration !== true && step1.declaration !== "true") {
+      return res.status(400).json({
+        success: false,
+        message: "Accept the declaration",
+      });
+    }
+
+    if (!/^\S+@\S+\.\S+$/.test(String(step1.email).trim())) {
+      return res.status(400).json({
+        success: false,
+        message: "Enter a valid email address",
+      });
     }
 
     if (!/^[6-9]\d{9}$/.test(String(step1.phone).trim())) {
@@ -367,21 +402,35 @@ export const createRegistration = async (req, res) => {
         });
       }
     }
-    if (step1.registration_type === "registration_plus_stay") {
-      if (!step1.stay_category || !step1.package) {
+
+    const stayCategories = Array.isArray(step1.stay_category)
+      ? step1.stay_category
+      : step1.stay_category
+        ? [step1.stay_category]
+        : [];
+    if (registrationType === "registration_plus_stay") {
+      if (!stayCategories.length || !step1.package) {
         return res.status(400).json({
           success: false,
-          message: "Stay category & package are required",
+          message: "Select a package and at least one outstation category",
         });
       }
     }
 
+    const normalizedStep1 = {
+      ...step1,
+      registration_type: registrationType,
+      stay_category:
+        registrationType === "registration_plus_stay" ? stayCategories : [],
+      package: registrationType === "registration_plus_stay" ? step1.package : "",
+    };
+
     const price = calculatePrice({
-      registration_type: step1.registration_type,
-      membership_type: step1.membership_type,
-      non_laa_sub_type: step1.non_laa_sub_type,
-      stay_category: step1.stay_category,
-      package: step1.package,
+      registration_type: normalizedStep1.registration_type,
+      membership_type: normalizedStep1.membership_type,
+      non_laa_sub_type: normalizedStep1.non_laa_sub_type,
+      stay_category: normalizedStep1.stay_category,
+      package: normalizedStep1.package,
       pricing_type: tier,
     });
 
@@ -407,7 +456,7 @@ export const createRegistration = async (req, res) => {
 
     const registrationPayload = {
       step1: {
-        ...step1,
+        ...normalizedStep1,
         coa_certificate: coaCertificateData,
         pricing_type: tier,
         price,

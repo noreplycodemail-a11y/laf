@@ -449,6 +449,11 @@ const RegistrationsTable = ({
               ) : (
                 registrations.map((item) => {
                   const s1 = item.step1 || {};
+                  const stayCategories = Array.isArray(s1.stay_category)
+                    ? s1.stay_category
+                    : s1.stay_category
+                      ? [s1.stay_category]
+                      : [];
                   const regType = REGISTRATION_TYPE_META[s1.registration_type];
                   const membership = MEMBERSHIP_META[s1.membership_type];
                   const subType = SUB_TYPE_META[s1.non_laa_sub_type];
@@ -506,14 +511,18 @@ const RegistrationsTable = ({
 
                       <td className="py-3.5 px-4">
                         {s1.registration_type === "registration_plus_stay" &&
-                        s1.stay_category ? (
-                          <Badge
-                            text={
-                              STAY_CATEGORY_LABELS[s1.stay_category] ||
-                              s1.stay_category
-                            }
-                            cls="bg-violet-50 text-violet-700 border-violet-200"
-                          />
+                        stayCategories.length ? (
+                          <div className="flex flex-wrap gap-1.5">
+                            {stayCategories.map((category) => (
+                              <Badge
+                                key={category}
+                                text={
+                                  STAY_CATEGORY_LABELS[category] || category
+                                }
+                                cls="bg-violet-50 text-violet-700 border-violet-200"
+                              />
+                            ))}
+                          </div>
                         ) : (
                           <span className="text-xs text-neutral-400">—</span>
                         )}

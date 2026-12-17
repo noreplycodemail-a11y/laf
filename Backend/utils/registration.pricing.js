@@ -52,9 +52,14 @@ export function calculatePrice({
   non_laa_sub_type,
   stay_category,
   package: pkg,
-  pricing_type, // "early_bird" | "standard"
+  pricing_type,
 }) {
-  if (!registration_type || !pricing_type) return null;
+  if (
+    !["registration", "registration_plus_stay"].includes(registration_type) ||
+    !["early_bird", "standard"].includes(pricing_type)
+  ) {
+    return null;
+  }
   const tier = pricing_type === "early_bird" ? "early" : "late";
 
   if (registration_type === "registration") {
@@ -69,11 +74,38 @@ export function calculatePrice({
   }
 
   if (registration_type === "registration_plus_stay") {
-    if (!stay_category || !pkg) return null;
-    const entry =
-      pricingTable.registration_plus_stay[stay_category]?.[pkg];
-    if (!entry) return null;
-    return addGst(entry[tier]);
+    if (
+      !["laa_members", "non_laa_members"].includes(membership_type) ||
+      !pkg
+    ) {
+      return null;
+    }
+
+    const categories = Array.isArray(stay_category)
+      ? stay_category
+      : stay_category
+        ? [stay_category]
+        : [];
+    if (!categories.length || new Set(categories).size !== categories.length) {
+      return null;
+    }
+
+    const packagePrices = categories.map(
+      (category) =>
+        pricingTable.registration_plus_stay[category]?.[pkg]?.[tier]
+    );
+    if (packagePrices.some((price) => price === undefined)) return null;
+
+    const stayTotal = packagePrices.reduce((total, price) => total + price, 0);
+    const registrationKey =
+      membership_type === "non_laa_members" ? non_laa_sub_type : membership_type;
+    const registrationPrice =
+      membership_type === "non_laa_members"
+        ? pricingTable.registration[registrationKey]?.[tier]
+        : 0;
+    if (registrationPrice === undefined) return null;
+
+    return addGst(stayTotal + registrationPrice);
   }
 
   return null;
