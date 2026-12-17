@@ -156,10 +156,10 @@ const LAFHistory = () => {
                           <span>• Urban Dialogue</span>
                         </div>
                       </div>
-                      <Link to="/register" className="mt-3 w-full inline-flex items-center justify-center gap-2 px-4 py-2 rounded-xl bg-[#D8232A] text-white text-xs font-bold uppercase tracking-wider shadow-sm">
+                      {/* <Link to="/register" className="mt-3 w-full inline-flex items-center justify-center gap-2 px-4 py-2 rounded-xl bg-[#D8232A] text-white text-xs font-bold uppercase tracking-wider shadow-sm">
                         <span>Register Early Interest</span>
                         <ArrowRight className="w-3.5 h-3.5" />
-                      </Link>
+                      </Link> */}
                     </div>
                   )}
 
@@ -229,13 +229,13 @@ const LAFHistory = () => {
                             </div>
 
                             <div className="flex flex-wrap items-center gap-3 pt-1">
-                              <Link 
+                              {/* <Link 
                                 to="/register" 
                                 className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-[#D8232A] hover:bg-[#B81D23] text-white text-xs sm:text-sm font-bold tracking-wider uppercase shadow-sm hover:shadow-md transition-all group/btn"
                               >
                                 <span>Register Early Interest</span>
                                 <ArrowRight className="w-4 h-4 group-hover/btn:translate-x-0.5 transition-transform" />
-                              </Link>
+                              </Link> */}
                               
                               <span className="text-xs text-neutral-500 font-medium">
                                 Dates, schedule & venue details will be announced soon

@@ -1,8 +1,8 @@
 import { lazy, Suspense } from 'react';
 import { Routes, Route, Navigate } from 'react-router-dom';
 import Home from '../pages/Home';
-import RegistrationPage from '../pages/RegistrationPage';
-import Registration from '../pages/Registration';
+// import RegistrationPage from '../pages/RegistrationPage';
+// import Registration from '../pages/Registration';
 // import NotFound from '../pages/Notfound';
 
 
@@ -77,8 +77,8 @@ const AppRoutes = () => {
         <Route path="/opportunities" element={<OpportunitiesPage />} />
         <Route path="/bouquet-of-opportunities" element={<OpportunitiesPage />} />
         {/* <Route path="/register" element={<RegistrationPage />} /> */}
-        <Route path="/register" element={<Registration />} />
-        <Route path="/register-page" element={<RegistrationPage />} />
+        {/* <Route path="/register" element={<Registration />} />
+        <Route path="/register-page" element={<RegistrationPage />} /> */}
         {/* <Route path="*" element={<NotFound/>} /> */}
       </Routes>
     </Suspense>
