@@ -18,7 +18,7 @@ const pricingTable = {
     laa_members: { early: 0, late: 500 },
     supporting_organisation: { early: 2000, late: 3000 },
     other_architects: { early: 3000, late: 4000 },
-    students: { early: 0, late: 200 },
+    students: { early: 5, late: 200 },
   },
   registration_plus_stay: {
     govt_sponsored_architects: {

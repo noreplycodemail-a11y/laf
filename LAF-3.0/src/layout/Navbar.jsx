@@ -370,7 +370,7 @@ const Navbar = () => {
                 </div>
 
                 {/* Registration Button (Desktop) */}
-                <div className="hidden md:flex items-center pl-2">
+                {/* <div className="hidden md:flex items-center pl-2">
                   <div className="w-[1px] h-3.5 bg-white/20 mr-2.5" />
                   <Link
                     to="/register"
@@ -381,7 +381,7 @@ const Navbar = () => {
                       <span>REGISTRATION</span>
                     </span>
                   </Link>
-                </div>
+                </div> */}
               </div>
             </div>
 
@@ -509,7 +509,7 @@ const Navbar = () => {
                     })}
 
                     {/* Mobile Registration Button */}
-                    <div className="pt-2">
+                    {/* <div className="pt-2">
                       <Link
                         to="/register"
                         onClick={() => setIsMobileMenuOpen(false)}
@@ -518,7 +518,7 @@ const Navbar = () => {
                         <Sparkles className="w-4 h-4 fill-white text-white" />
                         <span>LAF Registration</span>
                       </Link>
-                    </div>
+                    </div> */}
 
                   </div>
                 </motion.div>

@@ -302,7 +302,7 @@ const LocationPage = () => {
     <div className="relative z-10 flex flex-col sm:flex-row items-center justify-center gap-3 w-full sm:w-auto shrink-0">
 
       {/* Registration Button */}
-      <Link
+      {/* <Link
         to="/register"
         className="
           inline-flex items-center justify-center
@@ -315,7 +315,7 @@ const LocationPage = () => {
         "
       >
         Register for LAF 3.0
-      </Link>
+      </Link> */}
 
       {/* Get In Touch Button */}
       <Link

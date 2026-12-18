@@ -143,7 +143,7 @@ const LAFHistory = () => {
                   </p>
 
                   {/* Upcoming Mobile Highlights & Button */}
-                  {isUpcoming && (
+                  {/* {isUpcoming && (
                     <div className="pt-2">
                       <div className="p-3 rounded-xl bg-red-50/70 border border-red-100 text-xs space-y-1.5 text-neutral-700">
                         <div className="font-bold text-[#D8232A] flex items-center gap-1.5 uppercase text-[11px] tracking-wider">
@@ -161,7 +161,7 @@ const LAFHistory = () => {
                         <ArrowRight className="w-3.5 h-3.5" />
                       </Link>
                     </div>
-                  )}
+                  )} */}
 
                 </div>
 
@@ -228,7 +228,7 @@ const LAFHistory = () => {
                               </div>
                             </div>
 
-                            <div className="flex flex-wrap items-center gap-3 pt-1">
+                            {/* <div className="flex flex-wrap items-center gap-3 pt-1">
                               <Link 
                                 to="/register" 
                                 className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-[#D8232A] hover:bg-[#B81D23] text-white text-xs sm:text-sm font-bold tracking-wider uppercase shadow-sm hover:shadow-md transition-all group/btn"
@@ -240,7 +240,7 @@ const LAFHistory = () => {
                               <span className="text-xs text-neutral-500 font-medium">
                                 Dates, schedule & venue details will be announced soon
                               </span>
-                            </div>
+                            </div> */}
                           </div>
                         )}
                       </div>

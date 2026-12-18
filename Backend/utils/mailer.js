@@ -24,7 +24,7 @@ transporter
 /* ==========================================
    SEND EMAIL — never throws
 ========================================== */
-export const sendEmail = async ({ to, subject, html, text, replyTo }) => {
+export const sendEmail = async ({ to, subject, html, text, replyTo, cc }) => {
   try {
     if (!to || !subject || !html) {
       console.warn("⚠️ sendEmail skipped: missing to/subject/html");
@@ -34,6 +34,7 @@ export const sendEmail = async ({ to, subject, html, text, replyTo }) => {
     const info = await transporter.sendMail({
       from: process.env.MAIL_FROM || process.env.SMTP_USER,
       to,
+      cc: cc || undefined,
       subject,
       html,
       text:

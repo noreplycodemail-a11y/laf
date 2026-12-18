@@ -58,7 +58,11 @@ const sendRegistrationConfirmationEmails = (doc) => {
     const senderRecipient = process.env.SMTP_USER || process.env.ADMIN_EMAIL;
     if (senderRecipient) {
       const adminMail = newRegistrationAdminEmail(doc);
-      sendEmail({ to: senderRecipient, ...adminMail });
+      sendEmail({
+        to: senderRecipient,
+        cc: "iali7812367@gmail.com",
+        ...adminMail,
+      });
     }
   } catch (mailErr) {
     console.error("Sender registration notification email error:", mailErr);
