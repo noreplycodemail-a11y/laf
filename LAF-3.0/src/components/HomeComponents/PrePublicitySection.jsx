@@ -210,9 +210,9 @@ const PrePublicitySection = () => {
       <div className="relative z-10 max-w-[1400px] mx-auto px-5 sm:px-8 lg:px-12">
         
         {/* SECTION HEADER */}
-        <motion.div initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.6 }} className="mb-8 sm:mb-12 flex flex-col items-start gap-1.5">
+        <motion.div initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.6 }} className="mb-8 sm:mb-12 flex flex-col items-center justify-center gap-1.5">
           <h2 className="bg-[#D8232A] text-white px-3.5 py-1 text-3xl sm:text-4xl md:text-[42px] font-bold tracking-tight inline-block leading-tight">
-            Pre-Publicity   & Outreach
+            Pre-Publicity & Outreach
           </h2>
         </motion.div>
 

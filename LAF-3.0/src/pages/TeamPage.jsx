@@ -260,7 +260,7 @@ export default function TeamPage({ isEmbedded = false }) {
         )}
 
         {/* Main Event Title Banner - Themed Red Badges (Matching Image 2) */}
-        <div className="flex flex-col items-start gap-1 sm:gap-1.5 mb-10 sm:mb-12">
+        <div className="flex flex-col items-center justify-center gap-1 sm:gap-1.5 mb-10 sm:mb-12">
           <h2 className="bg-[#D8232A] text-white px-3.5 py-1 text-2xl sm:text-3xl md:text-[32px] font-bold tracking-tight inline-block leading-tight">
             EVENT Convenors, Curators, Curatorial Directors,
           </h2>

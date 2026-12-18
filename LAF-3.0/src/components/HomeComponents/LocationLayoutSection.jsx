@@ -243,7 +243,7 @@ const LocationLayoutSection = () => {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.6 }}
-            className="mb-5 sm:mb-6"
+            className="mb-5 sm:mb-6 flex flex-col items-center justify-center gap-1.5"
           >
             <h3 className="bg-[#D8232A] text-white px-3.5 py-1 text-2xl sm:text-3xl md:text-[34px] font-bold tracking-tight inline-block leading-tight">
               Participating Chapters
@@ -284,7 +284,7 @@ const LocationLayoutSection = () => {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.6 }}
-            className="mb-5 sm:mb-6"
+            className="mb-5 sm:mb-6 flex flex-col items-center justify-center gap-1.5"
           >
             <h3 className="bg-[#D8232A] text-white px-3.5 py-1 text-2xl sm:text-3xl md:text-[34px] font-bold tracking-tight inline-block leading-tight">
               Knowledge Partners

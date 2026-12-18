@@ -71,7 +71,7 @@ const LAFHistory = () => {
       <div className="max-w-[1400px] mx-auto px-4 sm:px-8 lg:px-12 relative z-10">
 
         {/* SECTION HEADING */}
-        <div className="mb-8 sm:mb-14 flex flex-col items-start gap-1.5">
+        <div className="mb-8 sm:mb-14 flex flex-col items-center justify-center gap-1.5">
           <h2 className="bg-[#D8232A] text-white px-3.5 py-1 text-3xl sm:text-4xl md:text-[42px] font-bold tracking-tight inline-block leading-tight">
             History of LAF
           </h2>

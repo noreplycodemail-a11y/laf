@@ -123,14 +123,14 @@ const VisitorsProfileSection = () => {
             whileInView={{ opacity: 1, x: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.6 }}
-            className="flex flex-col items-start gap-1.5"
+            className="flex flex-col items-center justify-center gap-1.5"
           >
             <h2 className="bg-[#D8232A] text-white px-3.5 py-1 text-3xl sm:text-4xl md:text-[42px] font-bold tracking-tight inline-block leading-tight">
               Visitor's Profile
             </h2>
-            <p className="mt-4 text-sm sm:text-base text-gray-600 max-w-2xl leading-relaxed">
+            {/* <p className="mt-4 text-sm sm:text-base text-gray-600 max-w-2xl leading-relaxed">
               A curated experience connecting brands, professionals, experts, culture and the wider built-environment ecosystem.
-            </p>
+            </p> */}
           </motion.div>
         </div>
 

@@ -341,7 +341,7 @@ const HighlightsSection = () => {
           whileInView={{ opacity: 1, x: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.7 }}
-          className="mb-8 sm:mb-12 flex flex-col items-start gap-1.5"
+          className="mb-8 sm:mb-12 flex flex-col items-center justify-center gap-1.5"
         >
           <h2 className="bg-[#D8232A] text-white px-3.5 py-1 text-3xl sm:text-4xl md:text-[42px] font-bold tracking-tight inline-block leading-tight">
             LAF 3.0 Highlights
@@ -619,13 +619,13 @@ const HighlightsSection = () => {
           className="mt-10 lg:mt-14"
         >
           {/* Header matching Image 2 */}
-          <div className="mb-8 sm:mb-10 flex flex-col items-start gap-1.5">
+          <div className="mb-8 sm:mb-10 flex flex-col items-center justify-center gap-1.5">
             <h3 className="bg-[#D8232A] text-white px-3.5 py-1 text-3xl sm:text-4xl md:text-[42px] font-bold tracking-tight inline-block leading-tight">
               Key Highlights
             </h3>
 
             {/* Subtitle */}
-            <p className="max-w-xl text-neutral-600 text-xs sm:text-[13.5px] leading-relaxed font-normal mt-2">
+            <p className="max-w-xl text-neutral-600 text-xs text-center sm:text-[13.5px] leading-relaxed font-normal mt-2">
               A curated experience connecting brands, professionals, experts,
               culture and the wider built–environment ecosystem.
             </p>
