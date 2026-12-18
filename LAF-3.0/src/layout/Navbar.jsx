@@ -133,6 +133,21 @@ const Navbar = () => {
           </div>
 
           <div className="w-full max-w-[1000px] mx-auto px-3 sm:px-8 lg:px-12 relative z-10 flex items-center justify-between">
+
+    {/* Main LAF Logo - Highlighted */}
+            <div className="flex items-center justify-end min-w-0">
+              <Link
+                to="/"
+                className="group relative bg-white hover:bg-white rounded-xl md:rounded-2xl px-3.5 py-1 sm:px-5 sm:py-1.5 border-2 border-[#D4AF37]/60 hover:border-[#D4AF37] shadow-[0_4px_20px_rgba(212,175,55,0.22)] hover:shadow-[0_6px_25px_rgba(212,175,55,0.32)] transition-all duration-300 inline-flex items-center justify-center w-auto transform hover:scale-[1.02]"
+              >
+                <img
+                  src={LAFLogo}
+                  alt="Lucknow Architecture Festival 3.0"
+                  className="h-10 sm:h-13 md:h-15 lg:h-[68px] w-auto max-w-full object-contain transition-transform duration-300 group-hover:scale-105 drop-shadow-xs"
+                />
+              </Link>
+            </div>
+
             {/* LAA Logo - Background removed, only logo icon */}
             <div className="flex items-center justify-start min-w-0">
               <Link
@@ -143,20 +158,6 @@ const Navbar = () => {
                   src={laaLogo}
                   alt="Lucknow Architects Association"
                   className="h-8 sm:h-11 md:h-12 lg:h-14 w-auto max-w-full object-contain transition-transform duration-300 group-hover:scale-105"
-                />
-              </Link>
-            </div>
-
-            {/* Main LAF Logo - Highlighted */}
-            <div className="flex items-center justify-end min-w-0">
-              <Link
-                to="/"
-                className="group relative bg-white hover:bg-white rounded-xl md:rounded-2xl px-3.5 py-1 sm:px-5 sm:py-1.5 border-2 border-[#D4AF37]/60 hover:border-[#D4AF37] shadow-[0_4px_20px_rgba(212,175,55,0.22)] hover:shadow-[0_6px_25px_rgba(212,175,55,0.32)] transition-all duration-300 inline-flex items-center justify-center w-auto transform hover:scale-[1.02]"
-              >
-                <img
-                  src={LAFLogo}
-                  alt="Lucknow Architecture Festival 3.0"
-                  className="h-10 sm:h-13 md:h-15 lg:h-[68px] w-auto max-w-full object-contain transition-transform duration-300 group-hover:scale-105 drop-shadow-xs"
                 />
               </Link>
             </div>

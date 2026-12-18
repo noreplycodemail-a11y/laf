@@ -256,7 +256,7 @@ const RegistrationForm = () => {
       if (!formData.supporting_organisation_name.trim())
         return "Name of Supporting Organization is required";
       if (!formData.supporting_organisation_president_name.trim())
-        return "Name of President/General Secretary is required";
+        return "Name of President/Gen. Secretary is required";
       if (!/^[6-9]\d{9}$/.test(formData.supporting_organisation_contact_number))
         return "Enter a valid 10-digit Organisation Contact Number starting with 6, 7, 8, or 9";
     }
@@ -716,7 +716,7 @@ const RegistrationForm = () => {
                     disabled={loading}
                   />
                 </Field>
-                <Field label="Name of President/General Secretary" required>
+                <Field label="Name of President/Gen. Secretary" required>
                   <input
                     type="text"
                     value={formData.supporting_organisation_president_name}
@@ -727,7 +727,7 @@ const RegistrationForm = () => {
                       )
                     }
                     className={inputCls}
-                    placeholder="Enter President/General Secretary name"
+                    placeholder="Enter President/Gen. Secretary name"
                     disabled={loading}
                   />
                 </Field>

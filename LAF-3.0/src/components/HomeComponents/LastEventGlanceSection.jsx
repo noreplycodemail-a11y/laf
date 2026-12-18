@@ -447,7 +447,7 @@ export default function LastEventGlanceSection() {
       {/* ================= PART 1: HEADER & 3D AUTO-FLIPPING IMAGE GALLERY GRID ================= */}
       <div className="relative mx-auto max-w-[1400px] px-5 sm:px-8 lg:px-12">
         {/* ================= LEFT-ALIGNED RED BADGE HEADING ================= */}
-        <div className="mb-8 sm:mb-12 flex flex-col items-start gap-1.5">
+        <div className="mb-8 sm:mb-12 flex items-center justify-center gap-1.5">
           <motion.div
             initial={{ opacity: 0, x: -20 }}
             whileInView={{ opacity: 1, x: 0 }}

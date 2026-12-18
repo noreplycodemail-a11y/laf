@@ -951,7 +951,7 @@ const AboutLAASection = () => {
         ====================================================== */}
         <div id="committees" className="mt-20 sm:mt-24">
           {/* HEADER: THEMED RED BADGE + LAF 3.0 LOGO */}
-          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-6 pb-6 border-b border-[#E6DFD3] mb-12 sm:mb-14">
+          <div className="flex items-center justify-center pb-6 border-b border-[#E6DFD3] mb-12 sm:mb-14">
             <div className="flex flex-col items-start gap-1">
               <h2 className="bg-[#D8232A] text-white px-3.5 py-1 text-2xl sm:text-3xl md:text-4xl font-bold tracking-tight inline-block leading-tight">
                 LAA Committee
@@ -962,13 +962,13 @@ const AboutLAASection = () => {
             </div>
 
             {/* Right: LAF Logo */}
-            <div className="hidden sm:flex items-center">
+            {/* <div className="hidden sm:flex items-center">
               <img
                 src={lafLogo}
                 alt="Lucknow Architecture Festival LAF 3.0"
                 className="h-11 sm:h-13 md:h-14 w-auto object-contain drop-shadow-sm"
               />
-            </div>
+            </div> */}
           </div>
 
           {/* 3 COLUMNS PER ROW GRID (DESIGNED ONLY FOR FOLDERS PRESENT) */}

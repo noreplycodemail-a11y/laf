@@ -154,27 +154,27 @@ export default function SupportingOrganizationsSection() {
         {/* =====================================================
             HEADER: SUPPORTING ORGANIZATIONS & LAF 3.0 LOGO
         ====================================================== */}
-        <div className="mb-8 sm:mb-10 flex flex-col md:flex-row md:items-end justify-between gap-5 pb-5 border-b border-[#E6DFD3]/60">
+        <div className="mb-8 sm:mb-10 flex items-center justify-center pb-5 border-b border-[#E6DFD3]/60">
           <div className="max-w-2xl">
-            <div className="flex flex-col items-start gap-1.5 mb-1.5">
+            <div className="flex flex items-center justify-center gap-1.5 mb-1.5">
               <h2 className="bg-[#D8232A] text-white px-3.5 py-1 text-2xl sm:text-3xl md:text-4xl font-bold tracking-tight inline-block leading-tight">
                 Supporting Organizations
               </h2>
             </div>
 
-            <p className="mt-3 text-sm sm:text-base text-neutral-600 leading-relaxed max-w-xl">
+            <p className="mt-3 text-sm sm:text-base text-neutral-600 leading-relaxed max-w-xl text-center">
               The Lucknow Architecture Festival has collaborated with various organisations working in close tandem.
             </p>
           </div>
 
           {/* Right Header: LAF 3.0 Branding */}
-          <div className="flex items-center gap-4">
+          {/* <div className="flex items-center gap-4">
             <img
               src={lafLogo}
               alt="Lucknow Architecture Festival LAF 3.0"
               className="h-11 sm:h-13 md:h-14 w-auto object-contain drop-shadow-sm"
             />
-          </div>
+          </div> */}
         </div>
 
         {/* =====================================================
