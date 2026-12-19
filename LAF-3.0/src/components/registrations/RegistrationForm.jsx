@@ -158,7 +158,6 @@ const RegistrationForm = () => {
   const [loading, setLoading] = useState(false);
   const [formData, setFormData] = useState(initialFormData);
   const [pendingPayment, setPendingPayment] = useState(null);
-  const [successData, setSuccessData] = useState(null);
 
   const set = (field, value) => {
     if (loading) return;
@@ -344,17 +343,17 @@ const RegistrationForm = () => {
           const verifyData = await verifyRes.json();
 
           if (verifyData.success) {
-            setSuccessData(verifyData.data);
             setPendingPayment(null);
+            setBanner(null);
             setFormData(initialFormData);
             Swal.fire({
               toast: true,
               position: "top-end",
               showConfirmButton: false,
-              timer: 3000,
+              timer: 3500,
               timerProgressBar: true,
               icon: "success",
-              title: "Payment successful!",
+              title: "Registration successful!",
             });
           } else {
             setBanner({
@@ -433,20 +432,19 @@ const RegistrationForm = () => {
         throw new Error(result.message || "Registration failed");
       }
 
-      const { registration, payment } = result.data;
+      const { payment } = result.data;
 
       // FREE — done
       if (!payment) {
         setFormData(initialFormData);
-        setSuccessData(registration);
         Swal.fire({
           toast: true,
           position: "top-end",
           showConfirmButton: false,
-          timer: 3000,
+          timer: 3500,
           timerProgressBar: true,
           icon: "success",
-          title: "Registration successful! (Free entry)",
+          title: "Registration successful!",
         });
         return;
       }
@@ -480,59 +478,6 @@ const RegistrationForm = () => {
       setLoading(false);
     }
   };
-
-  /* ============ SUCCESS SCREEN ============ */
-  if (successData) {
-    return (
-      <div className="border border-gray-200 rounded-xl shadow-sm bg-white overflow-hidden">
-        <div className="bg-gradient-to-r from-green-500 to-green-600 px-5 py-6 text-center">
-          <CheckCircle2 size={42} className="text-white mx-auto mb-2" />
-          <h2 className="text-white text-lg font-bold">
-            Registration Successful!
-          </h2>
-          <p className="text-white/90 text-xs mt-1">
-            Lucknow Architecture Festival 2027
-          </p>
-        </div>
-        <div className="p-5 text-center">
-          <p className="text-sm text-gray-700 mb-3">
-            Thank you for registering. A confirmation email has been sent to{" "}
-            <span className="font-semibold text-gray-900">
-              {successData.step1?.email}
-            </span>
-            .
-          </p>
-          <p className="text-xs text-gray-500 mb-4">
-            Registration ID:{" "}
-            <span className="font-mono font-semibold text-gray-800">
-              {String(successData._id).slice(-8).toUpperCase()}
-            </span>
-          </p>
-          <p className="text-xs text-gray-500 mb-4">
-            Please check your email (including spam folder) for further updates.
-          </p>
-          <div className="flex flex-col gap-2">
-            <a
-              href="/"
-              className="inline-block px-5 py-2.5 bg-[#a92200] hover:bg-[#8a1c00] text-white font-bold rounded-md text-sm transition-colors"
-            >
-              Go to Home
-            </a>
-            <button
-              type="button"
-              onClick={() => {
-                setSuccessData(null);
-                setBanner(null);
-              }}
-              className="inline-block px-5 py-2 border border-gray-300 text-gray-700 hover:bg-gray-50 font-bold rounded-md text-sm transition-colors"
-            >
-              Register Another Person
-            </button>
-          </div>
-        </div>
-      </div>
-    );
-  }
 
   /* ============ FORM ============ */
   return (

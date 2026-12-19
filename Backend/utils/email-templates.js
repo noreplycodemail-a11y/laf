@@ -77,6 +77,7 @@ const baseLayout = ({
   headerTitle,
   headerSubtitle,
   headerColor = BRAND.primary,
+  footerTitle = "Lucknow Architecture Festival 2027",
   body,
 }) => `
 <!DOCTYPE html>
@@ -116,7 +117,7 @@ const baseLayout = ({
           <tr>
             <td style="background-color:${BRAND.soft};padding:18px 28px;border-top:1px solid ${BRAND.border};text-align:center;">
               <p style="margin:0 0 4px;color:${BRAND.muted};font-size:12px;font-weight:600;">
-                Lucknow Architecture Festival 2027
+                ${esc(footerTitle)}
               </p>
               <p style="margin:0;color:#9ca3af;font-size:11px;line-height:1.5;">
                 This is an automated email. Please do not reply directly.
@@ -297,12 +298,17 @@ const documentsBox = (docs) =>
   ${docs
     .map(
       (d) => `
-    <p style="margin:0 0 6px;font-size:13px;color:${BRAND.ink};">
-      <strong>${esc(d.label)}:</strong>
-      <a href="${esc(d.url)}" target="_blank" rel="noreferrer" style="color:${BRAND.success};font-weight:600;text-decoration:underline;">
+    <div style="margin:8px 0 0;padding:12px 14px;background-color:#ffffff;border:1px solid ${BRAND.border};border-radius:8px;">
+      <p style="margin:0 0 4px;color:${BRAND.ink};font-size:13px;font-weight:700;">
+        ${esc(d.label)}
+      </p>
+      <p style="margin:0 0 10px;color:${BRAND.muted};font-size:12px;line-height:1.5;word-break:break-word;">
         ${esc(d.name)}
+      </p>
+      <a href="${esc(d.url)}" target="_blank" rel="noreferrer" style="display:inline-block;padding:8px 14px;background-color:${BRAND.success};color:#ffffff;font-size:12px;font-weight:700;text-decoration:none;border-radius:6px;">
+        Download file
       </a>
-    </p>`
+    </div>`
     )
     .join("")}
 </div>`
@@ -312,38 +318,55 @@ const documentsBox = (docs) =>
    1. REGISTRATION SUCCESSFUL (USER)
 ========================================== */
 export const registrationSuccessEmail = (doc) => {
-  const { rows, docs, isFree, s1 } = buildRegistrationDetails(doc);
+  const s1 = doc.step1 || {};
+  const s2 = doc.step2 || {};
+  const isFree = s1.price == null || s1.price === 0;
+  const registrationId = doc._id
+    ? String(doc._id).slice(-8).toUpperCase()
+    : "—";
+  const paymentId = s2.txn_id ? String(s2.txn_id).slice(-8) : "—";
+  const membershipCategory =
+    s1.membership_type === "non_laa_members" && s1.non_laa_sub_type
+      ? `${LABELS[s1.membership_type]} (${LABELS[s1.non_laa_sub_type] || s1.non_laa_sub_type})`
+      : LABELS[s1.membership_type] || s1.membership_type || "—";
+  const registrationDetails = [
+    `Participant Name: ${esc(s1.full_name || "—")}`,
+    `Registration ID: ${esc(registrationId)}`,
+    `Membership Category: ${esc(membershipCategory)}`,
+    `Registration Type: ${esc(LABELS[s1.registration_type] || s1.registration_type || "—")}`,
+    `Selected Package: ${esc(LABELS[s1.package] || s1.package || "—")}`,
+    `Registration Amount: ${esc(formatINR(s1.price))}`,
+    `Payment Status: ${isFree ? "FREE ENTRY" : "SUCCESSFUL"}`,
+    `Payment ID: ${esc(paymentId)}`,
+    `Payment Date: ${esc(formatDate(s2.payment_date || doc.payment_status_actionAt))}`,
+  ].join("<br />");
 
   return {
-    subject: "Registration Successful — Lucknow Architecture Festival 2027",
+    subject: "Registration Confirmed – Lucknow Architecture Festival 3.O",
     html: baseLayout({
-      preheader: `Congratulations ${fullName(s1)}! Your registration for LAF 2027 is confirmed.`,
-      headerTitle: "Registration Successful ✓",
-      headerSubtitle: "Lucknow Architecture Festival 2027",
+      preheader: `Your registration for Lucknow Architecture Festival 3.O is confirmed.`,
+      headerTitle: "Registration Confirmation",
+      headerSubtitle: "Lucknow Architecture Festival 3.O",
       headerColor: BRAND.success,
+      footerTitle: "Lucknow Architecture Festival 3.O",
       body: `
-        ${h2(`Congratulations, ${fullName(s1)}!`)}
+        ${paragraph(`Dear ${esc(s1.full_name || "Applicant")},<br /><br />Greetings from Lucknow Architecture Festival 3.O!`)}
         ${paragraph(
           isFree
-            ? "Your registration for the <strong>Lucknow Architecture Festival 2027</strong> is <strong>confirmed</strong>."
-            : "Your payment has been received and your registration for the <strong>Lucknow Architecture Festival 2027</strong> is <strong>successfully confirmed</strong>."
+            ? "We are delighted to inform you that your registration for Lucknow Architecture Festival 3.O has been successfully confirmed. No payment is required for this registration. Please find your registration details below:"
+            : "We are delighted to inform you that your registration for Lucknow Architecture Festival 3.O has been successfully confirmed. We have successfully received your payment. Please find your registration and payment details below:"
         )}
-        ${infoTable(rows)}
-        ${documentsBox(docs)}
+        ${paragraph("<strong>REGISTRATION CONFIRMATION</strong>")}
+        ${paragraph(registrationDetails)}
+        ${paragraph("Your registration is now confirmed!")}
         ${paragraph(
-          "<strong>What's next?</strong>",
-          BRAND.ink,
-          13
-        )}
-        ${paragraph(
-          "Please keep this email for your records. You will receive event schedule updates and venue details closer to the festival.",
-          BRAND.muted,
-          13
+          "We sincerely appreciate your interest in being a part of Lucknow Architecture Festival 3.O. We look forward to welcoming you and making this event a memorable experience."
         )}
         ${paragraph(
-          "If you have any questions, please contact us at the helpline numbers listed on our website.",
-          BRAND.muted,
-          13
+          "For any queries or assistance, please feel free to contact our organizing team."
+        )}
+        ${paragraph(
+          "Warm Regards,<br />Team Lucknow Architecture Festival 3.O<br /><br /><strong>Website</strong> : <a href=\"https://lucknowarchitects.com/\">https://lucknowarchitects.com/</a>, <a href=\"https://lucknowarchitecturefestival.in/\">https://lucknowarchitecturefestival.in/</a><br /><strong>Email</strong> : <a href=\"mailto:lucknowarchitecturefestival@gmail.com\">lucknowarchitecturefestival@gmail.com</a>, <a href=\"mailto:lucknowarchitects@gmail.com\">lucknowarchitects@gmail.com</a><br /><strong>Contact</strong> : +91 70079 73079, +91 84001 12222"
         )}
       `,
     }),
