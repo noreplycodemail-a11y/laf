@@ -135,7 +135,7 @@ const Registration = () => {
               >
                 EARLY BIRD
               </span>
-              <span className="text-xs">Till 25 Dec 2026</span>
+              <span className="text-xs">Till 26 Dec 2026</span>
 
               <span
                 className={`inline-block px-2 py-1 rounded font-bold text-xs ${!isEarlyBird
@@ -145,7 +145,7 @@ const Registration = () => {
               >
                 STANDARD
               </span>
-              <span className="text-xs">25 Dec 2026 to 5 Jan 2027</span>
+              <span className="text-xs">26 Dec 2026 to 5 Jan 2027</span>
             </p>
           </div>
 
