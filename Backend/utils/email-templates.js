@@ -20,6 +20,7 @@ const LABELS = {
   package_b: "Package B (23rd Jan 2027)",
   package_c: "Package C (22nd & 23rd Jan 2027)",
   package_d: "Package D (23rd & 24th Jan 2027)",
+  package_e: "Package E (One Night Stay - Test)",
 };
 
 const BRAND = {

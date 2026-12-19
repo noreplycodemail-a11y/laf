@@ -61,6 +61,13 @@ const RegistrationDetails = () => {
       early: [17500, 5500, 6000, 3000, 4500],
       standard: [20000, 6500, 7000, 3000, 4500],
     },
+    {
+      name: "Package E (Test)",
+      duration: "One night stay",
+      dates: "Testing only",
+      early: [5, 5, 5, 5, 5],
+      standard: [5, 5, 5, 5, 5],
+    },
   ];
 
   return (
