@@ -18,7 +18,7 @@ const pricingTable = {
     laa_members: { early: 0, late: 500 },
     supporting_organisation: { early: 2000, late: 3000 },
     other_architects: { early: 3000, late: 4000 },
-    students: { early: 5, late: 200 },
+    students: { early: 0, late: 0 },
   },
   registration_plus_stay: {
     govt_sponsored_architects: {
@@ -26,35 +26,30 @@ const pricingTable = {
       package_b: { early: 10000, late: 12000 },
       package_c: { early: 17500, late: 20000 },
       package_d: { early: 17500, late: 20000 },
-      package_e: { early: 5, late: 5 },
     },
     architects: {
       package_a: { early: 3000, late: 4000 },
       package_b: { early: 3000, late: 4000 },
       package_c: { early: 5500, late: 6500 },
       package_d: { early: 5500, late: 6500 },
-      package_e: { early: 5, late: 5 },
     },
     accompanying_partner_spouse: {
       package_a: { early: 3500, late: 4500 },
       package_b: { early: 3500, late: 4500 },
       package_c: { early: 6000, late: 7000 },
       package_d: { early: 6000, late: 7000 },
-      package_e: { early: 5, late: 5 },
     },
     accompanying_child_under_10: {
       package_a: { early: 2000, late: 2000 },
       package_b: { early: 2000, late: 2000 },
       package_c: { early: 3000, late: 3000 },
       package_d: { early: 3000, late: 3000 },
-      package_e: { early: 5, late: 5 },
     },
     accompanying_child_over_10: {
       package_a: { early: 3000, late: 3000 },
       package_b: { early: 3000, late: 3000 },
       package_c: { early: 4500, late: 4500 },
       package_d: { early: 4500, late: 4500 },
-      package_e: { early: 5, late: 5 },
     },
   },
 };
@@ -72,7 +67,6 @@ const packages = [
   { value: "package_b", label: "Package B (23rd Jan 2027)" },
   { value: "package_c", label: "Package C (22nd & 23rd Jan 2027)" },
   { value: "package_d", label: "Package D (23rd & 24th Jan 2027)" },
-  { value: "package_e", label: "Package E (One Night Stay - Test)" },
 ];
 
 const EARLY_BIRD_END = new Date("2026-12-24T23:59:59");
@@ -398,7 +392,11 @@ const RegistrationForm = () => {
     }
 
     // Retry — pending payment
-    if (pendingPayment) {
+    if (pendingPayment && price === 0) {
+      setPendingPayment(null);
+    }
+
+    if (pendingPayment && price > 0) {
       const loaded = await loadRazorpayScript();
       if (!loaded) {
         setBanner({
