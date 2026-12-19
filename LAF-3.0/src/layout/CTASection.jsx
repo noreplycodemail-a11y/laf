@@ -2,11 +2,11 @@ import React from "react";
 import { Link } from "react-router-dom";
 import { motion } from "framer-motion";
 import {
-  // ArrowUpRight,
+  ArrowUpRight,
   CalendarDays,
   MapPin,
   Sparkles,
-  // UsersRound,
+  UsersRound,
 } from "lucide-react";
 
 import highlightBg from "../assets/images/h-bg.webp";
@@ -68,7 +68,7 @@ const CTASection = () => {
         </motion.p>
 
         {/* Primary CTA Button - Changed to Red Theme */}
-        {/* <motion.div
+        <motion.div
           initial={{ opacity: 0, scale: 0.95 }}
           whileInView={{ opacity: 1, scale: 1 }}
           viewport={{ once: true }}
@@ -94,7 +94,7 @@ const CTASection = () => {
             <span>REGISTER FOR LAF 3.0</span>
             <ArrowUpRight className="w-4 h-4 text-white group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
           </Link>
-        </motion.div> */}
+        </motion.div>
 
         {/* High-Contrast Info Bar - Icons and backgrounds changed to Red */}
         <motion.div

@@ -56,8 +56,8 @@ import eventAvinash from "../../assets/LAF/Event Management Committee/Ar. AVINAS
 import eventPragya from "../../assets/LAF/Event Management Committee/Ar. Pragya Singh.webp";
 import memberVandana from "../../assets/LAF/Membership & Directory Committee/Ar. Vandana Srivastav.webp";
 import memberPrabhawati from "../../assets/LAF/Membership & Directory Committee/Ar. Prabhawati Suri.webp";
-import mediaRepunjay from "../../assets/LAF/Media & Protocol Committee/Ar. Repunjay Patel.webp";
-import mediaPrashant from "../../assets/LAF/Media & Protocol Committee/Ar. Prashant Singh.webp";
+import mediaRepunjay from "../../assets/LAF/Media & Protocol Committee/Ar. Repunjay Patel.png";
+import mediaPrashant from "../../assets/LAF/Media & Protocol Committee/Ar. Prashant Singh.png";
 import govtAsheesh from "../../assets/LAF/Governments Interaction & Professional Practice/Ar. Asheesh Srivastava.webp";
 import govtAnupam from "../../assets/LAF/Governments Interaction & Professional Practice/Ar. Anupam Mittal.webp";
 import legalAninda from "../../assets/LAF/Legal Committee/Ar.Aninda Sircar.webp";

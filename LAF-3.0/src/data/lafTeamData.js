@@ -45,14 +45,15 @@ import coBrijesh from "../assets/LAF/COORDINATORS/Ar. Brijesh Kumar.webp";
 import coHitesh from "../assets/LAF/COORDINATORS/Ar. Hitesh Kumar.webp";
 import coNamit from "../assets/LAF/COORDINATORS/Ar. Namit Tandon.webp";
 import coVandana from "../assets/LAF/COORDINATORS/Ar. Vandana Patel.webp";
-import coPrashant from "../assets/LAF/COORDINATORS/Ar. Prashant K.Singh.webp";
+import coPrashant from "../assets/LAF/COORDINATORS/Ar. Prashant K.Singh.png";
+import coAmitRaj from "../assets/LAF/COORDINATORS/Ar Amit raj.png";
 import coAmit from "../assets/LAF/COORDINATORS/Ar. Amit Singh.webp";
 import coRohit from "../assets/LAF/COORDINATORS/rohit-parm.webp";
 import coShikhar from "../assets/LAF/COORDINATORS/Ar. Shikhar Singh.webp";
 import coShriyak from "../assets/LAF/COORDINATORS/Ar. SHRIYAK SINGH.webp";
 import coAkash from "../assets/LAF/COORDINATORS/Ar. Akash Hemnani.webp";
 import coRajarshi from "../assets/LAF/COORDINATORS/Ar. Rajarshi.webp";
-import coAlok from "../assets/LAF/COORDINATORS/Ar. Alok Maurya.webp";
+// import coAlok from "../assets/LAF/COORDINATORS/Ar. Alok Maurya.webp";
 
 // Joint Coordinators Images
 import jcSwati from "../assets/LAF/JOINT COORDINATOR/Ar. Swati Bhatia.webp";
@@ -77,6 +78,8 @@ import jcKabir from "../assets/LAF/JOINT COORDINATOR/Kabir Kumar.webp";
 import jcNishant from "../assets/LAF/JOINT COORDINATOR/Ar. Nishant Upadhyay.webp";
 import jcAshutoshG from "../assets/LAF/JOINT COORDINATOR/Ar. Ashutosh Gupta.webp";
 import jcYati from "../assets/LAF/JOINT COORDINATOR/Ar. Yati Kumar Mishra.webp";
+import ravi from "../assets/LAF/JOINT COORDINATOR/Ravi verma.png"; 
+import coAlok from "../assets/LAF/JOINT COORDINATOR/Ar. Alok Maurya.webp";
 
 // Corporate Committee Images
 import corp1Img from "../assets/LAF/CORPORATE COMMITTEE/Mr. Anurag Agarwal.webp";
@@ -201,14 +204,14 @@ export const coordinatorsData = [
   { id: "sv-14", name: "Ar. Hitesh Kumar", role: "Event Coordinator", image: coHitesh },
   { id: "sv-15", name: "Ar. Namit Tandon", role: "Event Coordinator", image: coNamit },
   { id: "sv-16", name: "Ar. Vandana Patel", role: "Event Coordinator", image: coVandana },
-  { id: "sv-17", name: "Ar. Prashant K. Singh", role: "Event Coordinator", image: coPrashant },
-  { id: "sv-18", name: "Ar. Amit Singh", role: "Event Coordinator", image: coAmit },
-  { id: "sv-19", name: "Ar. Rohit Parmar", role: "Event Coordinator", image: coRohit },
-  { id: "sv-20", name: "Ar. Shikhar Singh", role: "Event Coordinator", image: coShikhar },
-  { id: "sv-21", name: "Ar. Shriyak Singh", role: "Event Coordinator", image: coShriyak },
+  { id: "sv-17", name: "Ar. Amit Raj", role: "Event Coordinator", image: coAmitRaj },
+  { id: "sv-18", name: "Ar. Prashant K. Singh", role: "Event Coordinator", image: coPrashant },
+  { id: "sv-19", name: "Ar. Amit Singh", role: "Event Coordinator", image: coAmit },
+  { id: "sv-20", name: "Ar. Rohit Parmar", role: "Event Coordinator", image: coRohit },
+  { id: "sv-21", name: "Ar. Shikhar Singh", role: "Event Coordinator", image: coShikhar },
   { id: "sv-22", name: "Ar. Akash Hemnani", role: "Event Coordinator", image: coAkash },
   { id: "sv-23", name: "Ar. Rajarshi", role: "Event Coordinator", image: coRajarshi },
-  { id: "sv-24", name: "Ar. Alok Maurya", role: "Event Coordinator", image: coAlok },
+  // { id: "sv-24", name: "Ar. Alok Maurya", role: "Event Coordinator", image: coAlok },
 ];
 
 export const jointCoordinatorsData = [
@@ -234,6 +237,8 @@ export const jointCoordinatorsData = [
   { id: "jc-19", name: "Ar. Nishant Upadhyay", role: "Joint Coordinator", image: jcNishant },
   { id: "jc-15", name: "Ar. Ashutosh Gupta", role: "Joint Coordinator", image: jcAshutoshG },
   { id: "jc-18", name: "Ar. Yati K. Mishra", role: "Joint Coordinator", image: jcYati },
+  { id: "jc-19", name: "Ravi verma", role: "Joint Coordinator", image: ravi },
+  { id: "sv-20", name: "Ar. Alok Maurya", role: "Joint Coordinator", image: coAlok },
 ];
 
 export const corporateCommitteeData = [

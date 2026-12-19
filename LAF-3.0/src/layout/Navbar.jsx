@@ -96,22 +96,22 @@ const Navbar = () => {
   const navLinks = [
     { name: 'Home', href: '/', isHome: true },
     { name: 'About', href: '/about' },
-    { name: 'Highlights', href: '/highlights' },
-    { name: 'Agenda', href: '/agenda' },
-    { name: 'Participate', href: '/participate' },
-    {
-      name: 'LAF Team',
-      dropdownKey: 'team',
-      activePrefix: '/team',
-      dropdown: LAF_TEAM_NAV_ITEMS
-    },
-    { name: 'Gallery', href: '/gallery' },
     {
       name: 'LAA Committee',
       dropdownKey: 'committee',
       activePrefix: '/committees',
       dropdown: LAA_COMMITTEE_NAV_ITEMS
     },
+    {
+      name: 'LAF Team',
+      dropdownKey: 'team',
+      activePrefix: '/team',
+      dropdown: LAF_TEAM_NAV_ITEMS
+    },
+    { name: 'Agenda', href: '/agenda' },
+    { name: 'Highlights', href: '/highlights' },
+    { name: 'Participate', href: '/participate' },
+    { name: 'Gallery', href: '/gallery' },
     { name: 'Contact Us', href: '/contact' }
   ];
 
@@ -370,7 +370,7 @@ const Navbar = () => {
                 </div>
 
                 {/* Registration Button (Desktop) */}
-                {/* <div className="hidden md:flex items-center pl-2">
+                <div className="hidden md:flex items-center pl-2">
                   <div className="w-[1px] h-3.5 bg-white/20 mr-2.5" />
                   <Link
                     to="/register"
@@ -381,7 +381,7 @@ const Navbar = () => {
                       <span>REGISTRATION</span>
                     </span>
                   </Link>
-                </div> */}
+                </div>
               </div>
             </div>
 
@@ -509,7 +509,7 @@ const Navbar = () => {
                     })}
 
                     {/* Mobile Registration Button */}
-                    {/* <div className="pt-2">
+                    <div className="pt-2">
                       <Link
                         to="/register"
                         onClick={() => setIsMobileMenuOpen(false)}
@@ -518,7 +518,7 @@ const Navbar = () => {
                         <Sparkles className="w-4 h-4 fill-white text-white" />
                         <span>LAF Registration</span>
                       </Link>
-                    </div> */}
+                    </div>
 
                   </div>
                 </motion.div>

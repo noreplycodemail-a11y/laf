@@ -748,7 +748,7 @@ const RegistrationForm = () => {
                   disabled={loading}
                 />
               </Field>
-              <Field label="COA Certificate">
+              {/* <Field label="COA Certificate">
                 <FileInput
                   label="COA Certificate"
                   file={formData.coa_certificate}
@@ -756,7 +756,7 @@ const RegistrationForm = () => {
                   accept="image/*,application/pdf"
                   disabled={loading}
                 />
-              </Field>
+              </Field> */}
             </>
           )}
 

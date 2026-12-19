@@ -583,7 +583,7 @@ export default function ParticipatePage() {
                   <Download size={15} />
                 </a>
 
-                {/* <Link
+                <Link
                   to="/register"
                   className="group flex items-center justify-between px-4 py-3.5 rounded-xl bg-white/10 hover:bg-[#D8232A] border border-white/20 hover:border-[#D8232A] text-white font-bold transition-all duration-300"
                 >
@@ -591,7 +591,7 @@ export default function ParticipatePage() {
                     PARTICIPATE / REGISTER
                   </span>
                   <ArrowUpRight size={15} />
-                </Link> */}
+                </Link>
 
                 <a
                   href={layoutPdf}

@@ -324,7 +324,8 @@ export const registrationSuccessEmail = (doc) => {
   const registrationId = doc._id
     ? String(doc._id).slice(-8).toUpperCase()
     : "—";
-  const paymentId = s2.txn_id ? String(s2.txn_id).slice(-8) : "—";
+  // const paymentId = s2.txn_id ? String(s2.txn_id).slice(-8) : "—";
+  const paymentId = s2.txn_id || "—";
   const membershipCategory =
     s1.membership_type === "non_laa_members" && s1.non_laa_sub_type
       ? `${LABELS[s1.membership_type]} (${LABELS[s1.non_laa_sub_type] || s1.non_laa_sub_type})`

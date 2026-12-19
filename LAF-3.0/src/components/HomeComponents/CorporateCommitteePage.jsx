@@ -18,7 +18,7 @@ import corp5Img from "../../assets/LAF/CORPORATE COMMITTEE/Mr. Manuj Sharma.webp
 import corp6Img from "../../assets/LAF/CORPORATE COMMITTEE/Mr. Sandeep Singhal.webp";
 
 // Office Bearers Images
-import obRepunjay from "../../assets/LAF/Office Bearers/Ar. Repunjay Patel.webp";
+import obRepunjay from "../../assets/LAF/Office Bearers/Ar. Repunjay Patel.png";
 import obAvinash from "../../assets/LAF/Office Bearers/Ar. AVINASH GHAI.webp";
 import obAshutosh from "../../assets/LAF/Office Bearers/Ar. ASHUTOSH VERMA.webp";
 import obPushpendra from "../../assets/LAF/Office Bearers/Ar. Pushpendra Kumar.webp";

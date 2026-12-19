@@ -14,7 +14,7 @@ const HeroSection = () => {
       />
 
       {/* Register Now Clickable Area */}
-      {/* <Link
+      <Link
         to="/register"
         aria-label="Register Now for LAF 3.0"
         title="Register Now"
@@ -30,7 +30,7 @@ const HeroSection = () => {
           hover:bg-white/10
           hover:shadow-lg
         "
-      /> */}
+      />
 
     </section>
   );

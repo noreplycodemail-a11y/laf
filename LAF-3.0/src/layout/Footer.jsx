@@ -1,7 +1,7 @@
 import React from "react";
 import { Link, useNavigate, useLocation } from "react-router-dom";
 import {
-  // ArrowUpRight,
+  ArrowUpRight,
   ArrowUp,
   Mail,
   Phone,
@@ -13,7 +13,7 @@ import {
   Building2,
   Users,
   Image as ImageIcon,
-  // Award,
+  Award,
   FileText,
 } from "lucide-react";
 
@@ -67,7 +67,7 @@ const festivalLinks = [
   { label: "Committees", href: "#committees", icon: Users },
   { label: "Location", href: "/location", icon: MapPin },
   { label: "Contact", href: "#contact", icon: Mail },
-  // { label: "Registration", href: "/register", icon: Award },
+  { label: "Registration", href: "/register", icon: Award },
 ];
 
 const TwitterIcon = () => (
@@ -277,7 +277,7 @@ export default function Footer() {
               </a>
 
               {/* REGISTER NOW BUTTON */}
-              {/* <Link
+              <Link
                 to="/register"
                 className="group relative block rounded-xl bg-[#D8232A] hover:bg-[#b81d23] text-white shadow-[0_2px_12px_rgba(216,35,42,0.3)] hover:shadow-[0_4px_18px_rgba(216,35,42,0.5)] hover:-translate-y-0.5 transition-all duration-300"
               >
@@ -290,7 +290,7 @@ export default function Footer() {
                     <ArrowUpRight size={12} className="group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
                   </div>
                 </div>
-              </Link> */}
+              </Link>
 
               {/* Event Layout */}
               <a
