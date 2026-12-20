@@ -323,18 +323,23 @@ export default function Footer() {
         <div>
           <div className="grid gap-3 md:grid-cols-3">
             <a
-              href="tel:+918871184076"
+              href="tel:+918874184076"
               className="group flex items-center gap-3 py-1 px-2 rounded-xl hover:bg-white/[0.04] transition-colors"
             >
               <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-neutral-800/80 border border-neutral-700 text-[#D8232A] group-hover:border-[#D8232A] group-hover:bg-[#D8232A] group-hover:text-white transition-all duration-300 shrink-0">
                 <Phone size={15} />
               </div>
               <div>
-                <p className="text-[9px] font-mono tracking-[0.18em] text-[#D8232A] font-bold uppercase">
-                  TASK MARKETING SOLUTIONS
+                <div className="flex flex-col items-start gap-0.5">
+                  <p className="text-[9px] font-mono tracking-[0.18em] text-white font-bold uppercase">
+                 EVENT MANAGER
                 </p>
+                <p className="text-[9px] font-mono tracking-[0.18em] text-[#D8232A] font-bold uppercase">
+                 TASK MARKETING SOLUTIONS
+                </p>
+                </div>
                 <span className="text-xs sm:text-sm font-semibold text-white group-hover:text-[#D8232A] transition-colors">
-                  +91 88711 84076
+                  +91 88741 84076
                 </span>
               </div>
             </a>

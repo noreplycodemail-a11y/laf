@@ -76,7 +76,7 @@ import coRohit from "../assets/LAF/COORDINATORS/rohit-parm.webp";
 import coShikhar from "../assets/LAF/COORDINATORS/Ar. Shikhar Singh.webp";
 import coShriyak from "../assets/LAF/COORDINATORS/Ar. SHRIYAK SINGH.webp";
 import coAkash from "../assets/LAF/COORDINATORS/Ar. Akash Hemnani.webp";
-import coRajarshi from "../assets/LAF/COORDINATORS/Ar. Rajarshi.webp";
+import coRajarshi from "../assets/LAF/COORDINATORS/Ar. Rajarshi.png";
 
 export const convenorLeadershipMembers = [
   {

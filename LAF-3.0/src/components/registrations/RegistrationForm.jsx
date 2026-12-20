@@ -69,7 +69,7 @@ const packages = [
   { value: "package_d", label: "Package D (23rd & 24th Jan 2027)" },
 ];
 
-const EARLY_BIRD_END = new Date("2026-12-24T23:59:59");
+const EARLY_BIRD_END = new Date("2026-12-26T23:59:59.999");
 const isEarlyBird = () => new Date() <= EARLY_BIRD_END;
 
 /* ==================== FIELD ==================== */
@@ -728,7 +728,7 @@ const RegistrationForm = () => {
                 />
               </Field>
 
-              {formData.membership_type != "students" && (
+              {/* {formData.membership_type != "students" && (
                 <Field label="COA Number">
                   <input
                     type="text"
@@ -739,7 +739,7 @@ const RegistrationForm = () => {
                     disabled={loading}
                   />
                 </Field>)
-              }
+              } */}
             </>
           )}
 

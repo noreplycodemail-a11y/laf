@@ -403,10 +403,10 @@ const GetInTouchSection = () => {
                         Task Marketing Solutions
                       </p>
                       <a
-                        href="tel:+918871184076"
+                        href="tel:+918874184076"
                         className="text-sm font-semibold text-[#0F172A] hover:text-[#D8232A] transition-colors"
                       >
-                        +91 88711 84076
+                        +91 88741 84076
                       </a>
                     </div>
                   </div>

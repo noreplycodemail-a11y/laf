@@ -115,7 +115,7 @@ const BankDetails = () => {
 
 const Registration = () => {
   // const isEarlyBird = false;
-  const isEarlyBird = new Date() <= new Date("2026-12-24T23:59:59");
+  const isEarlyBird = new Date() <= new Date("2026-12-26T23:59:59.999");
 
   return (
     <div className="min-h-screen bg-gray-50 py-8 px-4">

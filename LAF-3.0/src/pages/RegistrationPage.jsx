@@ -2404,8 +2404,8 @@ const RegistrationPage = () => {
                   <a href="tel:+918400112222" className="flex items-center gap-2.5 text-neutral-700 hover:text-[#D8232A] transition-colors font-medium pl-6.5">
                     <span>+91 84001 12222</span>
                   </a>
-                  <a href="tel:+918871184076" className="flex items-center gap-2.5 text-neutral-700 hover:text-[#D8232A] transition-colors font-medium pl-6.5">
-                    <span>+91 88711 84076</span>
+                  <a href="tel:+918874184076" className="flex items-center gap-2.5 text-neutral-700 hover:text-[#D8232A] transition-colors font-medium pl-6.5">
+                    <span>+91 88741 84076</span>
                   </a>
                 </div>
                 <a href="mailto:lucknowarchitecturefestival@gmail.com" className="flex items-center gap-2.5 text-neutral-700 hover:text-[#D8232A] transition-colors font-medium">
