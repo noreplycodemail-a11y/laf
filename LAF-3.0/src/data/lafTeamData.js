@@ -237,7 +237,7 @@ export const jointCoordinatorsData = [
   { id: "jc-19", name: "Ar. Nishant Upadhyay", role: "Joint Coordinator", image: jcNishant },
   { id: "jc-15", name: "Ar. Ashutosh Gupta", role: "Joint Coordinator", image: jcAshutoshG },
   { id: "jc-18", name: "Ar. Yati K. Mishra", role: "Joint Coordinator", image: jcYati },
-  { id: "jc-19", name: "Ravi verma", role: "Joint Coordinator", image: ravi },
+  { id: "jc-19", name: "Ar. Ravi verma", role: "Joint Coordinator", image: ravi },
   { id: "sv-20", name: "Ar. Alok Maurya", role: "Joint Coordinator", image: coAlok },
 ];
 
