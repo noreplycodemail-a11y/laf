@@ -110,6 +110,7 @@ const Navbar = () => {
     },
     { name: 'Agenda', href: '/agenda' },
     { name: 'Highlights', href: '/highlights' },
+    { name: 'Competition', href: '/competition' },
     { name: 'Participate', href: '/participate' },
     { name: 'Gallery', href: '/gallery' },
     { name: 'Contact Us', href: '/contact' }

@@ -18,6 +18,7 @@ const CorporateCommitteeTeamPage = lazy(() => import('../pages/team/CorporateCom
 const SupportingOrganizationsPage = lazy(() => import('../pages/team/SupportingOrganizationsPage'));
 const ParticipatePage = lazy(() => import('../pages/ParticipatePage'));
 const HighlightPage = lazy(() => import('../pages/HighlightPage'));
+const CompetitionPage = lazy(() => import('../pages/CompetitionPage'));
 const GalleryPage = lazy(() => import('../pages/GalleryPage'));
 const LocationPage = lazy(() => import('../pages/LocationPage'));
 const PrePublicityPage = lazy(() => import('../pages/PrePublicityPage'));
@@ -50,6 +51,7 @@ const AppRoutes = () => {
         <Route path="/" element={<Home />} />
         <Route path="/about" element={<About/>} />
         <Route path="/highlights" element={<HighlightPage />} />
+        <Route path="/competition" element={<CompetitionPage />} />
         <Route path="/agenda" element={<AgendaPage />} />
         <Route path="/gallery" element={<GalleryPage />} />
         <Route path="/contact" element={<LocationPage />} />

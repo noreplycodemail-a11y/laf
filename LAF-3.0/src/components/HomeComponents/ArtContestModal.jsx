@@ -16,14 +16,25 @@ const registrations = [
   },
 ];
 
-const ArtContestModal = () => {
-  const [isOpen, setIsOpen] = useState(false);
+const ArtContestModal = ({ open, onClose }) => {
+  const isControlled = typeof open === 'boolean';
+  const [internalOpen, setInternalOpen] = useState(false);
+  const isOpen = isControlled ? open : internalOpen;
   const closeButtonRef = useRef(null);
 
+  const handleClose = () => {
+    if (isControlled) {
+      onClose?.();
+    } else {
+      setInternalOpen(false);
+    }
+  };
+
   useEffect(() => {
-    const timer = window.setTimeout(() => setIsOpen(true), 1000);
+    if (isControlled) return undefined;
+    const timer = window.setTimeout(() => setInternalOpen(true), 1000);
     return () => window.clearTimeout(timer);
-  }, []);
+  }, [isControlled]);
 
   useEffect(() => {
     if (!isOpen) return undefined;
@@ -37,7 +48,7 @@ const ArtContestModal = () => {
 
     const handleKeyDown = (event) => {
       if (event.key === 'Escape') {
-        setIsOpen(false);
+        handleClose();
         return;
       }
 
@@ -75,7 +86,7 @@ const ArtContestModal = () => {
     <div
       className="art-contest-backdrop fixed inset-0 z-[9999] flex items-center justify-center bg-black/70 p-3 backdrop-blur-sm"
       onClick={(event) => {
-        if (event.target === event.currentTarget) setIsOpen(false);
+        if (event.target === event.currentTarget) handleClose();
       }}
     >
       <section
@@ -90,7 +101,7 @@ const ArtContestModal = () => {
           <button
             ref={closeButtonRef}
             type="button"
-            onClick={() => setIsOpen(false)}
+            onClick={handleClose}
             aria-label="Close Art Contest popup"
             className="inline-flex size-8 items-center justify-center rounded-full border border-black/10 bg-black/60 text-white shadow-md transition-colors hover:bg-[#D8232A] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#D8232A]"
           >
