@@ -79,7 +79,7 @@ const RegistrationModal = () => {
         role="dialog"
         aria-modal="true"
         aria-label="LAF 3.0 Registration"
-        className="art-contest-dialog flex max-h-[92dvh] w-full max-w-[550px] flex-col overflow-hidden rounded-xl border border-[#D4AF37]/40 bg-white shadow-2xl"
+        className="art-contest-dialog flex max-h-[90dvh] w-fit max-w-[min(460px,calc(100vw-1.5rem))] flex-col overflow-hidden rounded-xl border border-[#D4AF37]/40 bg-white shadow-2xl"
       >
         <div className="h-1 w-full shrink-0 bg-[#D8232A]" />
 
@@ -99,30 +99,21 @@ const RegistrationModal = () => {
           <img
             src={registerPoster}
             alt="Lucknow Architecture Festival 3.0 Registration Poster"
-            className="h-auto max-h-[calc(92dvh-132px)] w-auto max-w-full object-contain max-[639px]:max-h-[calc(92dvh-190px)]"
+            className="block h-auto max-h-[calc(90dvh-108px)] w-auto max-w-full object-contain"
           />
         </div>
 
-        <div className="grid shrink-0 grid-cols-1 gap-2.5 bg-black p-3 sm:grid-cols-2">
+        <div className="grid w-full shrink-0 grid-cols-2 gap-2 bg-black p-2.5">
           <button
             type="button"
             onClick={handleRegisterClick}
-            className="group flex h-full w-full items-center justify-between gap-2.5 rounded-lg bg-[#D8232A] px-3.5 py-2.5 text-left text-white transition-all hover:bg-[#BF1E24] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white cursor-pointer"
+            className="group flex h-11 w-full items-center justify-center gap-1.5 rounded-lg bg-[#D8232A] px-2.5 text-[11px] font-extrabold uppercase tracking-wide text-white transition-all hover:bg-[#BF1E24] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white cursor-pointer sm:text-xs"
           >
-            <span className="flex items-center gap-2.5">
-              <FileText aria-hidden="true" className="h-4 w-4 shrink-0" />
-              <span>
-                <span className="block text-xs font-extrabold uppercase tracking-wide">
-                  Register Now
-                </span>
-                <span className="block text-[10px] text-white/85">
-                  Fill the registration form
-                </span>
-              </span>
-            </span>
+            <FileText aria-hidden="true" className="h-3.5 w-3.5 shrink-0" />
+            <span>Register Now</span>
             <ArrowRight
               aria-hidden="true"
-              className="h-4 w-4 shrink-0 transition-transform group-hover:translate-x-0.5"
+              className="h-3.5 w-3.5 shrink-0 transition-transform group-hover:translate-x-0.5"
             />
           </button>
 
@@ -130,11 +121,11 @@ const RegistrationModal = () => {
             href={brochurePdf}
             target="_blank"
             rel="noopener noreferrer"
-            className="group flex h-full w-full items-center justify-center gap-2 rounded-lg border border-[#D4AF37]/60 bg-[#FAF8F5] px-3.5 py-2.5 text-xs font-extrabold uppercase tracking-wide text-[#171717] transition-all hover:bg-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#D4AF37]"
+            className="group flex h-11 w-full items-center justify-center gap-1.5 rounded-lg border border-[#D4AF37]/60 bg-[#FAF8F5] px-2.5 text-[11px] font-extrabold uppercase tracking-wide text-[#171717] transition-all hover:bg-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#D4AF37] sm:text-xs"
           >
             <Download
               aria-hidden="true"
-              className="h-4 w-4 shrink-0 text-[#B77A27]"
+              className="h-3.5 w-3.5 shrink-0 text-[#B77A27]"
             />
             <span>Download Brochure</span>
           </a>

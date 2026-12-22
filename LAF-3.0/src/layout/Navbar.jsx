@@ -7,7 +7,9 @@ import {
   Menu,
   X,
   Home,
-  Sparkles
+  Sparkles,
+  Info,
+  UserRound,
 } from 'lucide-react';
 
 import laaLogo from '../assets/images/download.webp';
@@ -93,9 +95,27 @@ const Navbar = () => {
     setIsMobileMenuOpen(false);
   };
 
+  const ABOUT_NAV_ITEMS = [
+  {
+    name: 'About LAF',
+    href: '/about',
+    icon: Info,
+  },
+  {
+    name: "President's Message",
+    href: '/about/presidents-message',
+    icon: UserRound,
+  },
+];
+
   const navLinks = [
     { name: 'Home', href: '/', isHome: true },
-    { name: 'About', href: '/about' },
+    {
+      name: 'About',
+      dropdownKey: 'about',
+      activePrefix: '/about',
+      dropdown: ABOUT_NAV_ITEMS
+    },
     {
       name: 'LAA Committee',
       dropdownKey: 'committee',
@@ -336,11 +356,12 @@ const Navbar = () => {
                                   <div className="absolute top-0 left-1/2 -translate-x-1/2 w-3/4 h-[1px] bg-gradient-to-r from-transparent via-[#D8232A]/70 to-transparent pointer-events-none" />
                                   <div role="menu" className="space-y-0.5">
                                     {item.dropdown.map((subItem) => {
-                                      const IconComponent = subItem.icon;
+                                      const IconComponent = subItem.icon || Info;
                                       return (
                                         <NavLink
                                           key={subItem.href}
                                           to={subItem.href}
+                                          end
                                           role="menuitem"
                                           onClick={() => setOpenDesktopDropdown(null)}
                                           className={({ isActive }) =>
@@ -483,11 +504,12 @@ const Navbar = () => {
                                 >
                                   <div className="pl-3 mt-1 space-y-1.5 border-l border-white/20 ml-1 pb-2">
                                     {item.dropdown.map((sub) => {
-                                      const SubIcon = sub.icon;
+                                      const SubIcon = sub.icon || Info;
                                       return (
                                         <NavLink
                                           key={sub.href}
                                           to={sub.href}
+                                          end
                                           onClick={() => { setIsMobileMenuOpen(false); setOpenMobileDropdown(null); }}
                                           className={({ isActive }) =>
                                             `flex items-center gap-2 py-1 text-xs transition-colors ${

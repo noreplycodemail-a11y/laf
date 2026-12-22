@@ -8,6 +8,7 @@ import Registration from '../pages/Registration';
 
 // Route-level Code Splitting for secondary pages
 const About = lazy(() => import('../pages/About'));
+const PresidentsMessagePage = lazy(() => import('../pages/PresidentsMessagePage'));
 const TeamPage = lazy(() => import('../pages/TeamPage'));
 const ConvenorsPage = lazy(() => import('../pages/team/ConvenorsPage'));
 const CuratorsPage = lazy(() => import('../pages/team/CuratorsPage'));
@@ -50,6 +51,7 @@ const AppRoutes = () => {
       <Routes>
         <Route path="/" element={<Home />} />
         <Route path="/about" element={<About/>} />
+        <Route path="/about/presidents-message" element={<PresidentsMessagePage />} />
         <Route path="/highlights" element={<HighlightPage />} />
         <Route path="/competition" element={<CompetitionPage />} />
         <Route path="/agenda" element={<AgendaPage />} />

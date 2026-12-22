@@ -208,9 +208,11 @@ export function CorporateCommitteePage({ isEmbedded = true }) {
 function CommitteeArchSection({ title, members, className = "mb-14 sm:mb-16" }) {
   return (
     <div className={className}>
-      <h2 className="font-sans font-bold text-2xl sm:text-3xl md:text-4xl text-[#1E3A8A] text-center mb-8 sm:mb-10 tracking-tight uppercase">
-        {title}
-      </h2>
+      {title && (
+        <h2 className="font-sans font-bold text-2xl sm:text-3xl md:text-4xl text-[#1E3A8A] text-center mb-8 sm:mb-10 tracking-tight uppercase">
+          {title}
+        </h2>
+      )}
 
       <div className="flex flex-wrap items-start justify-center gap-3 sm:gap-3.5 md:gap-4 max-w-7xl mx-auto">
         {members.map((member, index) => (
@@ -249,20 +251,20 @@ function CommitteeArchSection({ title, members, className = "mb-14 sm:mb-16" }) 
   );
 }
 
-export function OfficeBearersSection({ className = "mb-14 sm:mb-16" }) {
+export function OfficeBearersSection({ className = "mb-14 sm:mb-16", heading }) {
   return (
     <CommitteeArchSection
-      title="Office Bearers"
+      title={heading}
       members={officeBearersMembers}
       className={className}
     />
   );
 }
 
-export function FormerExecutiveBearersSection({ className = "mb-14 sm:mb-16" }) {
+export function FormerExecutiveBearersSection({ className = "mb-14 sm:mb-16", heading }) {
   return (
     <CommitteeArchSection
-      title="Former Executive Bearers"
+      title={heading}
       members={formerExecutiveBearersMembers}
       className={className}
     />

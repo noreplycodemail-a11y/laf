@@ -593,34 +593,50 @@ const RegistrationForm = () => {
               <option value="non_laa_members">Non-LAA Members</option>
               <option value="students">Students</option>
             </select>
+
+            {formData.membership_type === "students" && (
+              <div className="flex items-start gap-2 mt-1 px-2.5 py-2
+                  bg-orange-50 border border-orange-200 rounded-md">
+                <AlertCircle
+                  size={14}
+                  className="text-[#a92200] shrink-0 mt-0.5"
+                />
+                <p className="text-[11px] text-[#a92200] leading-relaxed">
+                  <span className="font-bold">Note:</span>{" "}
+                  Only for undergraduate students of architecture.
+                </p>
+              </div>
+            )}
+
           </Field>
+      
 
-          {formData.membership_type && (
-            <>
+        {formData.membership_type && (
+          <>
 
-              {formData.membership_type === "laa_members" && (
-                <>
-                  <Field label="Proposer LAA Member Name" required>
-                    <input
-                      type="text"
-                      value={formData.proposer_laa_name}
-                      onChange={(e) => set("proposer_laa_name", e.target.value)}
-                      className={inputCls}
-                      placeholder="Enter proposer LAA member name"
-                      disabled={loading}
-                    />
-                  </Field>
-                  <Field label="LAA Membership No" required>
-                    <input
-                      type="text"
-                      value={formData.laa_membership_no}
-                      onChange={(e) => set("laa_membership_no", e.target.value)}
-                      className={inputCls}
-                      placeholder="Enter LAA Membership No"
-                      disabled={loading}
-                    />
-                  </Field>
-                  {/* <Field label="COA Certificate">
+            {formData.membership_type === "laa_members" && (
+              <>
+                <Field label="Proposer LAA Member Name" required>
+                  <input
+                    type="text"
+                    value={formData.proposer_laa_name}
+                    onChange={(e) => set("proposer_laa_name", e.target.value)}
+                    className={inputCls}
+                    placeholder="Enter proposer LAA member name"
+                    disabled={loading}
+                  />
+                </Field>
+                <Field label="LAA Membership No" required>
+                  <input
+                    type="text"
+                    value={formData.laa_membership_no}
+                    onChange={(e) => set("laa_membership_no", e.target.value)}
+                    className={inputCls}
+                    placeholder="Enter LAA Membership No"
+                    disabled={loading}
+                  />
+                </Field>
+                {/* <Field label="COA Certificate">
                 <FileInput
                   label="COA Certificate"
                   file={formData.coa_certificate}
@@ -629,106 +645,106 @@ const RegistrationForm = () => {
                   disabled={loading}
                 />
               </Field> */}
+              </>
+            )}
+
+            {formData.membership_type === "non_laa_members" && (
+              <Field label="Non-LAA Type" required>
+                <select
+                  value={formData.non_laa_sub_type}
+                  onChange={(e) => {
+                    const subType = e.target.value;
+                    setFormData((prev) => ({
+                      ...prev,
+                      non_laa_sub_type: subType,
+                      ...(subType === "supporting_organisation"
+                        ? {}
+                        : {
+                          supporting_organisation_name: "",
+                          supporting_organisation_president_name: "",
+                          supporting_organisation_contact_number: "",
+                        }),
+                    }));
+                    setBanner(null);
+                    setPendingPayment(null);
+                  }}
+                  className={inputCls}
+                  disabled={loading}
+                >
+                  <option value="">Select Sub-Category</option>
+                  <option value="supporting_organisation">
+                    Supporting Organisation
+                  </option>
+                  <option value="other_architects">Other Architects</option>
+                </select>
+              </Field>
+            )}
+
+            {formData.membership_type === "non_laa_members" &&
+              formData.non_laa_sub_type === "supporting_organisation" && (
+                <>
+                  <Field label="Name of Supporting Organization" required>
+                    <input
+                      type="text"
+                      value={formData.supporting_organisation_name}
+                      onChange={(e) =>
+                        set("supporting_organisation_name", e.target.value)
+                      }
+                      className={inputCls}
+                      placeholder="Enter supporting organization name"
+                      disabled={loading}
+                    />
+                  </Field>
+                  <Field label="Name of President/Gen. Secretary" required>
+                    <input
+                      type="text"
+                      value={formData.supporting_organisation_president_name}
+                      onChange={(e) =>
+                        set(
+                          "supporting_organisation_president_name",
+                          e.target.value
+                        )
+                      }
+                      className={inputCls}
+                      placeholder="Enter President/Gen. Secretary name"
+                      disabled={loading}
+                    />
+                  </Field>
+                  <Field label="President/Gen. Secretary Contact No." required>
+                    <input
+                      type="tel"
+                      inputMode="numeric"
+                      maxLength={10}
+                      value={formData.supporting_organisation_contact_number}
+                      onChange={(e) => {
+                        const digitsOnly = e.target.value
+                          .replace(/\D/g, "")
+                          .slice(0, 10);
+                        set(
+                          "supporting_organisation_contact_number",
+                          digitsOnly
+                        );
+                      }}
+                      className={inputCls}
+                      placeholder="Enter 10-digit mobile number"
+                      disabled={loading}
+                    />
+                  </Field>
                 </>
               )}
 
-              {formData.membership_type === "non_laa_members" && (
-                <Field label="Non-LAA Type" required>
-                  <select
-                    value={formData.non_laa_sub_type}
-                    onChange={(e) => {
-                      const subType = e.target.value;
-                      setFormData((prev) => ({
-                        ...prev,
-                        non_laa_sub_type: subType,
-                        ...(subType === "supporting_organisation"
-                          ? {}
-                          : {
-                            supporting_organisation_name: "",
-                            supporting_organisation_president_name: "",
-                            supporting_organisation_contact_number: "",
-                          }),
-                      }));
-                      setBanner(null);
-                      setPendingPayment(null);
-                    }}
-                    className={inputCls}
-                    disabled={loading}
-                  >
-                    <option value="">Select Sub-Category</option>
-                    <option value="supporting_organisation">
-                      Supporting Organisation
-                    </option>
-                    <option value="other_architects">Other Architects</option>
-                  </select>
-                </Field>
-              )}
+            <Field label={`${formData.membership_type === "students" ? "College Name & Address" : "Firm Name & Address"}`}>
+              <textarea
+                value={formData.firm_name_and_address}
+                onChange={(e) => set("firm_name_and_address", e.target.value)}
+                className={inputCls}
+                rows={2}
+                placeholder="Enter firm name and office address (optional)"
+                disabled={loading}
+              />
+            </Field>
 
-              {formData.membership_type === "non_laa_members" &&
-                formData.non_laa_sub_type === "supporting_organisation" && (
-                  <>
-                    <Field label="Name of Supporting Organization" required>
-                      <input
-                        type="text"
-                        value={formData.supporting_organisation_name}
-                        onChange={(e) =>
-                          set("supporting_organisation_name", e.target.value)
-                        }
-                        className={inputCls}
-                        placeholder="Enter supporting organization name"
-                        disabled={loading}
-                      />
-                    </Field>
-                    <Field label="Name of President/Gen. Secretary" required>
-                      <input
-                        type="text"
-                        value={formData.supporting_organisation_president_name}
-                        onChange={(e) =>
-                          set(
-                            "supporting_organisation_president_name",
-                            e.target.value
-                          )
-                        }
-                        className={inputCls}
-                        placeholder="Enter President/Gen. Secretary name"
-                        disabled={loading}
-                      />
-                    </Field>
-                    <Field label="President/Gen. Secretary Contact No." required>
-                      <input
-                        type="tel"
-                        inputMode="numeric"
-                        maxLength={10}
-                        value={formData.supporting_organisation_contact_number}
-                        onChange={(e) => {
-                          const digitsOnly = e.target.value
-                            .replace(/\D/g, "")
-                            .slice(0, 10);
-                          set(
-                            "supporting_organisation_contact_number",
-                            digitsOnly
-                          );
-                        }}
-                        className={inputCls}
-                        placeholder="Enter 10-digit mobile number"
-                        disabled={loading}
-                      />
-                    </Field>
-                  </>
-                )}
-
-              <Field label={`${formData.membership_type === "students" ? "College Name & Address" : "Firm Name & Address"}`}>
-                <textarea
-                  value={formData.firm_name_and_address}
-                  onChange={(e) => set("firm_name_and_address", e.target.value)}
-                  className={inputCls}
-                  rows={2}
-                  placeholder="Enter firm name and office address (optional)"
-                  disabled={loading}
-                />
-              </Field>
-
-              {/* {formData.membership_type != "students" && (
+            {/* {formData.membership_type != "students" && (
                 <Field label="COA Number">
                   <input
                     type="text"
@@ -740,190 +756,190 @@ const RegistrationForm = () => {
                   />
                 </Field>)
               } */}
-            </>
-          )}
+          </>
+        )}
 
-          {formData.membership_type !== "students" && (
-            <Field label="Registration Type" required>
+        {formData.membership_type !== "students" && (
+          <Field label="Registration Type" required>
+            <select
+              value={formData.registration_type}
+              onChange={(e) => {
+                set("registration_type", e.target.value);
+                set("stay_category", []);
+                set("package", "");
+              }}
+              className={inputCls}
+              disabled={loading || !formData.membership_type}
+            >
+              <option value="">Select Registration Type</option>
+              <option value="registration">Registration Only</option>
+              <option value="registration_plus_stay">
+                Registration + Stay
+              </option>
+            </select>
+          </Field>
+        )}
+
+        {formData.registration_type === "registration_plus_stay" && (
+          <>
+            <Field label="Package" required>
               <select
-                value={formData.registration_type}
-                onChange={(e) => {
-                  set("registration_type", e.target.value);
-                  set("stay_category", []);
-                  set("package", "");
-                }}
+                value={formData.package}
+                onChange={(e) => set("package", e.target.value)}
                 className={inputCls}
-                disabled={loading || !formData.membership_type}
+                disabled={loading}
               >
-                <option value="">Select Registration Type</option>
-                <option value="registration">Registration Only</option>
-                <option value="registration_plus_stay">
-                  Registration + Stay
-                </option>
+                <option value="">Select Package</option>
+                {packages.map((item) => (
+                  <option key={item.value} value={item.value}>
+                    {item.label}
+                  </option>
+                ))}
               </select>
             </Field>
-          )}
-
-          {formData.registration_type === "registration_plus_stay" && (
-            <>
-              <Field label="Package" required>
-                <select
-                  value={formData.package}
-                  onChange={(e) => set("package", e.target.value)}
-                  className={inputCls}
-                  disabled={loading}
-                >
-                  <option value="">Select Package</option>
-                  {packages.map((item) => (
-                    <option key={item.value} value={item.value}>
-                      {item.label}
-                    </option>
-                  ))}
-                </select>
-              </Field>
-              <Field label="Package for Outstation Architects" required>
-                <div
-                  className={`space-y-2 rounded-md border border-gray-300 p-3 ${!formData.package ? "opacity-60" : ""
-                    }`}
-                >
-                  {!formData.package && (
-                    <p className="text-xs text-gray-500">
-                      Select a package first.
-                    </p>
-                  )}
-                  {stayCategories.map((item) => (
-                    <label
-                      key={item.value}
-                      className="flex items-start gap-2 text-sm text-gray-700"
-                    >
-                      <input
-                        type="checkbox"
-                        checked={formData.stay_category.includes(item.value)}
-                        onChange={(e) => {
-                          const selectedCategories = e.target.checked
-                            ? [...formData.stay_category, item.value]
-                            : formData.stay_category.filter(
-                              (category) => category !== item.value
-                            );
-                          set("stay_category", selectedCategories);
-                        }}
-                        className="mt-0.5 accent-[#a92200]"
-                        disabled={loading || !formData.package}
-                      />
-                      <span>{item.label}</span>
-                    </label>
-                  ))}
-                </div>
-              </Field>
-            </>
-          )}
-
-          {isPriceComputed && (
-            <Field label="Amount">
+            <Field label="Package for Outstation Architects" required>
               <div
-                className={`px-3 py-2 rounded-md font-bold text-lg ${isFree
-                  ? "bg-green-50 text-green-700 border border-green-200"
-                  : "bg-blue-50 text-blue-700 border border-blue-200"
+                className={`space-y-2 rounded-md border border-gray-300 p-3 ${!formData.package ? "opacity-60" : ""
                   }`}
               >
-                {isFree ? (
-                  "FREE (Early Bird Offer)"
-                ) : (
-                  <div className="space-y-1">
-                    {formData.registration_type === "registration_plus_stay" &&
-                      stayBreakdown.map((item) => (
-                        <div
-                          key={item.category}
-                          className="flex justify-between gap-3 text-xs font-normal"
-                        >
-                          <span>{item.label}</span>
-                          <span>₹ {item.price.toLocaleString("en-IN")}</span>
-                        </div>
-                      ))}
-                    {formData.registration_type === "registration_plus_stay" &&
-                      formData.membership_type === "non_laa_members" && (
-                        <div className="flex justify-between gap-3 text-xs font-normal">
-                          <span>Non-LAA registration fee (once)</span>
-                          <span>
-                            ₹ {registrationFee.toLocaleString("en-IN")}
-                          </span>
-                        </div>
-                      )}
-                    {formData.registration_type === "registration" && (
-                      <div className="flex justify-between gap-3 text-xs font-normal">
-                        <span>Registration fee</span>
-                        <span>₹ {basePrice.toLocaleString("en-IN")}</span>
-                      </div>
-                    )}
-                    <div className="flex justify-between gap-3 border-t border-blue-200 pt-1 text-xs font-normal">
-                      <span>Subtotal</span>
-                      <span>₹ {basePrice.toLocaleString("en-IN")}</span>
-                    </div>
-                    <div className="flex justify-between gap-3 text-xs font-normal">
-                      <span>GST (18%)</span>
-                      <span>₹ {gstAmount.toLocaleString("en-IN")}</span>
-                    </div>
-                    <div className="flex justify-between gap-3 border-t border-blue-200 pt-1">
-                      <span>Total including GST</span>
-                      <span>₹ {price.toLocaleString("en-IN")}</span>
-                    </div>
-                  </div>
+                {!formData.package && (
+                  <p className="text-xs text-gray-500">
+                    Select a package first.
+                  </p>
                 )}
+                {stayCategories.map((item) => (
+                  <label
+                    key={item.value}
+                    className="flex items-start gap-2 text-sm text-gray-700"
+                  >
+                    <input
+                      type="checkbox"
+                      checked={formData.stay_category.includes(item.value)}
+                      onChange={(e) => {
+                        const selectedCategories = e.target.checked
+                          ? [...formData.stay_category, item.value]
+                          : formData.stay_category.filter(
+                            (category) => category !== item.value
+                          );
+                        set("stay_category", selectedCategories);
+                      }}
+                      className="mt-0.5 accent-[#a92200]"
+                      disabled={loading || !formData.package}
+                    />
+                    <span>{item.label}</span>
+                  </label>
+                ))}
               </div>
             </Field>
-          )}
+          </>
+        )}
 
-          <div className="flex items-start gap-2 pt-2">
-            <input
-              type="checkbox"
-              id="declaration"
-              checked={formData.declaration}
-              onChange={(e) => set("declaration", e.target.checked)}
-              className="mt-0.5 w-4 h-4 accent-[#a92200] cursor-pointer"
-              disabled={loading}
-            />
-            <label
-              htmlFor="declaration"
-              className="text-xs text-gray-700 cursor-pointer"
+        {isPriceComputed && (
+          <Field label="Amount">
+            <div
+              className={`px-3 py-2 rounded-md font-bold text-lg ${isFree
+                ? "bg-green-50 text-green-700 border border-green-200"
+                : "bg-blue-50 text-blue-700 border border-blue-200"
+                }`}
             >
-              I declare that the contents are true and correct to the best of
-              my knowledge. <span className="text-red-500">*</span>
-            </label>
-          </div>
-
-          <div className="pt-3">
-            <button
-              type="button"
-              disabled={!!validationError || loading}
-              onClick={handleSubmit}
-              className="w-full py-2.5 bg-[#a92200] hover:bg-[#8a1c00] text-white font-bold rounded-md disabled:opacity-40 disabled:cursor-not-allowed transition-colors flex items-center justify-center gap-2"
-            >
-              {loading ? (
-                <>
-                  <Loader2 size={16} className="animate-spin" />
-                  Processing...
-                </>
-              ) : pendingPayment ? (
-                <>Retry Payment</>
-              ) : isFree ? (
-                <>
-                  <CheckCircle2 size={16} /> Register Now
-                </>
-              ) : isPriceComputed ? (
-                <>Proceed to Payment — ₹ {price.toLocaleString("en-IN")}</>
+              {isFree ? (
+                "FREE (Early Bird Offer)"
               ) : (
-                <>Proceed</>
+                <div className="space-y-1">
+                  {formData.registration_type === "registration_plus_stay" &&
+                    stayBreakdown.map((item) => (
+                      <div
+                        key={item.category}
+                        className="flex justify-between gap-3 text-xs font-normal"
+                      >
+                        <span>{item.label}</span>
+                        <span>₹ {item.price.toLocaleString("en-IN")}</span>
+                      </div>
+                    ))}
+                  {formData.registration_type === "registration_plus_stay" &&
+                    formData.membership_type === "non_laa_members" && (
+                      <div className="flex justify-between gap-3 text-xs font-normal">
+                        <span>Non-LAA registration fee (once)</span>
+                        <span>
+                          ₹ {registrationFee.toLocaleString("en-IN")}
+                        </span>
+                      </div>
+                    )}
+                  {formData.registration_type === "registration" && (
+                    <div className="flex justify-between gap-3 text-xs font-normal">
+                      <span>Registration fee</span>
+                      <span>₹ {basePrice.toLocaleString("en-IN")}</span>
+                    </div>
+                  )}
+                  <div className="flex justify-between gap-3 border-t border-blue-200 pt-1 text-xs font-normal">
+                    <span>Subtotal</span>
+                    <span>₹ {basePrice.toLocaleString("en-IN")}</span>
+                  </div>
+                  <div className="flex justify-between gap-3 text-xs font-normal">
+                    <span>GST (18%)</span>
+                    <span>₹ {gstAmount.toLocaleString("en-IN")}</span>
+                  </div>
+                  <div className="flex justify-between gap-3 border-t border-blue-200 pt-1">
+                    <span>Total including GST</span>
+                    <span>₹ {price.toLocaleString("en-IN")}</span>
+                  </div>
+                </div>
               )}
-            </button>
-            {validationError && (
-              <p className="text-[11px] text-red-500 mt-1.5 text-center">
-                ⚠ {validationError}
-              </p>
+            </div>
+          </Field>
+        )}
+
+        <div className="flex items-start gap-2 pt-2">
+          <input
+            type="checkbox"
+            id="declaration"
+            checked={formData.declaration}
+            onChange={(e) => set("declaration", e.target.checked)}
+            className="mt-0.5 w-4 h-4 accent-[#a92200] cursor-pointer"
+            disabled={loading}
+          />
+          <label
+            htmlFor="declaration"
+            className="text-xs text-gray-700 cursor-pointer"
+          >
+            I declare that the contents are true and correct to the best of
+            my knowledge. <span className="text-red-500">*</span>
+          </label>
+        </div>
+
+        <div className="pt-3">
+          <button
+            type="button"
+            disabled={!!validationError || loading}
+            onClick={handleSubmit}
+            className="w-full py-2.5 bg-[#a92200] hover:bg-[#8a1c00] text-white font-bold rounded-md disabled:opacity-40 disabled:cursor-not-allowed transition-colors flex items-center justify-center gap-2"
+          >
+            {loading ? (
+              <>
+                <Loader2 size={16} className="animate-spin" />
+                Processing...
+              </>
+            ) : pendingPayment ? (
+              <>Retry Payment</>
+            ) : isFree ? (
+              <>
+                <CheckCircle2 size={16} /> Register Now
+              </>
+            ) : isPriceComputed ? (
+              <>Proceed to Payment — ₹ {price.toLocaleString("en-IN")}</>
+            ) : (
+              <>Proceed</>
             )}
-          </div>
+          </button>
+          {validationError && (
+            <p className="text-[11px] text-red-500 mt-1.5 text-center">
+              ⚠ {validationError}
+            </p>
+          )}
         </div>
       </div>
     </div>
+    </div >
   );
 };
 

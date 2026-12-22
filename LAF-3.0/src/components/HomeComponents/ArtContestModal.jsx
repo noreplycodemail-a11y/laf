@@ -94,44 +94,44 @@ const ArtContestModal = ({ open, onClose }) => {
         role="dialog"
         aria-modal="true"
         aria-label="Art Contest registrations"
-        className="art-contest-dialog flex max-h-[92dvh] w-full max-w-[550px] flex-col overflow-hidden rounded-xl border border-white/15 bg-white shadow-2xl"
+        className="art-contest-dialog flex max-h-[90dvh] w-fit min-w-[min(455px,calc(100vw-24px))] max-w-[calc(100vw-24px)] flex-col overflow-hidden rounded-xl border border-white/15 bg-white shadow-2xl"
       >
         <div className="h-1 w-full shrink-0 bg-[#D8232A]" />
-        <div className="flex h-9 shrink-0 items-center justify-end bg-white px-2">
+        <div className="flex h-8 shrink-0 items-center justify-end bg-white px-1.5">
           <button
             ref={closeButtonRef}
             type="button"
             onClick={handleClose}
             aria-label="Close Art Contest popup"
-            className="inline-flex size-8 items-center justify-center rounded-full border border-black/10 bg-black/60 text-white shadow-md transition-colors hover:bg-[#D8232A] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#D8232A]"
+            className="inline-flex size-7 items-center justify-center rounded-full border border-black/10 bg-black/60 text-white shadow-md transition-colors hover:bg-[#D8232A] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#D8232A]"
           >
-            <X aria-hidden="true" size={18} />
+            <X aria-hidden="true" size={16} />
           </button>
         </div>
-        <div className="flex min-h-0 flex-1 items-center justify-center overflow-hidden bg-white">
+        <div className="flex min-h-0 flex-1 items-center justify-center overflow-hidden bg-white px-2.5 sm:px-5">
           <img
             src="/images/ART_POSTER 2027 FINAL.webp"
             alt="Lucknow Architecture Festival 3.0 Art Contest poster"
-            className="h-auto max-h-[calc(92dvh-132px)] w-auto max-w-full object-contain max-[639px]:max-h-[calc(92dvh-190px)]"
+            className="block h-auto max-h-[calc(90dvh-110px)] w-auto max-w-full object-contain max-[639px]:max-h-[calc(90dvh-160px)]"
           />
         </div>
-        <footer className="grid shrink-0 grid-cols-1 gap-2 bg-[#111111] p-3 sm:grid-cols-2 sm:gap-2.5">
+        <footer className="grid shrink-0 grid-cols-1 gap-2.5 bg-[#111111] px-3 py-2.5 sm:grid-cols-2 sm:px-4">
           {registrations.map(({ title, classes, href }) => (
             <a
               key={title}
               href={href}
               target="_blank"
               rel="noopener noreferrer"
-              className="group flex min-h-14 items-center justify-between gap-2 rounded-lg bg-[#D8232A] px-3 py-2 text-left text-white transition-colors duration-200 hover:bg-[#bd1e25] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+              className="group flex min-h-[44px] items-center justify-between gap-2 rounded-lg bg-[#D8232A] px-3 py-1.5 text-left text-white transition-colors duration-200 hover:bg-[#bd1e25] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
             >
-              <span className="flex min-w-0 items-center gap-2">
-                <FileText aria-hidden="true" size={19} className="shrink-0" />
+              <span className="flex min-w-0 items-center gap-1.5">
+                <FileText aria-hidden="true" size={15} className="shrink-0" />
                 <span className="min-w-0">
-                  <span className="block text-[15px] font-semibold leading-tight">{title}</span>
-                  <span className="mt-0.5 block text-[13px] leading-tight text-white/85">{classes}</span>
+                  <span className="block text-xs font-semibold leading-tight">{title}</span>
+                  <span className="mt-0.5 block text-[11px] leading-tight text-white/85">{classes}</span>
                 </span>
               </span>
-              <ExternalLink aria-hidden="true" size={16} className="shrink-0 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+              <ExternalLink aria-hidden="true" size={14} className="shrink-0 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
             </a>
           ))}
         </footer>

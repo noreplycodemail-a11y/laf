@@ -1,10 +1,8 @@
 import { useEffect } from "react";
 import { Link } from "react-router-dom";
 import {
-  MapPin,
   Phone,
   Mail,
-  Calendar,
   ArrowLeft,
   ChevronRight,
   ArrowUpRight,
@@ -14,7 +12,7 @@ import {
 
 import taskLogo from "../assets/images/TASK LOGO BIG PNG.webp";
 import laaLogo from "../assets/images/download.webp";
-import lucknowImg from "../assets/images/image (14).webp";
+import VenueAccommodationSection from "../components/HomeComponents/VenueAccommodationSection";
 
 const contactCards = [
   {
@@ -41,8 +39,6 @@ const contactCards = [
     email: "lucknowarchitecturefestival@gmail.com",
   },
 ];
-
-const VENUE_MAPS_URL = "https://maps.app.goo.gl/UQLY4PHADL96UGU86";
 
 const LocationPage = () => {
   useEffect(() => {
@@ -185,82 +181,14 @@ const LocationPage = () => {
             ))}
           </div>
         </section>
+      </div>
 
-        {/* Event Venue Details */}
-        <section aria-label="Event Venue Details">
-          <div className="bg-white rounded-2xl border border-[#E7E2DA] p-5 sm:p-7 shadow-[0_3px_14px_rgba(20,20,22,0.03)]">
-            <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-center">
-              {/* Venue Image */}
-              <div className="lg:col-span-5">
-                <div className="relative h-56 sm:h-64 lg:h-72 rounded-xl overflow-hidden border border-[#E7E2DA] bg-[#FAF8F5]">
-                  <img
-                    src={lucknowImg}
-                    alt="Bharat Ratna Shri Atal Bihari Vajpayee Ekana International Stadium, Lucknow"
-                    className="w-full h-full object-cover"
-                  />
-                  <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent pointer-events-none" />
-                  <div className="absolute bottom-3 left-4 right-4 text-white">
-                    <span className="text-[10px] font-mono uppercase tracking-widest text-amber-300 font-bold block">
-                      Lucknow, Uttar Pradesh
-                    </span>
-                    <span className="font-serif text-base sm:text-lg font-semibold">
-                      Ekana International Stadium
-                    </span>
-                  </div>
-                </div>
-              </div>
+      {/* Venue & Accommodation Slider */}
+      <div className="relative z-10">
+        <VenueAccommodationSection />
+      </div>
 
-              {/* Venue Information */}
-              <div className="lg:col-span-7 space-y-5">
-                <div>
-                  <span className="inline-flex items-center gap-1.5 text-[11px] font-mono font-bold tracking-[0.22em] uppercase text-[#D8232A]">
-                    <MapPin className="w-3.5 h-3.5" />
-                    <span>Event Venue</span>
-                  </span>
-                  <h2 className="mt-1.5 font-serif text-2xl sm:text-3xl font-bold text-[#141416] leading-snug">
-                    Bharat Ratna Shri Atal Bihari Vajpayee, Ekana International Stadium.
-                  </h2>
-                </div>
-
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                  <div className="rounded-xl bg-[#FAF8F5] border border-[#E7E2DA] p-4">
-                    <div className="flex items-center gap-2 text-[10px] font-mono font-bold uppercase tracking-widest text-[#D8232A] mb-1.5">
-                      <MapPin className="w-3.5 h-3.5" />
-                      <span>Address</span>
-                    </div>
-                    <p className="text-sm text-neutral-700 leading-relaxed">
-                      Sector 7, Gomti Nagar, Amar Shaheed Path, Lucknow, Uttar Pradesh – 226010.
-                    </p>
-                  </div>
-
-                  <div className="rounded-xl bg-[#FAF8F5] border border-[#E7E2DA] p-4">
-                    <div className="flex items-center gap-2 text-[10px] font-mono font-bold uppercase tracking-widest text-[#D8232A] mb-1.5">
-                      <Calendar className="w-3.5 h-3.5" />
-                      <span>Event Dates</span>
-                    </div>
-                    <p className="text-base sm:text-lg font-bold text-[#141416] tracking-wide">
-                      22 | 23 | 24 January 2027
-                    </p>
-                  </div>
-                </div>
-
-                <div className="pt-1">
-                  <a
-                    href={VENUE_MAPS_URL}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-[#D8232A] hover:bg-[#BF1E24] text-white text-xs font-bold uppercase tracking-wider shadow-xs hover:shadow-md transition-all"
-                  >
-                    <MapPin className="w-3.5 h-3.5" />
-                    <span>Get Directions</span>
-                    <ArrowUpRight className="w-3.5 h-3.5" />
-                  </a>
-                </div>
-              </div>
-            </div>
-          </div>
-        </section>
-
+      <div className="relative z-10 max-w-[1400px] mx-auto px-5 sm:px-8 lg:px-12 pt-8 sm:pt-12 pb-8 sm:pb-12">
         {/* Registration CTA Banner */}
         {/* Registration & Get In Touch CTA */}
 <section className="pb-6">
