@@ -202,7 +202,7 @@ const Navbar = () => {
         }
       >
         <div
-          className={`w-full max-w-[1400px] mx-auto px-3 sm:px-8 xl:px-12 transition-all duration-300 ${
+          className={`w-full max-w-[1400px] mx-auto px-3 sm:px-6 lg:px-4 xl:px-12 transition-all duration-300 ${
             isScrolled ? 'pointer-events-auto' : ''
           }`}
         >
@@ -221,11 +221,11 @@ const Navbar = () => {
             {/* Top Minimal Brand Accent Line */}
             <div className={`h-[1.5px] w-full bg-gradient-to-r from-transparent via-[#D8232A] to-transparent opacity-90 ${isScrolled ? 'rounded-t-2xl' : ''}`} />
 
-            <div className={`transition-all duration-300 relative z-10 ${isScrolled ? 'px-3 sm:px-6 xl:px-8' : ''}`}>
+            <div className={`transition-all duration-300 relative z-10 ${isScrolled ? 'px-3 sm:px-6 lg:px-3 xl:px-8' : ''}`}>
               <div className="flex items-center justify-between transition-all duration-300 h-10 sm:h-11">
                 
                 {/* Mobile Brand */}
-                <div className="xl:hidden flex items-center gap-2">
+                <div className="lg:hidden flex items-center gap-2">
                   <span className="h-2 w-2 rounded-full bg-amber-300 animate-pulse" />
                   <Link to="/" className="text-[11px] uppercase tracking-widest text-white font-bold">
                     LAF 3.0 MENU
@@ -236,14 +236,14 @@ const Navbar = () => {
                 <button
                   type="button"
                   onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
-                  className="xl:hidden p-1.5 rounded-xl text-white bg-white/10 border border-white/20 hover:bg-white/20 focus:outline-none transition-all"
+                  className="lg:hidden p-1.5 rounded-xl text-white bg-white/10 border border-white/20 hover:bg-white/20 focus:outline-none transition-all"
                   aria-label="Toggle Navigation"
                 >
                   {isMobileMenuOpen ? <X className="w-4 h-4" /> : <Menu className="w-4 h-4" />}
                 </button>
 
                 {/* Desktop Navigation */}
-                <div className="hidden xl:flex items-center justify-center flex-1 min-w-0 gap-1 2xl:gap-2">
+                <div className="hidden lg:flex items-center justify-center flex-1 min-w-0 gap-0.5 xl:gap-1 2xl:gap-2">
                   {navLinks.map((item) => {
                     if (item.isHome) {
                       const isHomeActive = location.pathname === '/' && !location.hash;
@@ -260,7 +260,7 @@ const Navbar = () => {
                           >
                             <Home className="w-3.5 h-3.5 transition-transform duration-200 group-hover:scale-110" />
                           </NavLink>
-                          <div className="w-[1px] h-3.5 bg-white/20 mx-1" />
+                          <div className="w-[1px] h-3.5 bg-white/20 mx-0.5 xl:mx-1" />
                         </React.Fragment>
                       );
                     }
@@ -310,7 +310,7 @@ const Navbar = () => {
                             }}
                             aria-expanded={isDropdownOpen}
                             aria-haspopup="menu"
-                            className={`relative text-[11px] 2xl:text-[12px] font-bold uppercase tracking-[0.05em] whitespace-nowrap transition-all duration-200 px-2.5 2xl:px-3 py-1 rounded-full flex items-center gap-1 cursor-pointer ${
+                            className={`relative text-[10px] xl:text-[11px] 2xl:text-[12px] font-bold uppercase tracking-[0.02em] xl:tracking-[0.05em] whitespace-nowrap transition-all duration-200 px-1.5 xl:px-2.5 2xl:px-3 py-1 rounded-full flex items-center gap-0.5 xl:gap-1 cursor-pointer ${
                               isDropdownActive ? 'text-white bg-[#D8232A] shadow-xs' : 'text-white/85 hover:text-white hover:bg-white/10'
                             }`}
                           >
@@ -322,7 +322,7 @@ const Navbar = () => {
                             to={item.href}
                             onClick={() => setIsMobileMenuOpen(false)}
                             className={({ isActive }) =>
-                              `relative text-[11px] 2xl:text-[12px] font-bold uppercase tracking-[0.05em] whitespace-nowrap transition-all duration-200 px-2.5 2xl:px-3 py-1 rounded-full flex items-center gap-1 cursor-pointer ${
+                              `relative text-[10px] xl:text-[11px] 2xl:text-[12px] font-bold uppercase tracking-[0.02em] xl:tracking-[0.05em] whitespace-nowrap transition-all duration-200 px-1.5 xl:px-2.5 2xl:px-3 py-1 rounded-full flex items-center gap-1 cursor-pointer ${
                                 isActive ? 'text-white bg-[#D8232A] shadow-xs' : 'text-white/85 hover:text-white hover:bg-white/10'
                               }`
                             }
@@ -333,7 +333,7 @@ const Navbar = () => {
                           <a
                             href={item.href}
                             onClick={(e) => handleNavClick(e, item.href)}
-                            className={`relative text-[11px] 2xl:text-[12px] font-bold uppercase tracking-[0.05em] whitespace-nowrap transition-all duration-200 px-2.5 2xl:px-3 py-1 rounded-full flex items-center gap-1 cursor-pointer ${
+                            className={`relative text-[10px] xl:text-[11px] 2xl:text-[12px] font-bold uppercase tracking-[0.02em] xl:tracking-[0.05em] whitespace-nowrap transition-all duration-200 px-1.5 xl:px-2.5 2xl:px-3 py-1 rounded-full flex items-center gap-0.5 xl:gap-1 cursor-pointer ${
                               isHashActive ? 'text-white bg-[#D8232A] shadow-xs' : 'text-white/85 hover:text-white hover:bg-white/10'
                             }`}
                           >
@@ -392,11 +392,11 @@ const Navbar = () => {
                 </div>
 
                 {/* Registration Button (Desktop) */}
-                <div className="hidden xl:flex items-center pl-2 shrink-0">
-                  <div className="w-[1px] h-3.5 bg-white/20 mr-2.5" />
+                <div className="hidden lg:flex items-center pl-1 xl:pl-2 shrink-0">
+                  <div className="w-[1px] h-3.5 bg-white/20 mr-1.5 xl:mr-2.5" />
                   <Link
                     to="/register"
-                    className="group relative inline-flex items-center justify-center px-4 py-1 text-[11px] font-bold uppercase tracking-wider text-white bg-[#D8232A] hover:bg-[#b91c1c] rounded-full shadow-sm hover:shadow-md hover:scale-105 active:scale-95 transition-all duration-300 border border-red-400/40 overflow-hidden whitespace-nowrap shrink-0"
+                    className="group relative inline-flex items-center justify-center px-2.5 xl:px-4 py-1 text-[10px] xl:text-[11px] font-bold uppercase tracking-wider text-white bg-[#D8232A] hover:bg-[#b91c1c] rounded-full shadow-sm hover:shadow-md hover:scale-105 active:scale-95 transition-all duration-300 border border-red-400/40 overflow-hidden whitespace-nowrap shrink-0"
                   >
                     <span className="relative flex items-center gap-1.5">
                       <Sparkles className="w-3 h-3 fill-white text-white" />
@@ -415,7 +415,7 @@ const Navbar = () => {
                   animate={{ height: 'auto', opacity: 1 }}
                   exit={{ height: 0, opacity: 0 }}
                   transition={{ duration: 0.3 }}
-                  className="xl:hidden bg-[#18181B] border-t border-neutral-800 overflow-hidden rounded-b-2xl"
+                  className="lg:hidden bg-[#18181B] border-t border-neutral-800 overflow-hidden rounded-b-2xl"
                 >
                   <div className="px-4 pt-3 pb-5 space-y-2 max-h-[75vh] overflow-y-auto">
                     <div className="p-2.5 rounded-xl bg-white/10 border border-white/15 text-xs text-white/90 flex items-center justify-between mb-2">
