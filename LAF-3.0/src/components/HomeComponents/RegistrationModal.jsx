@@ -3,7 +3,7 @@ import { createPortal } from 'react-dom';
 import { useNavigate } from 'react-router-dom';
 import { ArrowRight, Download, FileText, X } from 'lucide-react';
 import './ArtContestModal.css';
-import registerPoster from '../../assets/images/Register-poster.webp';
+import registerPoster from '../../assets/images/regi.webp';
 import brochurePdf from '../../assets/lafpdf/lafbroucher.pdf';
 
 const RegistrationModal = () => {
