@@ -430,7 +430,7 @@ export const createRegistration = async (req, res) => {
       }
     }
     if (step1.membership_type === "laa_members") {
-      if (!step1.proposer_laa_name || !step1.laa_membership_no) {
+      if (!step1.laa_membership_no) {
         return res.status(400).json({
           success: false,
           message: "Proposer name & LAA membership no are required",

@@ -260,8 +260,8 @@ const RegistrationForm = () => {
         return "Enter a valid 10-digit Organisation Contact Number starting with 6, 7, 8, or 9";
     }
     if (formData.membership_type === "laa_members") {
-      if (!formData.proposer_laa_name.trim())
-        return "Proposer LAA Member Name is required";
+      // if (!formData.proposer_laa_name.trim())
+      //   return "Proposer LAA Member Name is required";
       if (!formData.laa_membership_no.trim())
         return "LAA Membership No is required";
     }
@@ -616,7 +616,7 @@ const RegistrationForm = () => {
 
             {formData.membership_type === "laa_members" && (
               <>
-                <Field label="Proposer LAA Member Name" required>
+                {/* <Field label="Proposer LAA Member Name" required>
                   <input
                     type="text"
                     value={formData.proposer_laa_name}
@@ -625,7 +625,7 @@ const RegistrationForm = () => {
                     placeholder="Enter proposer LAA member name"
                     disabled={loading}
                   />
-                </Field>
+                </Field> */}
                 <Field label="LAA Membership No" required>
                   <input
                     type="text"

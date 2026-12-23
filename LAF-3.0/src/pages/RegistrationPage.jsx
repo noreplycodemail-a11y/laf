@@ -1657,7 +1657,7 @@ const RegistrationPage = () => {
                             <input
                               type="text"
                               name="proposerName"
-                              required
+                              requiredz
                               placeholder="Endorsed by LAA Member *"
                               value={engData.proposerName}
                               onChange={handleEngInputChange}
