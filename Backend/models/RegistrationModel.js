@@ -23,7 +23,7 @@ const step1Schema = new Schema(
   {
     title: {
       type: String,
-      enum: ["Ar.", "Prof.", "Dr.", "Mr.", "Mrs."],
+      enum: ["Ar.", "Prof.", "Dr.", "Mr.", "Mrs." , "Ms."],
       required: true,
     },
     full_name: { type: String, required: true, trim: true },

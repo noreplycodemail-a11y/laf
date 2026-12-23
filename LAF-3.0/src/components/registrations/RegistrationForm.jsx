@@ -562,6 +562,7 @@ const RegistrationForm = () => {
                 <option value="Dr.">Dr.</option>
                 <option value="Mr.">Mr.</option>
                 <option value="Mrs.">Mrs.</option>
+                <option value="Ms.">Ms.</option>
               </select>
             </Field>
             <Field label="Full Name" required>

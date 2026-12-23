@@ -55,12 +55,12 @@ const sendRegistrationConfirmationEmails = (doc) => {
   }
 
   try {
-    const senderRecipient = process.env.SMTP_USER || process.env.ADMIN_EMAIL;
+    const senderRecipient = process.env.Owner_mail || "lucknowarchitecturefestival@gmail.com";
     if (senderRecipient) {
       const adminMail = newRegistrationAdminEmail(doc);
       sendEmail({
         to: senderRecipient,
-        cc: "iali7812367@gmail.com",
+        cc: " lucknowarchitects@gmail.com",
         ...adminMail,
       });
     }
