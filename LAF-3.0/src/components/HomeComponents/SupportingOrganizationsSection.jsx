@@ -16,7 +16,7 @@ import uppwdaaLogo from "../../assets/images/sublogo8.webp";
 import lafLogo from "../../assets/images/logo-transparent.webp";
 
 // Supporting Leadership Persons (from src/assets/LAF/SUPPORTING ORGANIZATIONS/)
-import iudiPerson from "../../assets/LAF/SUPPORTING ORGANIZATIONS/Ar. Rajat Kant Mittal.webp";
+import iudiPerson from "../../assets/LAF/SUPPORTING ORGANIZATIONS/Ar. Amit Singh.png";
 import ipaPerson from "../../assets/LAF/SUPPORTING ORGANIZATIONS/Ar. Devesh Mani Tripathi.webp";
 import iiaPerson from "../../assets/LAF/SUPPORTING ORGANIZATIONS/Ar. Sandeep Saraswat.webp";
 import iiidPerson from "../../assets/LAF/SUPPORTING ORGANIZATIONS/Ar. Aviral Agrawal.webp";
@@ -43,8 +43,8 @@ const row1Organizations = [
     title: "INSTITUTE OF URBAN DESIGNERS INDIA",
     logo: iudiLogo,
     personImg: iudiPerson,
-    person: "Ar. Rajatkant",
-    fullName: "Ar. Rajat Kant Mittal",
+    person: "Ar. Amit Singh",
+    fullName: "Ar. Amit Singh",
     role: "Chairperson",
   },
   

@@ -1,4 +1,3 @@
-import ArtContestModal from '../components/HomeComponents/ArtContestModal';
 import HeroSection from '../components/HomeComponents/HeroSection';
 import AboutSection from '../components/HomeComponents/AboutSection';
 import HighlightsSection from '../components/HomeComponents/HighlightsSection';
@@ -13,14 +12,16 @@ import AboutLAASection from '../components/HomeComponents/AboutLAASection';
 import LafInMediaSection from '../components/HomeComponents/LafInMediaSection';
 import BrandShowcase from '../components/HomeComponents/BrandShowcase';
 import LocationLayoutSection from '../components/HomeComponents/LocationLayoutSection';
+import VenueAccommodationSection from '../components/HomeComponents/VenueAccommodationSection';
 import GetInTouchSection from '../components/HomeComponents/GetInTouchSection';
 import LAFHistory from '../components/HomeComponents/LAFHistory';
 import CorporateCommitteePage from '../components/HomeComponents/CorporateCommitteePage';
+import RegistrationModal from '../components/HomeComponents/RegistrationModal';
 
 const Home = () => {
   return (
     <div className="w-full">
-      <ArtContestModal />
+      
       <HeroSection />
       <AboutSection />
       <LAFHistory />
@@ -37,9 +38,11 @@ const Home = () => {
       <LafInMediaSection />
       <BrandShowcase />
       <LocationLayoutSection />
+      <VenueAccommodationSection />
       <div id="get-in-touch" className="scroll-mt-28">
         <GetInTouchSection />
       </div>
+      <RegistrationModal />
     </div>
   );
 };

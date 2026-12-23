@@ -104,118 +104,83 @@ const AboutContent = () => {
         />
 
         <div className="relative z-10 max-w-[1400px] mx-auto px-5 sm:px-8 lg:px-12">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
+          <div className="grid grid-cols-1 lg:grid-cols-[52fr_48fr] gap-8 lg:gap-10 items-stretch">
             
-            {/* Left Content Area (Columns 1-7) */}
+            {/* Left Content Area */}
             <motion.div
               initial={{ opacity: 0, x: -25 }}
               whileInView={{ opacity: 1, x: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.7 }}
-              className="lg:col-span-7"
+              className="flex flex-col justify-between"
             >
-              {/* Header Badges matching Home Theme */}
-              <div className="inline-flex items-center gap-2 mb-6">
-                <span className="px-3.5 py-1 bg-[#D8232A] text-white font-mono text-xs sm:text-[13px] font-bold uppercase tracking-wider rounded-md shadow-xs">
-                  ABOUT
-                </span>
-                <span className="px-3.5 py-1 bg-[#171717] text-white font-serif text-xs sm:text-sm font-bold uppercase tracking-wider rounded-md shadow-xs">
-                  UTTAR PRADESH
-                </span>
-              </div>
+              <div>
+                {/* Header Badges matching Home Theme */}
+                <div className="inline-flex items-center gap-2 mb-5">
+                  <span className="px-3.5 py-1 bg-[#D8232A] text-white font-mono text-xs sm:text-[13px] font-bold uppercase tracking-wider rounded-md shadow-xs">
+                    ABOUT
+                  </span>
+                  <span className="px-3.5 py-1 bg-[#171717] text-white font-serif text-xs sm:text-sm font-bold uppercase tracking-wider rounded-md shadow-xs">
+                    UTTAR PRADESH
+                  </span>
+                </div>
 
-              {/* Editorial Title */}
-              <h2 className="font-serif text-3xl sm:text-4xl md:text-5xl font-bold tracking-tight text-[#171717] leading-[1.18] mb-6">
-                A Confluence of Heritage, Infrastructure &amp;{" "}
-                <span className="italic font-serif text-[#D8232A]">
-                  Economic Surge
-                </span>
-              </h2>
+                {/* Editorial Title */}
+                <h2 className="font-serif text-3xl sm:text-4xl lg:text-[42px] font-bold tracking-tight text-[#171717] leading-[1.15] mb-5">
+                  A Confluence of Heritage, Infrastructure &amp;{" "}
+                  <span className="italic font-serif text-[#D8232A]">
+                    Economic Surge
+                  </span>
+                </h2>
 
-              {/* Paragraphs */}
-              <div className="space-y-4 text-neutral-700 text-base sm:text-[17px] leading-[1.8] font-normal">
-                <p>
-                  The economic trend has consequently developed into a magnet for
-                  real estate. The state&apos;s lifestyle and amenities are improving
-                  because of these advancements. Being the state&apos;s capital,
-                  Lucknow has enormous potential. As a result of increases in per
-                  capita income, productivity, favourable market prices, and large
-                  credit flow in the city, demand for branded consumer goods and
-                  property has recently surged.
-                </p>
+                {/* Paragraphs */}
+                <div className="space-y-4 text-neutral-700 text-base sm:text-[16.5px] leading-[1.75] font-normal">
+                  <p>
+                    The economic trend has consequently developed into a magnet for
+                    real estate. The state&apos;s lifestyle and amenities are improving
+                    because of these advancements. Being the state&apos;s capital,
+                    Lucknow has enormous potential. As a result of increases in per
+                    capita income, productivity, favourable market prices, and large
+                    credit flow in the city, demand for branded consumer goods and
+                    property has recently surged.
+                  </p>
 
-                <p>
-                  Being a hub of heritage as well as a fast emerging economy, it
-                  attracts an influx of people from all surrounding cities,
-                  districts and villages. Lucknow offers a distinctive business
-                  philosophy that combines the city&apos;s rich cultural heritage with
-                  contemporary business methods.
-                </p>
-
-                <div className="p-4 sm:p-5 rounded-2xl bg-white border border-[#E7E2DA] shadow-sm">
-                  <p className="font-semibold text-neutral-900 leading-relaxed flex items-start gap-3">
-                    <span className="w-2.5 h-2.5 rounded-full bg-[#D8232A] mt-2 shrink-0 animate-pulse" />
-                    <span>
-                      With the highest density of young population, UP is the
-                      richest state when we talk about demographic resources.
-                    </span>
+                  <p>
+                    Being a hub of heritage as well as a fast emerging economy, it
+                    attracts an influx of people from all surrounding cities,
+                    districts and villages. Lucknow offers a distinctive business
+                    philosophy that combines the city&apos;s rich cultural heritage with
+                    contemporary business methods.
                   </p>
                 </div>
               </div>
 
-              {/* 3 Core Highlight Badges */}
-              <div className="grid grid-cols-1 sm:grid-cols-3 gap-3.5 mt-8">
-                <div className="p-3.5 rounded-xl bg-white border border-[#E7E2DA] shadow-xs text-left">
-                  <TrendingUp className="w-5 h-5 text-[#D8232A] mb-1.5" />
-                  <div className="text-xs font-bold text-neutral-900 uppercase tracking-wide">
-                    Fast-Emerging Economy
-                  </div>
-                  <div className="text-[11px] text-neutral-500 mt-0.5">
-                    Prime magnet for real estate &amp; capital
-                  </div>
-                </div>
-
-                <div className="p-3.5 rounded-xl bg-white border border-[#E7E2DA] shadow-xs text-left">
-                  <Users className="w-5 h-5 text-[#D8232A] mb-1.5" />
-                  <div className="text-xs font-bold text-neutral-900 uppercase tracking-wide">
-                    Demographic Wealth
-                  </div>
-                  <div className="text-[11px] text-neutral-500 mt-0.5">
-                    Highest density of vibrant youth in India
-                  </div>
-                </div>
-
-                <div className="p-3.5 rounded-xl bg-white border border-[#E7E2DA] shadow-xs text-left">
-                  <Landmark className="w-5 h-5 text-[#D8232A] mb-1.5" />
-                  <div className="text-xs font-bold text-neutral-900 uppercase tracking-wide">
-                    Cultural Capital
-                  </div>
-                  <div className="text-[11px] text-neutral-500 mt-0.5">
-                    Historic legacy meeting modern enterprise
-                  </div>
-                </div>
+              <div className="mt-5 px-4 py-3.5 rounded-xl bg-white border border-[#E7E2DA] shadow-xs">
+                <p className="text-sm sm:text-[15px] font-semibold text-neutral-900 leading-relaxed flex items-start gap-2.5">
+                  <span className="w-2 h-2 rounded-full bg-[#D8232A] mt-2 shrink-0 animate-pulse" />
+                  <span>
+                    With the highest density of young population, UP is the
+                    richest state when we talk about demographic resources.
+                  </span>
+                </p>
               </div>
             </motion.div>
 
-            {/* Right Visual Area (Columns 8-12): sec-about.PNG Artwork Card */}
+            {/* Right Visual Area: Heritage Artwork Card */}
             <motion.div
               initial={{ opacity: 0, x: 25 }}
               whileInView={{ opacity: 1, x: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.7, delay: 0.2 }}
-              className="lg:col-span-5 flex flex-col items-center justify-center"
+              className="flex flex-col"
             >
-              <div className="relative w-full max-w-[480px] p-4 sm:p-5 rounded-3xl bg-white border border-[#E7E2DA] shadow-[0_12px_36px_rgba(0,0,0,0.06)] flex flex-col items-center overflow-hidden">
-                {/* Subtle decorative background glow */}
-                <div className="absolute -top-16 -right-16 w-48 h-48 rounded-full bg-red-100/40 blur-2xl pointer-events-none" />
-                <div className="absolute -bottom-16 -left-16 w-48 h-48 rounded-full bg-neutral-100/60 blur-2xl pointer-events-none" />
-
+              <div className="relative flex-1 w-full p-3.5 sm:p-4 rounded-2xl bg-white border border-[#D4AF37]/40 shadow-[0_6px_24px_rgba(0,0,0,0.05)] flex flex-col overflow-hidden">
                 {/* Section About Image */}
-                <div className="relative z-10 w-full rounded-2xl overflow-hidden border border-[#E7E2DA] bg-[#FAF8F5] group">
+                <div className="relative flex-1 min-h-[260px] w-full rounded-xl overflow-hidden border border-[#E7E2DA] bg-[#FAF8F5] group">
                   <img
                     src={secAboutImg}
                     alt="Uttar Pradesh Heritage and Architecture"
-                    className="w-full h-auto object-cover rounded-2xl transition-transform duration-700 group-hover:scale-105"
+                    className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent pointer-events-none" />
                   <div className="absolute bottom-3 left-4 right-4 flex items-center justify-between text-white text-xs font-mono drop-shadow-md">
@@ -225,7 +190,7 @@ const AboutContent = () => {
                 </div>
 
                 {/* Festival Logo Footer */}
-                <div className="relative z-10 pt-4 px-2 w-full flex items-center justify-between border-t border-neutral-100 mt-4">
+                <div className="relative z-10 pt-3.5 px-1.5 w-full flex items-center justify-between border-t border-neutral-100 mt-3.5 shrink-0">
                   <div className="flex items-center gap-3">
                     <img
                       src={lafLogo}
@@ -244,7 +209,54 @@ const AboutContent = () => {
                 </div>
               </div>
             </motion.div>
+          </div>
 
+          {/* 3 Core Highlight Cards (Full-Width Row Below Both Columns) */}
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-4 lg:gap-5 mt-8">
+            <div className="flex items-center gap-3.5 px-4 py-3.5 lg:h-[88px] rounded-xl bg-white border border-[#E7E2DA] shadow-xs">
+              <div className="w-10 h-10 rounded-full bg-[#D8232A]/10 flex items-center justify-center shrink-0">
+                <TrendingUp className="w-5 h-5 text-[#D8232A]" />
+              </div>
+              <div className="w-px h-9 bg-[#E7E2DA] shrink-0" />
+              <div className="min-w-0">
+                <div className="text-xs font-bold text-neutral-900 uppercase tracking-wide">
+                  Fast-Emerging Economy
+                </div>
+                <div className="text-[11px] text-neutral-500 mt-0.5 leading-snug">
+                  Prime magnet for real estate &amp; capital
+                </div>
+              </div>
+            </div>
+
+            <div className="flex items-center gap-3.5 px-4 py-3.5 lg:h-[88px] rounded-xl bg-white border border-[#E7E2DA] shadow-xs">
+              <div className="w-10 h-10 rounded-full bg-[#D8232A]/10 flex items-center justify-center shrink-0">
+                <Users className="w-5 h-5 text-[#D8232A]" />
+              </div>
+              <div className="w-px h-9 bg-[#E7E2DA] shrink-0" />
+              <div className="min-w-0">
+                <div className="text-xs font-bold text-neutral-900 uppercase tracking-wide">
+                  Demographic Wealth
+                </div>
+                <div className="text-[11px] text-neutral-500 mt-0.5 leading-snug">
+                  Highest density of vibrant youth in India
+                </div>
+              </div>
+            </div>
+
+            <div className="flex items-center gap-3.5 px-4 py-3.5 lg:h-[88px] rounded-xl bg-white border border-[#E7E2DA] shadow-xs">
+              <div className="w-10 h-10 rounded-full bg-[#D8232A]/10 flex items-center justify-center shrink-0">
+                <Landmark className="w-5 h-5 text-[#D8232A]" />
+              </div>
+              <div className="w-px h-9 bg-[#E7E2DA] shrink-0" />
+              <div className="min-w-0">
+                <div className="text-xs font-bold text-neutral-900 uppercase tracking-wide">
+                  Cultural Capital
+                </div>
+                <div className="text-[11px] text-neutral-500 mt-0.5 leading-snug">
+                  Historic legacy meeting modern enterprise
+                </div>
+              </div>
+            </div>
           </div>
         </div>
       </section>

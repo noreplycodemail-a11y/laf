@@ -940,7 +940,7 @@ const AboutLAASection = () => {
             OFFICE BEARERS, FORMER EXECUTIVE BEARERS, EXECUTIVE COMMITTEE & INTELLECT COUNCIL
         ====================================================== */}
         <div className="mt-14 sm:mt-16">
-          <OfficeBearersSection />
+          <OfficeBearersSection heading="Office Bearers" />
           {/* <FormerExecutiveBearersSection /> */}
           <ExecutiveCommitteeSection heading="Executive Committee" />
           <IntellectCouncilSection heading="Intellectual Committee" />
