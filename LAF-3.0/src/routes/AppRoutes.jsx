@@ -3,6 +3,7 @@ import { Routes, Route, Navigate } from 'react-router-dom';
 import Home from '../pages/Home';
 // import RegistrationPage from '../pages/RegistrationPage';
 import Registration from '../pages/Registration';
+import LAAMembership from '../pages/LAAMembership';
 // import NotFound from '../pages/Notfound';
 
 
@@ -50,7 +51,7 @@ const AppRoutes = () => {
     <Suspense fallback={<PageFallback />}>
       <Routes>
         <Route path="/" element={<Home />} />
-        <Route path="/about" element={<About/>} />
+        <Route path="/about" element={<About />} />
         <Route path="/about/presidents-message" element={<PresidentsMessagePage />} />
         <Route path="/highlights" element={<HighlightPage />} />
         <Route path="/competition" element={<CompetitionPage />} />
@@ -84,6 +85,10 @@ const AppRoutes = () => {
         <Route path="/register" element={<Registration />} />
         {/* <Route path="/register-page" element={<RegistrationPage />} /> */}
         {/* <Route path="*" element={<NotFound/>} /> */}
+        <Route
+          path="/laa-membership"
+          element={<LAAMembership />}
+        />
       </Routes>
     </Suspense>
   );

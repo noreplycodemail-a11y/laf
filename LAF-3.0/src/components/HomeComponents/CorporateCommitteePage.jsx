@@ -52,7 +52,7 @@ import ecAkhilesh from "../../assets/LAF/Executive Comittee/Ar. AKHILESH PAL.web
 import icRanjan from "../../assets/LAF/Intellect Council/Ar. Ranjan Shukla.webp";
 import icRajiv from "../../assets/LAF/Intellect Council/Ar. Rajiv Kacker.webp";
 import icAsthana from "../../assets/LAF/Intellect Council/Ar. K.K.Asthana.webp";
-import icKeshav from "../../assets/LAF/Intellect Council/Ar. Keshav Kumar.webp";
+import icKeshav from "../../assets/LAF/Intellect Council/keshav-kumar.jpeg";
 import icJagbir from "../../assets/LAF/Intellect Council/Ar. Jagbir Singh.webp";
 import icSabahat from "../../assets/LAF/Intellect Council/Ar. MD. Sabahat.webp";
 import icSabina from "../../assets/LAF/Intellect Council/Ar. Sabina Singh.webp";
@@ -112,7 +112,12 @@ export const intellectCouncilMembers = [
   { id: "ic-1", name: "Ar. Ranjan Shukla", image: icRanjan },
   { id: "ic-2", name: "Ar. Rajiv Kacker", image: icRajiv },
   { id: "ic-3", name: "Ar. K.K. Asthana", image: icAsthana },
-  { id: "ic-4", name: "Ar. Keshav Kumar", image: icKeshav },
+  {
+    id: "ic-4",
+    name: "Ar. Keshav Kumar",
+    image: icKeshav,
+    imgClassName: "translate-x-[12px] scale-[1.15] origin-bottom",
+  },
   { id: "ic-5", name: "Ar. Jagbir Singh", image: icJagbir },
   { id: "ic-6", name: "Ar. Md. Sabahat", image: icSabahat },
   { id: "ic-7", name: "Ar. Sabina Singh", image: icSabina },
@@ -155,7 +160,7 @@ export function CorporateCommitteePage({ isEmbedded = true }) {
 
       {/* Main Content Area */}
       <div className={`relative z-10 max-w-[1400px] mx-auto px-5 sm:px-8 lg:px-12 ${isEmbedded ? "pt-0 pb-4" : "pt-12 pb-24"}`}>
-        
+
         {/* Corporate Committee Members Section */}
         <div className="mb-4 sm:mb-6">
           <div className="flex flex-col items-center text-center gap-1 mb-8">
@@ -178,10 +183,17 @@ export function CorporateCommitteePage({ isEmbedded = true }) {
               >
                 {/* Red Curved Arch Frame */}
                 <div className="relative w-28 h-32 sm:w-32 sm:h-36 md:w-36 md:h-40 rounded-t-full border-2 border-[#D8232A] bg-white overflow-hidden flex items-end justify-center shadow-xs group-hover:shadow-[0_8px_24px_rgba(216,35,42,0.18)] transition-all duration-300">
-                  <img
+                  {/* <img
                     src={member.image}
                     alt={member.name}
                     className="w-full h-[84%] object-cover object-top group-hover:scale-105 transition-transform duration-500"
+                    loading="lazy"
+                  /> */}
+                  <img
+                    src={member.image}
+                    alt={member.name}
+                    className={`w-full h-[88%] object-cover object-top transition-transform duration-500 ${member.imgClassName || "group-hover:scale-105"
+                      }`}
                     loading="lazy"
                   />
                 </div>
@@ -228,7 +240,7 @@ function CommitteeArchSection({ title, members, className = "mb-14 sm:mb-16" }) 
               <img
                 src={member.image}
                 alt={member.name}
-                className="w-full h-[95%] object-cover object-top group-hover:scale-105 transition-transform duration-500"
+                className={`w-full h-[95%] object-cover object-top group-hover:scale-105 transition-transform duration-500 ${member.imgClassName || ""}`}
                 loading="lazy"
               />
             </div>
@@ -271,7 +283,7 @@ export function FormerExecutiveBearersSection({ className = "mb-14 sm:mb-16", he
   );
 }
 
-export function ExecutiveCommitteeSection({ className = "mb-14 sm:mb-16", heading}) {
+export function ExecutiveCommitteeSection({ className = "mb-14 sm:mb-16", heading }) {
   return (
     <div className={className}>
       <h2 className="font-sans font-bold text-2xl sm:text-3xl md:text-4xl text-[#1E3A8A] text-center mb-8 sm:mb-10 tracking-tight uppercase">
@@ -310,7 +322,7 @@ export function ExecutiveCommitteeSection({ className = "mb-14 sm:mb-16", headin
   );
 }
 
-export function IntellectCouncilSection({ className = "mb-8 sm:mb-10",heading }) {
+export function IntellectCouncilSection({ className = "mb-8 sm:mb-10", heading }) {
   return (
     <div className={className}>
       <h2 className="font-sans font-bold text-2xl sm:text-3xl md:text-4xl text-[#1E3A8A] text-center mb-8 sm:mb-10 tracking-tight uppercase">
@@ -331,7 +343,7 @@ export function IntellectCouncilSection({ className = "mb-8 sm:mb-10",heading })
               <img
                 src={member.image}
                 alt={member.name}
-                className="w-full h-[84%] object-cover object-top group-hover:scale-105 transition-transform duration-500"
+                className="w-full h-[88%] object-cover object-top group-hover:scale-105 transition-transform duration-500"
                 loading="lazy"
               />
             </div>
