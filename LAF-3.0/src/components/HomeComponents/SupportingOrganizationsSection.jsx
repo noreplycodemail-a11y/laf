@@ -11,19 +11,21 @@ import yacaLogo from "../../assets/images/suplogo7.webp";
 import fsaiLogo from "../../assets/images/suplogo5.webp";
 import itpiLogo from "../../assets/images/suplogo6.webp";
 import uppwdaaLogo from "../../assets/images/sublogo8.webp";
+import iiaLucknowLogo from "../../assets/images/suplogo-8.webp";
 
 // LAF Logo
 import lafLogo from "../../assets/images/logo-transparent.webp";
 
 // Supporting Leadership Persons (from src/assets/LAF/SUPPORTING ORGANIZATIONS/)
 import iudiPerson from "../../assets/LAF/SUPPORTING ORGANIZATIONS/Ar. Amit Singh.png";
-import ipaPerson from "../../assets/LAF/SUPPORTING ORGANIZATIONS/Ar. Devesh Mani Tripathi.webp";
+import ipaPerson from "../../assets/LAF/SUPPORTING ORGANIZATIONS/Ar Rajesh Singh.webp";
 import iiaPerson from "../../assets/LAF/SUPPORTING ORGANIZATIONS/Ar. Sandeep Saraswat.webp";
 import iiidPerson from "../../assets/LAF/SUPPORTING ORGANIZATIONS/Ar. Aviral Agrawal.webp";
 import yacaPerson from "../../assets/LAF/SUPPORTING ORGANIZATIONS/Ar. Vishal Mathur (Yaka).webp";
 import fsaiPerson from "../../assets/LAF/SUPPORTING ORGANIZATIONS/dilip dutt.webp";
 import itpiPerson from "../../assets/LAF/SUPPORTING ORGANIZATIONS/Tpr. Anup Kumar Srivastava.webp";
 import uppwdaaPerson from "../../assets/LAF/SUPPORTING ORGANIZATIONS/surabh.png";
+import iiaLucknowPerson from "../../assets/LAF/SUPPORTING ORGANIZATIONS/Ar. Devesh Mani Tripathi.webp";
 
 const row1Organizations = [
   {
@@ -34,9 +36,8 @@ const row1Organizations = [
     personImg: itpiPerson,
     person: "Tpr. Anup Kumar Srivastava",
     fullName: "Tpr. Anup Kumar Srivastava",
-    role: "President",
+    role: "President ITPI",
   },
-  
   {
     id: "01",
     badge: "IUDI",
@@ -45,62 +46,54 @@ const row1Organizations = [
     personImg: iudiPerson,
     person: "Ar. Amit Singh",
     fullName: "Ar. Amit Singh",
-    role: "Chairperson",
+    role: "Chairperson IUDI Lucknow Centre",
   },
-  
   {
     id: "02",
     badge: "IPA",
     title: "INDIAN PLUMBING ASSOCIATION",
     logo: ipaLogo,
     personImg: ipaPerson,
-    person: "Ar. Devesh Mani Tripathi",
-    fullName: "Ar. Devesh Mani Tripathi",
-    role: "General Secretary",
+    person: "Ar. Rajesh Singh",
+    fullName: "Ar. Rajesh Singh",
+    role: "Chairman IPA Lucknow Chapter",
   },
+];
+
+const row2Organizations = [
   {
     id: "04",
     badge: "IIID",
     title: "INDIAN INSTITUTE OF INTERIOR DESIGNERS",
     logo: iiidLogo,
     personImg: iiidPerson,
-    person: "Ar. Aviral Agrawal",
-    fullName: "Ar. Aviral Agrawal",
-    role: "Chairman",
+    person: "Ar. Aviral Agarwal",
+    fullName: "Ar. Aviral Agarwal",
+    role: "Chairman IIID Lucknow Chapter",
   },
-];
-
-const row2Organizations = [
   {
     id: "03",
-    badge: "IIA",
+    badge: "IIA-UP",
     title: "THE INDIAN INSTITUTE OF ARCHITECTS",
     logo: iiaLogo,
     personImg: iiaPerson,
     person: "Ar. Sandeep Saraswat",
     fullName: "Ar. Sandeep Saraswat",
-    role: "Chairman",
+    role: "Chairman IIA UP Chapter",
   },
   {
-    id: "05",
-    badge: "YACA",
-    title: "YOUNG ARCHITECTS CLUB ASSOCIATION",
-    logo: yacaLogo,
-    personImg: yacaPerson,
-    person: "Ar. Vishal Mathur",
-    fullName: "Ar. Vishal Mathur",
-    role: "President",
+    id: "09",
+    badge: "IIA-LKO",
+    title: "IIA LUCKNOW CENTRE",
+    logo: iiaLucknowLogo,
+    personImg: iiaLucknowPerson,
+    person: "Ar. Devesh Mani Tripathi",
+    fullName: "Ar. Devesh Mani Tripathi",
+    role: "Chairman IIA Lucknow Centre",
   },
-  {
-    id: "06",
-    badge: "FSAI",
-    title: "FIRE & SECURITY ASSOCIATION OF INDIA",
-    logo: fsaiLogo,
-    personImg: fsaiPerson,
-    person: "Mr. Puneet Jiswal",
-    fullName: "Mr. Puneet Jiswal",
-    role: "Fire & Security Association of India",
-  },
+];
+
+const row3Organizations = [
   {
     id: "08",
     badge: "UPPWDAA",
@@ -111,9 +104,30 @@ const row2Organizations = [
     fullName: "Ar. Saurabh Yadav",
     role: "President of UPPWDAA",
   },
+  {
+    id: "05",
+    badge: "YACA",
+    title: "YOUNG ARCHITECTS CLUB ASSOCIATION",
+    logo: yacaLogo,
+    personImg: yacaPerson,
+    person: "Ar. Vishal Mathur",
+    fullName: "Ar. Vishal Mathur",
+    role: "President YACA",
+  },
+  {
+    id: "06",
+    badge: "FSAI",
+    title: "FIRE & SECURITY ASSOCIATION OF INDIA",
+    logo: fsaiLogo,
+    personImg: fsaiPerson,
+    person: "Mr. Lalit Dutt",
+    fullName: "Mr. Lalit Dutt",
+    role: "Chairman Chapter Events & Programs",
+    chapter: "Fire & Security Association of India (FSAI)",
+  },
 ];
 
-const organizations = [...row1Organizations, ...row2Organizations];
+const organizations = [...row1Organizations, ...row2Organizations, ...row3Organizations];
 
 const containerVariants = {
   hidden: {},
@@ -206,7 +220,7 @@ export function SupportingOrganizationsCards({ items = organizations }) {
       initial="hidden"
       whileInView="show"
       viewport={{ once: true, margin: "-40px" }}
-      className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5 lg:gap-6"
+      className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5 lg:gap-6"
     >
       {items.map((item) => (
         <OrgCard key={item.id || item.badge} item={item} />

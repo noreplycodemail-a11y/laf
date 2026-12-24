@@ -1,7 +1,5 @@
-import { useState } from "react";
 import {
   Calendar,
-  ChevronDown,
   Download,
   Eye,
   Medal,
@@ -9,7 +7,6 @@ import {
 } from "lucide-react";
 
 const CompetitionCard = ({ competition, onViewContest }) => {
-  const [showDownloadMenu, setShowDownloadMenu] = useState(false);
 
   return (
     <div className="relative h-full">
@@ -128,59 +125,24 @@ const CompetitionCard = ({ competition, onViewContest }) => {
 
           {/* Bottom Aligned Buttons (44px height) */}
           <div className="mt-auto pt-4 flex items-center gap-2.5">
-            <button
-              type="button"
-              onClick={() => onViewContest(competition)}
+            <a
+              href="https://forms.gle/JiFG46tCRi2pxwAXA"
+              target="_blank"
+              rel="noopener noreferrer"
               className="flex-1 h-11 inline-flex items-center justify-center gap-1.5 rounded-full border border-[#D8232A] bg-transparent px-3 text-[11px] font-bold uppercase tracking-wider text-[#D8232A] transition-colors duration-300 hover:bg-[#D8232A]/8 cursor-pointer"
             >
               <Eye className="h-3.5 w-3.5 shrink-0" />
               <span>View Contest</span>
+            </a>
+
+            <button
+              type="button"
+              onClick={() => onViewContest(competition)}
+              className="flex-1 h-11 inline-flex items-center justify-center gap-1.5 rounded-full bg-[#D8232A] hover:bg-[#BF1E24] px-3 text-[11px] font-bold uppercase tracking-wider text-white shadow-sm transition-colors duration-300 cursor-pointer"
+            >
+              <Download className="h-3.5 w-3.5 shrink-0" />
+              <span>Download</span>
             </button>
-
-            {competition.downloadOptions ? (
-              <div className="relative flex-1">
-                <button
-                  type="button"
-                  onClick={() => setShowDownloadMenu((prev) => !prev)}
-                  aria-expanded={showDownloadMenu}
-                  className="w-full h-11 inline-flex items-center justify-center gap-1.5 rounded-full bg-[#D8232A] hover:bg-[#BF1E24] px-3 text-[11px] font-bold uppercase tracking-wider text-white shadow-sm transition-colors duration-300 cursor-pointer"
-                >
-                  <Download className="h-3.5 w-3.5 shrink-0" />
-                  <span>Download</span>
-                  <ChevronDown className="h-3.5 w-3.5 shrink-0" />
-                </button>
-
-                {showDownloadMenu && (
-                  <div className="absolute bottom-full right-0 mb-2 w-48 rounded-xl border border-[#E7E2DA] bg-white p-1.5 shadow-xl z-30">
-                    {competition.downloadOptions.map((opt) => (
-                      <a
-                        key={opt.label}
-                        href={opt.href}
-                        download
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        onClick={() => setShowDownloadMenu(false)}
-                        className="flex items-center justify-between rounded-lg px-3 py-2 text-xs font-semibold text-[#171717] hover:bg-[#FAF8F5] hover:text-[#D8232A] transition-colors"
-                      >
-                        <span>{opt.label}</span>
-                        <Download className="h-3.5 w-3.5 text-[#D8232A]" />
-                      </a>
-                    ))}
-                  </div>
-                )}
-              </div>
-            ) : (
-              <a
-                href={competition.pdfHref}
-                download
-                target="_blank"
-                rel="noopener noreferrer"
-                className="flex-1 h-11 inline-flex items-center justify-center gap-1.5 rounded-full bg-[#D8232A] hover:bg-[#BF1E24] px-3 text-[11px] font-bold uppercase tracking-wider text-white shadow-sm transition-colors duration-300"
-              >
-                <Download className="h-3.5 w-3.5 shrink-0" />
-                <span>Download</span>
-              </a>
-            )}
           </div>
         </div>
       </article>
