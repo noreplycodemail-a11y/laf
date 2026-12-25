@@ -16,7 +16,7 @@ import VenueAccommodationSection from '../components/HomeComponents/VenueAccommo
 import GetInTouchSection from '../components/HomeComponents/GetInTouchSection';
 import LAFHistory from '../components/HomeComponents/LAFHistory';
 import CorporateCommitteePage from '../components/HomeComponents/CorporateCommitteePage';
-import RegistrationModal from '../components/HomeComponents/RegistrationModal';
+// import RegistrationModal from '../components/HomeComponents/RegistrationModal';
 
 const Home = () => {
   return (
@@ -42,7 +42,7 @@ const Home = () => {
       <div id="get-in-touch" className="scroll-mt-28">
         <GetInTouchSection />
       </div>
-      <RegistrationModal />
+      {/* <RegistrationModal /> */}
     </div>
   );
 };
