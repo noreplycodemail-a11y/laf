@@ -27,6 +27,7 @@ import curVipul from "../assets/LAF/CURATORS/Ar. Vipul Varshney1.webp";
 import curAninda from "../assets/LAF/CURATORS/Ar.Aninda Sircar.webp";
 import curSanjay from "../assets/LAF/CURATORS/Ar.Sanjay Mathur.webp";
 import curArvind from "../assets/LAF/CURATORS/Ar. Arvind Yadav.webp";
+import curAsheesh from "../assets/LAF/CURATORS/Ar. Asheesh Srivastava.webp";
 
 import jcFaraz from "../assets/LAF/JOINT COORDINATOR/Ar. Faraz Usmani.webp";
 import jcAlok from "../assets/LAF/JOINT COORDINATOR/Ar. Alok Kumar.webp";
@@ -141,6 +142,8 @@ export const coreCommitteeMembers = [
   { id: "cc-5", name: "Ar. Aninda Sircar", role: "Core Committee Member", image: curAninda },
   { id: "cc-7", name: "Ar. Arvind Yadav", role: "Core Committee Member", image: curArvind },
   { id: "cc-6", name: "Ar. Sanjay Mathur", role: "Core Committee Member", image: curSanjay },
+  { id: "cc-8", name: "Ar. Asheesh Srivastava", role: "Core Committee Member", image: curAsheesh },
+
 ];
 
 export const advisorsMentorsMembers = [
@@ -314,7 +317,7 @@ export default function TeamPage({ isEmbedded = false }) {
             Curators
           </h2>
 
-          <div className="flex flex-wrap items-start justify-center gap-3 sm:gap-3.5 md:gap-4 max-w-6xl mx-auto">
+          <div className="grid grid-cols-2 sm:grid-cols-4 justify-items-center gap-4 sm:gap-6 md:gap-8 max-w-3xl mx-auto">
             {coreCommitteeMembers.map((member, index) => (
               <motion.div
                 key={member.id}

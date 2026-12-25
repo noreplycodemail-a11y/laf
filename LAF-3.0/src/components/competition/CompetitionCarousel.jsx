@@ -1,5 +1,7 @@
+import { useEffect, useRef, useState } from "react";
 import {
   Calendar,
+  ChevronDown,
   Download,
   Eye,
   Medal,
@@ -7,6 +9,33 @@ import {
 } from "lucide-react";
 
 const CompetitionCard = ({ competition, onViewContest }) => {
+  const [isDropdownOpen, setIsDropdownOpen] = useState(false);
+  const dropdownRef = useRef(null);
+  const isArtContestCard = competition.id === "art-contest-2027";
+  const isExhibitionPavilionCard = competition.id === "architectural-design";
+  const hasDropdown = isArtContestCard || isExhibitionPavilionCard;
+
+  useEffect(() => {
+    if (!isDropdownOpen) return undefined;
+
+    const handleClickOutside = (event) => {
+      if (dropdownRef.current && !dropdownRef.current.contains(event.target)) {
+        setIsDropdownOpen(false);
+      }
+    };
+
+    document.addEventListener("mousedown", handleClickOutside);
+    document.addEventListener("touchstart", handleClickOutside);
+    return () => {
+      document.removeEventListener("mousedown", handleClickOutside);
+      document.removeEventListener("touchstart", handleClickOutside);
+    };
+  }, [isDropdownOpen]);
+
+  const handleSelectArtGroup = (group) => {
+    setIsDropdownOpen(false);
+    onViewContest(competition, group);
+  };
 
   return (
     <div className="relative h-full">
@@ -135,14 +164,90 @@ const CompetitionCard = ({ competition, onViewContest }) => {
               <span>View Contest</span>
             </a>
 
-            <button
-              type="button"
-              onClick={() => onViewContest(competition)}
-              className="flex-1 h-11 inline-flex items-center justify-center gap-1.5 rounded-full bg-[#D8232A] hover:bg-[#BF1E24] px-3 text-[11px] font-bold uppercase tracking-wider text-white shadow-sm transition-colors duration-300 cursor-pointer"
-            >
-              <Download className="h-3.5 w-3.5 shrink-0" />
-              <span>Download</span>
-            </button>
+            {hasDropdown ? (
+              <div ref={dropdownRef} className="relative flex-1">
+                {isDropdownOpen && (
+                  <div
+                    role="menu"
+                    aria-label={
+                      isArtContestCard
+                        ? "Select Art Contest group"
+                        : "Select Exhibition Pavilion download option"
+                    }
+                    className="absolute bottom-full left-0 right-0 z-30 mb-2 overflow-hidden rounded-xl border border-[#C2A36B] bg-[#FFFDF7] p-1.5 shadow-[0_12px_28px_rgba(104,78,34,0.18)]"
+                  >
+                    {isArtContestCard ? (
+                      <>
+                        <button
+                          type="button"
+                          role="menuitem"
+                          onClick={() => handleSelectArtGroup("junior")}
+                          className="flex w-full items-center justify-between rounded-lg px-3 py-2 text-left text-[11px] font-semibold text-[#171717] transition-colors hover:bg-[#D8232A] hover:text-white cursor-pointer"
+                        >
+                          <span>Junior Group — Classes 5 to 8</span>
+                        </button>
+                        <button
+                          type="button"
+                          role="menuitem"
+                          onClick={() => handleSelectArtGroup("senior")}
+                          className="mt-1 flex w-full items-center justify-between rounded-lg px-3 py-2 text-left text-[11px] font-semibold text-[#171717] transition-colors hover:bg-[#D8232A] hover:text-white cursor-pointer"
+                        >
+                          <span>Senior Group — Classes 9 to 12</span>
+                        </button>
+                      </>
+                    ) : (
+                      <>
+                        <button
+                          type="button"
+                          role="menuitem"
+                          onClick={() => {
+                            setIsDropdownOpen(false);
+                            onViewContest(competition);
+                          }}
+                          className="flex w-full items-center justify-between rounded-lg px-3 py-2 text-left text-[11px] font-semibold text-[#171717] transition-colors hover:bg-[#D8232A] hover:text-white cursor-pointer"
+                        >
+                          <span>Exhibition Pavilion</span>
+                        </button>
+                        <a
+                          href="/design-site.kml"
+                          download="design-site.kml"
+                          role="menuitem"
+                          onClick={() => setIsDropdownOpen(false)}
+                          className="mt-1 flex w-full items-center justify-between rounded-lg px-3 py-2 text-left text-[11px] font-semibold text-[#171717] transition-colors hover:bg-[#D8232A] hover:text-white cursor-pointer"
+                        >
+                          <span>Design Site</span>
+                        </a>
+                      </>
+                    )}
+                  </div>
+                )}
+
+                <button
+                  type="button"
+                  onClick={() => setIsDropdownOpen((prev) => !prev)}
+                  aria-expanded={isDropdownOpen}
+                  aria-haspopup="menu"
+                  className="w-full h-11 inline-flex items-center justify-center gap-1.5 rounded-full bg-[#D8232A] hover:bg-[#BF1E24] px-3 text-[11px] font-bold uppercase tracking-wider text-white shadow-sm transition-colors duration-300 cursor-pointer"
+                >
+                  <Download className="h-3.5 w-3.5 shrink-0" />
+                  <span>Download</span>
+                  <ChevronDown
+                    className={`h-3.5 w-3.5 shrink-0 transition-transform duration-200 ${
+                      isDropdownOpen ? "rotate-180" : ""
+                    }`}
+                  />
+                </button>
+              </div>
+            ) : (
+              <button
+                type="button"
+                onClick={() => onViewContest(competition)}
+                className="flex-1 h-11 inline-flex items-center justify-center gap-1.5 rounded-full bg-[#D8232A] hover:bg-[#BF1E24] px-3 text-[11px] font-bold uppercase tracking-wider text-white shadow-sm transition-colors duration-300 cursor-pointer"
+              >
+                <Download className="h-3.5 w-3.5 shrink-0" />
+                <span>Download</span>
+              </button>
+            )}
           </div>
         </div>
       </article>

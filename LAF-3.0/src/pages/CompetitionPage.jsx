@@ -10,6 +10,7 @@ import StudentCompetitionModal from "../components/competition/StudentCompetitio
 
 const CompetitionPage = () => {
   const [isArtModalOpen, setIsArtModalOpen] = useState(false);
+  const [selectedArtGroup, setSelectedArtGroup] = useState(null);
   const [selectedCompetition, setSelectedCompetition] = useState(null);
   const pageRef = useRef(null);
 
@@ -48,12 +49,18 @@ const CompetitionPage = () => {
     return () => ctx.revert();
   }, []);
 
-  const handleViewContest = (competition) => {
+  const handleViewContest = (competition, group = null) => {
     if (competition.isArtContest) {
+      setSelectedArtGroup(group);
       setIsArtModalOpen(true);
     } else {
       setSelectedCompetition(competition);
     }
+  };
+
+  const handleCloseArtModal = () => {
+    setIsArtModalOpen(false);
+    setSelectedArtGroup(null);
   };
 
   return (
@@ -139,7 +146,8 @@ const CompetitionPage = () => {
 
       <ArtContestModal
         open={isArtModalOpen}
-        onClose={() => setIsArtModalOpen(false)}
+        onClose={handleCloseArtModal}
+        selectedGroup={selectedArtGroup}
       />
 
       {selectedCompetition && (

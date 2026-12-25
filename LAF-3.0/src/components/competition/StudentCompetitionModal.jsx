@@ -104,7 +104,7 @@ const StudentCompetitionModal = ({ competition, onClose }) => {
               size={15}
               className="text-[#D8232A] shrink-0"
             />
-            <span>View Guidelines</span>
+            <span>Download Guidelines</span>
           </a>
 
           <a

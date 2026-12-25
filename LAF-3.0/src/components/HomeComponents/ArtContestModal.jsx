@@ -16,7 +16,9 @@ const registrations = [
   },
 ];
 
-const ArtContestModal = ({ open, onClose }) => {
+const registerNowLink = 'https://forms.gle/JiFG46tCRi2pxwAXA';
+
+const ArtContestModal = ({ open, onClose, selectedGroup }) => {
   const isControlled = typeof open === 'boolean';
   const [internalOpen, setInternalOpen] = useState(false);
   const isOpen = isControlled ? open : internalOpen;
@@ -116,24 +118,64 @@ const ArtContestModal = ({ open, onClose }) => {
           />
         </div>
         <footer className="grid shrink-0 grid-cols-1 gap-2.5 bg-[#111111] px-3 py-2.5 sm:grid-cols-2 sm:px-4">
-          {registrations.map(({ title, classes, href }) => (
-            <a
-              key={title}
-              href={href}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="group flex min-h-[44px] items-center justify-between gap-2 rounded-lg bg-[#D8232A] px-3 py-1.5 text-left text-white transition-colors duration-200 hover:bg-[#bd1e25] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
-            >
-              <span className="flex min-w-0 items-center gap-1.5">
-                <FileText aria-hidden="true" size={15} className="shrink-0" />
-                <span className="min-w-0">
-                  <span className="block text-xs font-semibold leading-tight">{title}</span>
-                  <span className="mt-0.5 block text-[11px] leading-tight text-white/85">{classes}</span>
+          {selectedGroup === 'junior' || selectedGroup === 'senior' ? (
+            <>
+              {(selectedGroup === 'junior' ? [registrations[0]] : [registrations[1]]).map(
+                ({ title, classes, href }) => (
+                  <a
+                    key={title}
+                    href={href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="group flex min-h-[44px] items-center justify-between gap-2 rounded-lg bg-[#D8232A] px-3 py-1.5 text-left text-white transition-colors duration-200 hover:bg-[#bd1e25] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+                  >
+                    <span className="flex min-w-0 items-center gap-1.5">
+                      <FileText aria-hidden="true" size={15} className="shrink-0" />
+                      <span className="min-w-0">
+                        <span className="block text-xs font-semibold leading-tight">{title}</span>
+                        <span className="mt-0.5 block text-[11px] leading-tight text-white/85">{classes}</span>
+                      </span>
+                    </span>
+                    <ExternalLink aria-hidden="true" size={14} className="shrink-0 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+                  </a>
+                ),
+              )}
+              <a
+                href={registerNowLink}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="group flex min-h-[44px] items-center justify-between gap-2 rounded-lg bg-[#D8232A] px-3 py-1.5 text-left text-white transition-colors duration-200 hover:bg-[#bd1e25] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+              >
+                <span className="flex min-w-0 items-center gap-1.5">
+                  <ExternalLink aria-hidden="true" size={15} className="shrink-0" />
+                  <span className="min-w-0">
+                    <span className="block text-xs font-semibold leading-tight">Register Now</span>
+                    <span className="mt-0.5 block text-[11px] leading-tight text-white/85">Online Registration Form</span>
+                  </span>
                 </span>
-              </span>
-              <ExternalLink aria-hidden="true" size={14} className="shrink-0 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
-            </a>
-          ))}
+                <ExternalLink aria-hidden="true" size={14} className="shrink-0 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+              </a>
+            </>
+          ) : (
+            registrations.map(({ title, classes, href }) => (
+              <a
+                key={title}
+                href={href}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="group flex min-h-[44px] items-center justify-between gap-2 rounded-lg bg-[#D8232A] px-3 py-1.5 text-left text-white transition-colors duration-200 hover:bg-[#bd1e25] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+              >
+                <span className="flex min-w-0 items-center gap-1.5">
+                  <FileText aria-hidden="true" size={15} className="shrink-0" />
+                  <span className="min-w-0">
+                    <span className="block text-xs font-semibold leading-tight">{title}</span>
+                    <span className="mt-0.5 block text-[11px] leading-tight text-white/85">{classes}</span>
+                  </span>
+                </span>
+                <ExternalLink aria-hidden="true" size={14} className="shrink-0 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+              </a>
+            ))
+          )}
         </footer>
       </section>
     </div>,
