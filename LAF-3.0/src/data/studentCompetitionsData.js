@@ -43,7 +43,7 @@ export const ALL_COMPETITIONS = [
     pdfHref: "/com-1.pdf",
     posterImage: "/images/compition-01.png",
     qrImage: "/qr-codes/QRCODE.png",
-    registrationLink: "https://scan.page/vn60L3",
+    registrationLink: "https://docs.google.com/forms/d/e/1FAIpQLSfa97reN1h9cQXnjeAwEbeD2-FZwmB6z3YBvQE0lD7D5xfaKg/viewform?usp=dialog",
     registerUrl: "https://forms.gle/JiFG46tCRi2pxwAXA",
   },
   {
@@ -63,7 +63,7 @@ export const ALL_COMPETITIONS = [
     pdfHref: "/comps-2.pdf",
     posterImage: "/images/compition-02.png",
     qrImage: "/qr-codes/QRCODE.png",
-    registrationLink: "https://scan.page/vn60L3",
+    registrationLink: "https://docs.google.com/forms/d/e/1FAIpQLSfa97reN1h9cQXnjeAwEbeD2-FZwmB6z3YBvQE0lD7D5xfaKg/viewform?usp=dialog",
     registerUrl: "https://forms.gle/JiFG46tCRi2pxwAXA",
   },
   {
@@ -83,7 +83,7 @@ export const ALL_COMPETITIONS = [
     pdfHref: "/comps-3.pdf",
     posterImage: "/images/copmpition-03.png",
     qrImage: "/qr-codes/QRCODE.png",
-    registrationLink: "https://scan.page/vn60L3",
+    registrationLink: "https://docs.google.com/forms/d/e/1FAIpQLSfa97reN1h9cQXnjeAwEbeD2-FZwmB6z3YBvQE0lD7D5xfaKg/viewform?usp=dialog",
     registerUrl: "https://forms.gle/JiFG46tCRi2pxwAXA",
   },
 ];
