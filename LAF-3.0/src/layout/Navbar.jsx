@@ -8,8 +8,6 @@ import {
   X,
   Home,
   Sparkles,
-  Info,
-  UserRound,
 } from 'lucide-react';
 
 import laaLogo from '../assets/images/download.webp';
@@ -95,27 +93,9 @@ const Navbar = () => {
     setIsMobileMenuOpen(false);
   };
 
-  const ABOUT_NAV_ITEMS = [
-  {
-    name: 'About LAF',
-    href: '/about',
-    icon: Info,
-  },
-  {
-    name: "President's Message",
-    href: '/about/presidents-message',
-    icon: UserRound,
-  },
-];
-
   const navLinks = [
     { name: 'Home', href: '/', isHome: true },
-    {
-      name: 'About',
-      dropdownKey: 'about',
-      activePrefix: '/about',
-      dropdown: ABOUT_NAV_ITEMS
-    },
+    { name: 'About LAF', href: '/about' },
     {
       name: 'LAA Committee',
       dropdownKey: 'committee',

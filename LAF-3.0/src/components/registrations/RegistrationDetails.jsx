@@ -1,6 +1,7 @@
 
 import React from "react";
 import { Download } from "lucide-react";
+import brochurePdf from "../../assets/lafpdf/lafbroucher.pdf";
 
 const PriceCell = ({ amount }) => {
   if (amount === 0) return <span>Free</span>;
@@ -73,8 +74,8 @@ const RegistrationDetails = () => {
           </h2>
 
           <a
-            href="/laf-brochure.pdf"
-            download="LAF-2.0-Architect-Brochure.pdf"
+            href={brochurePdf}
+            download="LAF-3.0-Architect-Brochure.pdf"
             className="flex items-center gap-1.5 rounded bg-amber-500 px-3 py-1.5 text-xs font-bold text-white hover:bg-amber-600 transition whitespace-nowrap"
           >
             <Download size={14} />

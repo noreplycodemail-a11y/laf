@@ -118,7 +118,7 @@ const RegistrationModal = () => {
           </button>
 
           <a
-            href={brochurePdf}
+            href="/laf-brochure.pdf"
             target="_blank"
             rel="noopener noreferrer"
             className="group flex h-11 w-full items-center justify-center gap-1.5 rounded-lg border border-[#D4AF37]/60 bg-[#FAF8F5] px-2.5 text-[11px] font-extrabold uppercase tracking-wide text-[#171717] transition-all hover:bg-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#D4AF37] sm:text-xs"
