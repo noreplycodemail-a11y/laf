@@ -26,7 +26,7 @@ import curJitendra from "../assets/LAF/CURATORS/Ar. Jitendra Kr. Tripathi.webp";
 import curVipul from "../assets/LAF/CURATORS/Ar. Vipul Varshney1.webp";
 import curAninda from "../assets/LAF/CURATORS/Ar.Aninda Sircar.webp";
 import curSanjay from "../assets/LAF/CURATORS/Ar.Sanjay Mathur.webp";
-import curArvind from "../assets/LAF/CURATORS/Ar. Arvind Yadav.webp";
+import curArvind from "../assets/LAF/CURATORS/Arvind_Yadav.png";
 
 // Coordinators Images
 import coPuneet from "../assets/LAF/COORDINATORS/Ar. Puneet Srivastava.webp";
@@ -161,7 +161,7 @@ export const curatorsData = [
   { id: "cc-3", name: "Ar. Jitendra Kr. Tripathi", role: "Lead Curator", image: curJitendra },
   { id: "cc-4", name: "Ar. Vipul Varshney", role: "Core Committee Member", image: curVipul },
   { id: "cc-5", name: "Ar. Aninda Sircar", role: "Core Committee Member", image: curAninda },
-  { id: "cc-7", name: "Ar. Arvind Yadav", role: "Core Committee Member", image: curArvind },
+  { id: "cc-7", name: "Ar. Arvind Yadav", role: "Core Committee Member", image: curArvind, imgClass: "h-[90%] scale-105 -translate-y-1" },
   { id: "cc-6", name: "Ar. Sanjay Mathur", role: "Core Committee Member", image: curSanjay },
 ];
 

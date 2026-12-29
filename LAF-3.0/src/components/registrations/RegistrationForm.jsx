@@ -71,7 +71,7 @@ const packages = [
   { value: "package_d", label: "Package D (23rd & 24th Jan 2027)" },
 ];
 
-const EARLY_BIRD_END = new Date("2026-12-26T23:59:59.999");
+const EARLY_BIRD_END = new Date("2027-01-03T23:59:59.999");
 const isEarlyBird = () => new Date() <= EARLY_BIRD_END;
 
 /* ==================== FIELD ==================== */

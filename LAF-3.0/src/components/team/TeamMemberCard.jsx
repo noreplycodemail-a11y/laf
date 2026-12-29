@@ -25,7 +25,7 @@ export default function TeamMemberCard({ member, index = 0 }) {
         <img
           src={member.image}
           alt={member.name}
-          className="w-full h-[86%] object-cover object-top group-hover:scale-105 transition-transform duration-500"
+          className={`w-full object-cover object-top group-hover:scale-105 transition-transform duration-500 ${member.imgClass || "h-[86%]"}`}
           loading="lazy"
         />
       </div>

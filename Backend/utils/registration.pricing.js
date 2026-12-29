@@ -115,8 +115,8 @@ export function calculatePrice({
  * Decide early_bird / standard / closed based on today
  */
 export function resolvePricingTier(now = new Date()) {
-  const EARLY_BIRD_END = new Date("2026-12-26T23:59:59.999");
-  const CLOSE_DATE = new Date("2027-01-05T23:59:59");
+  const EARLY_BIRD_END = new Date("2027-01-03T23:59:59.999");
+  const CLOSE_DATE = new Date("2027-01-10T23:59:59");
 
   if (now > CLOSE_DATE) return { closed: true, tier: null };
   if (now <= EARLY_BIRD_END) return { closed: false, tier: "early_bird" };

@@ -26,7 +26,7 @@ import curJitendra from "../assets/LAF/CURATORS/Ar. Jitendra Kr. Tripathi.webp";
 import curVipul from "../assets/LAF/CURATORS/Ar. Vipul Varshney1.webp";
 import curAninda from "../assets/LAF/CURATORS/Ar.Aninda Sircar.webp";
 import curSanjay from "../assets/LAF/CURATORS/Ar.Sanjay Mathur.webp";
-import curArvind from "../assets/LAF/CURATORS/Ar. Arvind Yadav.webp";
+import curArvind from "../assets/LAF/CURATORS/Arvind_Yadav.png";
 import curAsheesh from "../assets/LAF/CURATORS/Ar. Asheesh Srivastava.webp";
 
 import jcFaraz from "../assets/LAF/JOINT COORDINATOR/Ar. Faraz Usmani.webp";
@@ -140,7 +140,7 @@ export const coreCommitteeMembers = [
   { id: "cc-3", name: "Ar. Jitendra Kr. Tripathi", role: "Lead Curator", image: curJitendra },
   { id: "cc-4", name: "Ar. Vipul Varshney", role: "Core Committee Member", image: curVipul },
   { id: "cc-5", name: "Ar. Aninda Sircar", role: "Core Committee Member", image: curAninda },
-  { id: "cc-7", name: "Ar. Arvind Yadav", role: "Core Committee Member", image: curArvind },
+  { id: "cc-7", name: "Ar. Arvind Yadav", role: "Core Committee Member", image: curArvind, imgClass: "h-[95%] scale-105 -translate-y-1" },
   { id: "cc-6", name: "Ar. Sanjay Mathur", role: "Core Committee Member", image: curSanjay },
   { id: "cc-8", name: "Ar. Asheesh Srivastava", role: "Core Committee Member", image: curAsheesh },
 
@@ -331,7 +331,7 @@ export default function TeamPage({ isEmbedded = false }) {
                   <img
                     src={member.image}
                     alt={member.name}
-                    className="w-full h-[84%] object-cover object-top group-hover:scale-105 transition-transform duration-500"
+                    className={`w-full object-cover object-top group-hover:scale-105 transition-transform duration-500 ${member.imgClass || "h-[84%]"}`}
                     loading="lazy"
                   />
                 </div>
@@ -403,7 +403,7 @@ export default function TeamPage({ isEmbedded = false }) {
                   <img
                     src={member.image}
                     alt={member.name}
-                    className="w-full h-[84%] object-cover object-top group-hover:scale-105 transition-transform duration-500"
+                    className={`w-full object-cover object-top group-hover:scale-105 transition-transform duration-500 ${member.imgClass || "h-[84%]"}`}
                     loading="lazy"
                   />
                 </div>
@@ -439,7 +439,7 @@ export default function TeamPage({ isEmbedded = false }) {
                   <img
                     src={member.image}
                     alt={member.name}
-                    className="w-full h-[84%] object-cover object-top group-hover:scale-105 transition-transform duration-500"
+                    className={`w-full object-cover object-top group-hover:scale-105 transition-transform duration-500 ${member.imgClass || "h-[84%]"}`}
                     loading="lazy"
                   />
                 </div>
