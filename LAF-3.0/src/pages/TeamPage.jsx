@@ -18,14 +18,14 @@ import conAnupam from "../assets/LAF/CONVENORS/Ar. Anupam Mittal.webp";
 
 import dirPrashant from "../assets/LAF/CURATORIAL DIRECTORS/Ar. PRASHANT PAL SINGH.webp";
 import dirDevesh from "../assets/LAF/CURATORIAL DIRECTORS/Ar. Devesh Mani Tripathi.webp";
-import dirNeeraj from "../assets/LAF/CURATORIAL DIRECTORS/Ar. Neeraj Kushwaha.webp";
+import dirNeeraj from "../assets/LAF/CURATORIAL DIRECTORS/neeraj.png";
 
 import curJagbir from "../assets/LAF/CURATORS/Ar. Jagbir Singh.webp";
 import curSabina from "../assets/LAF/CURATORS/Ar. Sabina Singh.webp";
 import curJitendra from "../assets/LAF/CURATORS/Ar. Jitendra Kr. Tripathi.webp";
 import curVipul from "../assets/LAF/CURATORS/Ar. Vipul Varshney1.webp";
 import curAninda from "../assets/LAF/CURATORS/Ar.Aninda Sircar.webp";
-import curSanjay from "../assets/LAF/CURATORS/Ar.Sanjay Mathur.webp";
+import curSanjay from "../assets/LAF/CURATORS/sanjay.png";
 import curArvind from "../assets/LAF/CURATORS/Arvind_Yadav.png";
 import curAsheesh from "../assets/LAF/CURATORS/Ar. Asheesh Srivastava.webp";
 
@@ -60,10 +60,10 @@ import coDPSingh from "../assets/LAF/COORDINATORS/Ar. D.P. Singh.webp";
 import coAnita from "../assets/LAF/COORDINATORS/Ar. Anita Srivastava.webp";
 import coRitu from "../assets/LAF/COORDINATORS/Ar. Ritu Gulati.webp";
 import coShubhra from "../assets/LAF/COORDINATORS/Ar. Shubhra Mittal.webp";
-import coAwadhesh from "../assets/LAF/COORDINATORS/Ar. Awadhesh Verma.webp";
+import coAwadhesh from "../assets/LAF/COORDINATORS/awadhesh_verma.png";
 import coAnuj from "../assets/LAF/COORDINATORS/Ar. Anuj Tandon.webp";
 import coSandeep from "../assets/LAF/COORDINATORS/Ar. Sandeep Nagi.webp";
-import coShubhendra from "../assets/LAF/COORDINATORS/Ar. Shubhendra Bajpal.webp";
+import coShubhendra from "../assets/LAF/COORDINATORS/shubhendra.png";
 import coDeeptri from "../assets/LAF/COORDINATORS/Ar. Deeptri Jayant.webp";
 import coAvanish from "../assets/LAF/COORDINATORS/Ar. Avanish Gangwar.webp";
 import coBrijesh from "../assets/LAF/COORDINATORS/Ar. Brijesh Kumar.webp";
@@ -74,7 +74,7 @@ import coPrashant from "../assets/LAF/COORDINATORS/Ar. Prashant K.Singh.png";
 import coAmitRaj from "../assets/LAF/COORDINATORS/Ar Amit raj.png";
 import coAmit from "../assets/LAF/COORDINATORS/Ar. Amit Singh.webp";
 import coRohit from "../assets/LAF/COORDINATORS/rohit-parm.webp";
-import coShikhar from "../assets/LAF/COORDINATORS/Ar. Shikhar Singh.webp";
+import coShikhar from "../assets/LAF/COORDINATORS/shikar.png";
 import coShriyak from "../assets/LAF/COORDINATORS/Ar. SHRIYAK SINGH.webp";
 import coAkash from "../assets/LAF/COORDINATORS/Ar. Akash Hemnani.webp";
 import coRajarshi from "../assets/LAF/COORDINATORS/Ar. Rajarshi.png";

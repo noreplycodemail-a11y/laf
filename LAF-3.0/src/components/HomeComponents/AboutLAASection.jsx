@@ -45,7 +45,7 @@ import acadSuparna from "../../assets/LAF/Academic Committee/Ar. Suparna Sircar.
 import acadRitu from "../../assets/LAF/Academic Committee/Ar. Ritu Gulati.webp";
 import eduDPSingh from "../../assets/LAF/Edu Formation Committee/Ar. D.P. Singh.webp";
 import eduDeepti from "../../assets/LAF/Edu Formation Committee/Ar. Deepti Pandey.webp";
-import sportsShubhendra from "../../assets/LAF/Sports Committee/Ar. Shubhendra Bajpal.webp";
+import sportsShubhendra from "../../assets/LAF/Sports Committee/shubhendra.png";
 import sportsSandeep from "../../assets/LAF/Sports Committee/Ar. Sandeep Negi.webp";
 import hospVaibhav from "../../assets/LAF/Hospitality & Welfare Committee/Ar. VAIBHAV GOEL.webp";
 import hospAviral from "../../assets/LAF/Hospitality & Welfare Committee/av-2.webp";
@@ -61,7 +61,7 @@ import mediaPrashant from "../../assets/LAF/Media & Protocol Committee/Ar. Prash
 import govtAsheesh from "../../assets/LAF/Governments Interaction & Professional Practice/Ar. Asheesh Srivastava.webp";
 import govtAnupam from "../../assets/LAF/Governments Interaction & Professional Practice/Ar. Anupam Mittal.webp";
 import legalAninda from "../../assets/LAF/Legal Committee/Ar.Aninda Sircar.webp";
-import legalNeeraj from "../../assets/LAF/Legal Committee/Ar. Neeraj Kushwaha.webp";
+import legalNeeraj from "../../assets/LAF/Legal Committee/neeraj.png";
 import spouseAnita from "../../assets/LAF/Spouses Committee/Ar. Anita Srivastava.webp";
 import spouseSmita from "../../assets/LAF/Spouses Committee/Ar. Smita Nigam.webp";
 import lsrRajneesh from "../../assets/LAF/LSR Committee (LAA Social Responsibility)/Ar. Rajneesh Agarwal.webp";

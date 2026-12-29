@@ -27,7 +27,7 @@ import obNaveen from "../../assets/LAF/Office Bearers/Ar. NAVEEN SINGH.webp";
 import obPrashant from "../../assets/LAF/Office Bearers/Ar. PRASHANT PAL SINGH.webp";
 
 // Former Executive Bearers Images
-import febShubhendra from "../../assets/LAF/COORDINATORS/Ar. Shubhendra Bajpal.webp";
+import febShubhendra from "../../assets/LAF/COORDINATORS/shubhendra.png";
 import febShubhra from "../../assets/LAF/Cultural & Exhibition Committee/Ar. Shubhra Mittal.webp";
 import febSmita from "../../assets/LAF/Spouses Committee/Ar. Smita Nigam.webp";
 
@@ -56,7 +56,7 @@ import icKeshav from "../../assets/LAF/Intellect Council/keshav-kumar.jpeg";
 import icJagbir from "../../assets/LAF/Intellect Council/Ar. Jagbir Singh.webp";
 import icSabahat from "../../assets/LAF/Intellect Council/Ar. MD. Sabahat.webp";
 import icSabina from "../../assets/LAF/Intellect Council/Ar. Sabina Singh.webp";
-import icSanjay from "../../assets/LAF/Intellect Council/Ar.Sanjay Mathur.webp";
+import icSanjay from "../../assets/LAF/Intellect Council/sanjay.png";
 import icRajat from "../../assets/LAF/Intellect Council/Ar. Rajat Kant Mittal.webp";
 import icVipul from "../../assets/LAF/Intellect Council/Ar. Vipul Varshney.webp";
 
