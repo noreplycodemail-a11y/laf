@@ -98,7 +98,7 @@ const FileInput = ({ label, file, onChange, accept = "image/*", disabled }) => {
         <div className="flex items-center gap-2 px-3 py-2 border border-dashed border-gray-300 rounded-md hover:border-[#a92200] hover:bg-red-50/30 transition-colors">
           <Upload size={14} className="text-[#a92200]" />
           <span className="flex-1 text-xs text-gray-600 truncate">
-            {file?.name || `Choose ${label.toLowerCase()}...`}
+            {file?.name || `Upload ${label.toLowerCase()}...`}
           </span>
           {file && !disabled && (
             <button
@@ -142,6 +142,9 @@ const initialFormData = {
   supporting_organisation_contact_number: "",
   proposer_laa_name: "",
   laa_membership_no: "",
+  student_id: null,       // <-- Add this
+  faculty_name: "",     // <-- Add this
+  faculty_number: "",
   coa_certificate: null,
   stay_category: [],
   package: "",
@@ -164,6 +167,7 @@ const RegistrationForm = () => {
           ...initialFormData,
           ...JSON.parse(savedData),
           coa_certificate: null,
+          student_id: null,
         }
         : initialFormData;
     } catch {
@@ -186,6 +190,7 @@ const RegistrationForm = () => {
         JSON.stringify({
           ...formData,
           coa_certificate: null,
+          student_id: null,
         })
       );
     } catch (error) {
@@ -337,6 +342,8 @@ const RegistrationForm = () => {
         formData.supporting_organisation_contact_number,
       proposer_laa_name: formData.proposer_laa_name.trim(),
       laa_membership_no: formData.laa_membership_no.trim(),
+      faculty_name: formData.faculty_name.trim(),     // <-- Add this
+      faculty_number: formData.faculty_number.trim(),
       stay_category: formData.stay_category,
       package: formData.package,
       declaration: formData.declaration,
@@ -346,6 +353,9 @@ const RegistrationForm = () => {
     fd.append("step1", JSON.stringify(step1Payload));
     if (formData.coa_certificate) {
       fd.append("coa_certificate", formData.coa_certificate);
+    }
+    if (formData.student_id) {                // <-- Add this
+      fd.append("student_id", formData.student_id);
     }
     return fd;
   };
@@ -624,6 +634,9 @@ const RegistrationForm = () => {
                   supporting_organisation_contact_number: "",
                   proposer_laa_name: "",
                   laa_membership_no: "",
+                  student_id: null,       // <-- Add this
+                  faculty_name: "",     // <-- Add this
+                  faculty_number: "",
                   coa_certificate: null,
                 }));
                 setBanner(null);
@@ -798,6 +811,50 @@ const RegistrationForm = () => {
                     </Field>
                   </>
                 )}
+
+              {formData.membership_type === "students" && (
+                <>
+                  <Field label="Student ID">
+                    <FileInput
+                      label="Student ID"
+                      file={formData.student_id}
+                      onChange={(f) => set("student_id", f)}
+                      accept="image/*,application/pdf"
+                      disabled={loading}
+                    />
+                  </Field>
+
+                  <Field label="Faculty Name">
+                    <input
+                      type="text"
+                      value={formData.faculty_name}
+                      onChange={(e) => set("faculty_name", e.target.value)}
+                      className={inputCls}
+                      placeholder="Enter faculty name"
+                      disabled={loading}
+                    />
+                  </Field>
+
+                  <Field label="Faculty Number">
+                    <input
+                      type="tel"
+                      inputMode="numeric"
+                      maxLength={10}
+                      value={formData.faculty_number}
+                      onChange={(e) => {
+                        const digitsOnly = e.target.value
+                          .replace(/\D/g, "")
+                          .slice(0, 10);
+                        set("faculty_number", digitsOnly);
+                      }}
+                      className={inputCls}
+                      placeholder="Enter 10-digit faculty contact number"
+                      disabled={loading}
+                    />
+                  </Field>
+                </>
+              )}
+
 
               <Field label={`${formData.membership_type === "students" ? "College Name & Address" : "Firm Name & Address"}`}>
                 <textarea

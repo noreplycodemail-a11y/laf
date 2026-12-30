@@ -70,7 +70,11 @@ const step1Schema = new Schema(
     proposer_laa_name: { type: String, default: "", trim: true },
     laa_membership_no: { type: String, default: "", trim: true },
     coa_certificate: { type: fileSchema, default: null },
-
+    
+    student_id: { type: fileSchema, default: null },
+    faculty_name: { type: String, default: "", trim: true },
+    faculty_number: { type: String, default: "", trim: true },
+    
     stay_category: {
       type: [
         {

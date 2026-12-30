@@ -470,6 +470,16 @@ export const createRegistration = async (req, res) => {
         step1.non_laa_sub_type === "supporting_organisation"
           ? String(step1.supporting_organisation_contact_number).trim()
           : "",
+
+      faculty_name:
+        step1.membership_type === "students"
+          ? String(step1.faculty_name || "").trim()
+          : "",
+      faculty_number:
+        step1.membership_type === "students"
+          ? String(step1.faculty_number || "").trim()
+          : "", 
+          
       stay_category:
         registrationType === "registration_plus_stay" ? stayCategories : [],
       package: registrationType === "registration_plus_stay" ? step1.package : "",
@@ -492,14 +502,23 @@ export const createRegistration = async (req, res) => {
     }
 
     let coaCertificateData = step1.coa_certificate || null;
+    let studentIdData = step1.student_id || null;
     let paymentReceiptData = step2.payment_receipt || null;
 
     const coaFile = req.files?.coa_certificate?.[0];
+    const studentIdFile = req.files?.student_id?.[0];
     const receiptFile = req.files?.payment_receipt?.[0];
 
     if (coaFile) {
       coaCertificateData = await uploadPublicFile(coaFile, "laf/registrations/coa");
     }
+    if (studentIdFile) { // 👈 Add this
+      studentIdData = await uploadPublicFile(
+        studentIdFile,
+        "laf/registrations/student-ids"
+      );
+    }
+    
     if (receiptFile) {
       paymentReceiptData = await uploadPublicFile(receiptFile, "laf/registrations/receipts");
     }
@@ -508,6 +527,7 @@ export const createRegistration = async (req, res) => {
       step1: {
         ...normalizedStep1,
         coa_certificate: coaCertificateData,
+        student_id: studentIdData,
         pricing_type: tier,
         price,
       },

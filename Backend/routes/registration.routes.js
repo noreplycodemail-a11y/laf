@@ -22,6 +22,7 @@ router.post(
   upload.fields([
     { name: "coa_certificate", maxCount: 1 },
     { name: "payment_receipt", maxCount: 1 },
+    { name: "student_id", maxCount: 1 },
   ]),
   createRegistration
 );

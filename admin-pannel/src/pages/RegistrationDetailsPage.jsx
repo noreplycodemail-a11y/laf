@@ -127,6 +127,7 @@ const RegistrationDetailsPage = () => {
   const isFree = s1.price == null || s1.price === 0;
 
   const coaUrl = s1.coa_certificate?.url || s1.coa_certificate?.public_url;
+  const studentIdUrl = s1.student_id?.url || s1.student_id?.public_url;
   const receiptUrl = s2.payment_receipt?.url || s2.payment_receipt?.public_url;
 
   return (
@@ -201,7 +202,11 @@ const RegistrationDetailsPage = () => {
               <DetailItem label="COA Number" value={s1.coa_number} />
               <div className="sm:col-span-2">
                 <DetailItem
-                  label="Firm Name & Office Address"
+                  label={
+                    s1.membership_type === "students"
+                      ? "College Name & Address"
+                      : "Firm Name & Office Address"
+                  }
                   value={s1.firm_name_and_address}
                 />
               </div>
@@ -265,6 +270,13 @@ const RegistrationDetailsPage = () => {
                 </>
               )}
 
+              {s1.membership_type === "students" && (
+                <>
+                  <DetailItem label="Faculty Name" value={s1.faculty_name} />
+                  <DetailItem label="Faculty Number" value={s1.faculty_number} />
+                </>
+              )}
+
               {s1.registration_type === "registration_plus_stay" && (
                 <>
                   <DetailItem
@@ -320,6 +332,7 @@ const RegistrationDetailsPage = () => {
                 </a>
               </div>
             )}
+            
           </div>
         </div>
 
@@ -384,6 +397,56 @@ const RegistrationDetailsPage = () => {
               </div>
             )}
           </div>
+
+          {studentIdUrl && (
+            <div className="bg-white rounded-2xl border border-neutral-200 p-6 shadow-sm space-y-4">
+              <div className="flex items-center justify-between gap-2 pb-4 border-b border-neutral-100">
+                <div className="flex items-center gap-2.5">
+                  <FileText size={18} className="text-red-600" />
+                  <h2 className="text-base font-bold text-neutral-900">
+                    Student ID
+                  </h2>
+                </div>
+                <a
+                  href={studentIdUrl}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="inline-flex items-center gap-1 text-xs font-semibold text-red-600 hover:underline"
+                >
+                  Open Full
+                  <ExternalLink size={12} />
+                </a>
+              </div>
+
+              {s1.student_id?.type === "application/pdf" ||
+              studentIdUrl.toLowerCase().endsWith(".pdf") ? (
+                <a
+                  href={studentIdUrl}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="flex items-center justify-center gap-2 px-4 py-6 rounded-xl bg-neutral-50 border border-dashed border-neutral-300 hover:bg-neutral-100 text-neutral-800 text-xs font-semibold transition"
+                >
+                  <FileText size={18} className="text-red-600" />
+                  {s1.student_id?.name || "View Student ID (PDF)"}
+                  <ExternalLink size={13} />
+                </a>
+              ) : (
+                <a
+                  href={studentIdUrl}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="block rounded-xl overflow-hidden border border-neutral-200 bg-neutral-50"
+                >
+                  <img
+                    src={studentIdUrl}
+                    alt={s1.student_id?.name || "Student ID"}
+                    className="w-full h-auto max-h-72 object-contain"
+                  />
+                </a>
+              )}
+            </div>
+          )}
+          
         </div>
       </div>
     </div>
