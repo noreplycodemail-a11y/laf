@@ -33,7 +33,7 @@ import cc6Img from "../assets/images/cc-6.webp";
 
 import jc3Img from "../assets/images/am2-1.webp";
 import jc7Img from "../assets/images/am4-1.webp";
-import jc9Img from "../assets/images/co-9.webp";
+import jc9Img from "../assets/images/sandeep_negi.jpeg";
 import jc10Img from "../assets/images/am5-2.webp";
 import jc11Img from "../assets/images/am6-1.webp";
 import jc12Img from "../assets/images/committee1.webp";

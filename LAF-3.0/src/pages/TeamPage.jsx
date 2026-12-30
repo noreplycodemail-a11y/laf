@@ -12,7 +12,7 @@ import {
 } from "lucide-react";
 
 import conAshok from "../assets/LAF/CONVENORS/Ar. Ashok Kumar.webp";
-import conRajat from "../assets/LAF/CONVENORS/Ar. Rajat Kant Mittal.webp";
+import conRajat from "../assets/LAF/CONVENORS/rajat.png";
 import conRanjan from "../assets/LAF/CONVENORS/Ar. Ranjan Shukla.webp";
 import conAnupam from "../assets/LAF/CONVENORS/Ar. Anupam Mittal.webp";
 
@@ -21,7 +21,7 @@ import dirDevesh from "../assets/LAF/CURATORIAL DIRECTORS/Ar. Devesh Mani Tripat
 import dirNeeraj from "../assets/LAF/CURATORIAL DIRECTORS/neeraj.png";
 
 import curJagbir from "../assets/LAF/CURATORS/Ar. Jagbir Singh.webp";
-import curSabina from "../assets/LAF/CURATORS/Ar. Sabina Singh.webp";
+import curSabina from "../assets/LAF/CURATORS/sabeena.png";
 import curJitendra from "../assets/LAF/CURATORS/Ar. Jitendra Kr. Tripathi.webp";
 import curVipul from "../assets/LAF/CURATORS/Ar. Vipul Varshney1.webp";
 import curAninda from "../assets/LAF/CURATORS/Ar.Aninda Sircar.webp";
@@ -37,12 +37,12 @@ import jcPragya from "../assets/LAF/JOINT COORDINATOR/Ar Pragya Singh.webp";
 import jcChhaya from "../assets/LAF/JOINT COORDINATOR/Ar. Chhaya Shukla.webp";
 import jcPaarul from "../assets/LAF/JOINT COORDINATOR/Ar Paarul Saxena.webp";
 import jcRajit from "../assets/LAF/JOINT COORDINATOR/Ar. Rajit Agrawal.webp";
-import jcGaurav from "../assets/LAF/JOINT COORDINATOR/GAURAV GUPTA.webp";
+import jcGaurav from "../assets/LAF/JOINT COORDINATOR/gaurav.jpeg.png";
 import jcAshutoshS from "../assets/LAF/JOINT COORDINATOR/Ar. Ashutosh Sahu.webp";
 import jcDevyani from "../assets/LAF/JOINT COORDINATOR/Ar. Devyani Dayal.webp";
 import jcShipra from "../assets/LAF/JOINT COORDINATOR/ssp.webp";
-import jcRohit from "../assets/LAF/JOINT COORDINATOR/Ar. Rohit Gupta.webp";
-import jcPankaj from "../assets/LAF/JOINT COORDINATOR/Ar. Pankaj Mishra.webp";
+import jcRohit from "../assets/LAF/JOINT COORDINATOR/rohit.png";
+import jcPankaj from "../assets/LAF/JOINT COORDINATOR/pankaj.png";
 import jcAshutoshG from "../assets/LAF/JOINT COORDINATOR/Ar. Ashutosh Gupta.webp";
 import jcDeepti from "../assets/LAF/JOINT COORDINATOR/Ar. Deepti Pandey.webp";
 import jcSwati from "../assets/LAF/JOINT COORDINATOR/Ar. Swati Bhatia.webp";
@@ -57,14 +57,14 @@ import jcRP from "../assets/LAF/JOINT COORDINATOR/RP. Gangwar.webp";
 import coPuneet from "../assets/LAF/COORDINATORS/Ar. Puneet Srivastava.webp";
 import coAshish from "../assets/LAF/COORDINATORS/Ar. Ashish Gupta.webp";
 import coDPSingh from "../assets/LAF/COORDINATORS/Ar. D.P. Singh.webp";
-import coAnita from "../assets/LAF/COORDINATORS/Ar. Anita Srivastava.webp";
+import coAnita from "../assets/LAF/COORDINATORS/anita.png";
 import coRitu from "../assets/LAF/COORDINATORS/Ar. Ritu Gulati.webp";
 import coShubhra from "../assets/LAF/COORDINATORS/Ar. Shubhra Mittal.webp";
 import coAwadhesh from "../assets/LAF/COORDINATORS/awadhesh_verma.png";
 import coAnuj from "../assets/LAF/COORDINATORS/Ar. Anuj Tandon.webp";
-import coSandeep from "../assets/LAF/COORDINATORS/Ar. Sandeep Nagi.webp";
+import coSandeep from "../assets/LAF/COORDINATORS/sandeep_negi.jpeg";
 import coShubhendra from "../assets/LAF/COORDINATORS/shubhendra.png";
-import coDeeptri from "../assets/LAF/COORDINATORS/Ar. Deeptri Jayant.webp";
+import coDeeptri from "../assets/LAF/COORDINATORS/deepti.png";
 import coAvanish from "../assets/LAF/COORDINATORS/Ar. Avanish Gangwar.webp";
 import coBrijesh from "../assets/LAF/COORDINATORS/Ar. Brijesh Kumar.webp";
 import coHitesh from "../assets/LAF/COORDINATORS/Ar. Hitesh Kumar.webp";
@@ -75,8 +75,8 @@ import coAmitRaj from "../assets/LAF/COORDINATORS/Ar Amit raj.png";
 import coAmit from "../assets/LAF/COORDINATORS/Ar. Amit Singh.webp";
 import coRohit from "../assets/LAF/COORDINATORS/rohit-parm.webp";
 import coShikhar from "../assets/LAF/COORDINATORS/shikar.png";
-import coShriyak from "../assets/LAF/COORDINATORS/Ar. SHRIYAK SINGH.webp";
-import coAkash from "../assets/LAF/COORDINATORS/Ar. Akash Hemnani.webp";
+import coShriyak from "../assets/LAF/COORDINATORS/Ar. SHRIYAK SINGH.png";
+import coAkash from "../assets/LAF/COORDINATORS/akash.png";
 import coRajarshi from "../assets/LAF/COORDINATORS/Ar. Rajarshi.png";
 
 export const convenorLeadershipMembers = [
@@ -200,6 +200,7 @@ export const studentVolunteers = [
   { id: "sv-21", name: "Ar. Shikhar Singh", role: "Event Coordinator", image: coShikhar },
   { id: "sv-22", name: "Ar. Akash Hemnani", role: "Event Coordinator", image: coAkash },
   { id: "sv-23", name: "Ar. Rajarshi", role: "Event Coordinator", image: coRajarshi },
+   { id: "sv-24", name: "Ar. SHRIYAK SINGH", role: "Event Coordinator", image: coShriyak },
 ];
 
 export default function TeamPage({ isEmbedded = false }) {

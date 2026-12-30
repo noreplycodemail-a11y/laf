@@ -55,9 +55,9 @@ import icAsthana from "../../assets/LAF/Intellect Council/Ar. K.K.Asthana.webp";
 import icKeshav from "../../assets/LAF/Intellect Council/keshav-kumar.jpeg";
 import icJagbir from "../../assets/LAF/Intellect Council/Ar. Jagbir Singh.webp";
 import icSabahat from "../../assets/LAF/Intellect Council/Ar. MD. Sabahat.webp";
-import icSabina from "../../assets/LAF/Intellect Council/Ar. Sabina Singh.webp";
+import icSabina from "../../assets/LAF/Intellect Council/sabeena.png";
 import icSanjay from "../../assets/LAF/Intellect Council/sanjay.png";
-import icRajat from "../../assets/LAF/Intellect Council/Ar. Rajat Kant Mittal.webp";
+import icRajat from "../../assets/LAF/Intellect Council/rajat.png";
 import icVipul from "../../assets/LAF/Intellect Council/Ar. Vipul Varshney.webp";
 
 export const corporateCommitteeMembers = [

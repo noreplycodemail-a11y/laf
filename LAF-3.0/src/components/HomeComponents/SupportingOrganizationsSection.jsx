@@ -21,7 +21,7 @@ import iudiPerson from "../../assets/LAF/SUPPORTING ORGANIZATIONS/Ar. Amit Singh
 import ipaPerson from "../../assets/LAF/SUPPORTING ORGANIZATIONS/Ar Rajesh Singh.webp";
 import iiaPerson from "../../assets/LAF/SUPPORTING ORGANIZATIONS/Ar. Sandeep Saraswat.webp";
 import iiidPerson from "../../assets/LAF/SUPPORTING ORGANIZATIONS/Ar. Aviral Agrawal.webp";
-import yacaPerson from "../../assets/LAF/SUPPORTING ORGANIZATIONS/Ar. Vishal Mathur (Yaka).webp";
+import yacaPerson from "../../assets/LAF/SUPPORTING ORGANIZATIONS/vishal.jpeg";
 import fsaiPerson from "../../assets/LAF/SUPPORTING ORGANIZATIONS/dilip dutt.webp";
 import itpiPerson from "../../assets/LAF/SUPPORTING ORGANIZATIONS/Tpr. Anup Kumar Srivastava.webp";
 import uppwdaaPerson from "../../assets/LAF/SUPPORTING ORGANIZATIONS/surabh.png";
