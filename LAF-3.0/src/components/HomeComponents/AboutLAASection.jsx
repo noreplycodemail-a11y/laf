@@ -59,7 +59,7 @@ import memberPrabhawati from "../../assets/LAF/Membership & Directory Committee/
 import mediaRepunjay from "../../assets/LAF/Media & Protocol Committee/Ar. Repunjay Patel.png";
 import mediaPrashant from "../../assets/LAF/Media & Protocol Committee/Ar. Prashant Singh.png";
 import govtAsheesh from "../../assets/LAF/Governments Interaction & Professional Practice/Ar. Asheesh Srivastava.webp";
-import govtAnupam from "../../assets/LAF/Governments Interaction & Professional Practice/Ar. Anupam Mittal.webp";
+import govtAnupam from "../../assets/LAF/Governments Interaction & Professional Practice/anupam.png";
 import legalAninda from "../../assets/LAF/Legal Committee/Ar.Aninda Sircar.webp";
 import legalNeeraj from "../../assets/LAF/Legal Committee/neeraj.png";
 import spouseAnita from "../../assets/LAF/Spouses Committee/anita.png";
@@ -72,7 +72,7 @@ import lafLogo from "../../assets/images/logo-transparent.webp";
 
 import con1Img from "../../assets/images/co-3.webp";
 import con2Img from "../../assets/images/conveners-2.webp";
-import con3Img from "../../assets/images/conveners-3.webp";
+import con3Img from "../../assets/images/anupam.png";
 
 import cc1Img from "../../assets/images/cc-1.webp";
 import cc2Img from "../../assets/images/cc-2.webp";
@@ -525,7 +525,7 @@ const committeesData = [
     icon: Landmark,
     subtitle: "Urban Policy · Govt Liaison & Standards",
     conveners: [
-      { name: "Ar. Anupam Mittal", role: "Convener", image: con3Img },
+      { name: "Ar. Anupam Mittal", role: "Convener", image: con3Img, },
       { name: "Ar. Rajat Kant Mittal", role: "Co-Convener", image: con1Img },
     ],
     members: [

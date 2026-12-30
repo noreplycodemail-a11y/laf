@@ -12,7 +12,7 @@ import {
 import conAshok from "../assets/LAF/CONVENORS/Ar. Ashok Kumar.webp";
 import conRajat from "../assets/LAF/CONVENORS/rajat.png";
 import conRanjan from "../assets/LAF/CONVENORS/Ar. Ranjan Shukla.webp";
-import conAnupam from "../assets/LAF/CONVENORS/Ar. Anupam Mittal.webp";
+import conAnupam from "../assets/LAF/CONVENORS/anupam.png";
 
 // Curatorial Directors Images
 import dirPrashant from "../assets/LAF/CURATORIAL DIRECTORS/Ar. PRASHANT PAL SINGH.webp";
@@ -22,8 +22,8 @@ import dirNeeraj from "../assets/LAF/CURATORIAL DIRECTORS/neeraj.png";
 // Curators Images
 import curJagbir from "../assets/LAF/CURATORS/Ar. Jagbir Singh.webp";
 import curSabina from "../assets/LAF/CURATORS/sabeena.png";
-import curJitendra from "../assets/LAF/CURATORS/Ar. Jitendra Kr. Tripathi.webp";
-import curVipul from "../assets/LAF/CURATORS/Ar. Vipul Varshney1.webp";
+import curJitendra from "../assets/LAF/CURATORS/jitendra.jpeg";
+import curVipul from "../assets/LAF/CURATORS/vipul.png";
 import curAninda from "../assets/LAF/CURATORS/Ar.Aninda Sircar.webp";
 import curSanjay from "../assets/LAF/CURATORS/sanjay.png";
 import curArvind from "../assets/LAF/CURATORS/Arvind_Yadav.png";
@@ -46,7 +46,7 @@ import coHitesh from "../assets/LAF/COORDINATORS/Ar. Hitesh Kumar.webp";
 import coNamit from "../assets/LAF/COORDINATORS/Ar. Namit Tandon.webp";
 import coVandana from "../assets/LAF/COORDINATORS/Ar. Vandana Patel.webp";
 import coPrashant from "../assets/LAF/COORDINATORS/Ar. Prashant K.Singh.png";
-import coAmitRaj from "../assets/LAF/COORDINATORS/Ar Amit raj.png";
+import coAmitRaj from "../assets/LAF/COORDINATORS/amit.png";
 import coAmit from "../assets/LAF/COORDINATORS/Ar. Amit Singh.webp";
 import coRohit from "../assets/LAF/COORDINATORS/rohit-parm.webp";
 import coShikhar from "../assets/LAF/COORDINATORS/shikar.png";
@@ -73,7 +73,7 @@ import jcPragya from "../assets/LAF/JOINT COORDINATOR/Ar Pragya Singh.webp";
 import jcPaarul from "../assets/LAF/JOINT COORDINATOR/Ar Paarul Saxena.webp";
 import jcDevyani from "../assets/LAF/JOINT COORDINATOR/Ar. Devyani Dayal.webp";
 import jcShipra from "../assets/LAF/JOINT COORDINATOR/ssp.webp";
-import jcChhaya from "../assets/LAF/JOINT COORDINATOR/Ar. Chhaya Shukla.webp";
+import jcChhaya from "../assets/LAF/JOINT COORDINATOR/chaya.png";
 import jcKabir from "../assets/LAF/JOINT COORDINATOR/Kabir Kumar.webp";
 import jcNishant from "../assets/LAF/JOINT COORDINATOR/Ar. Nishant Upadhyay.webp";
 import jcAshutoshG from "../assets/LAF/JOINT COORDINATOR/Ar. Ashutosh Gupta.webp";
@@ -150,7 +150,7 @@ export const convenorsData = [
     id: "con-3",
     name: "Ar. Anupam Mittal",
     role: "Festival Convenor",
-    image: conAnupam,
+    image: conAnupam, imgClass: "h-[95%] object-top",
     badge: "CONVENOR 03",
   },
 ];
@@ -234,7 +234,7 @@ export const jointCoordinatorsData = [
   { id: "jc-7", name: "Ar. Paarul Saxena", role: "Joint Coordinator", image: jcPaarul },
   { id: "jc-11", name: "Ar. Devyani Dayal", role: "Joint Coordinator", image: jcDevyani },
   { id: "jc-12", name: "Ar. Shipra Singh", role: "Joint Coordinator", image: jcShipra },
-  { id: "jc-6", name: "Ar. Chhaya Shukla", role: "Joint Coordinator", image: jcChhaya },
+  { id: "jc-6", name: "Ar. Chhaya Shukla", role: "Joint Coordinator", image: jcChhaya, imgClass: "h-[130%] object-top"},
   { id: "jc-20", name: "Ar. Kabir Kumar", role: "Joint Coordinator", image: jcKabir },
   { id: "jc-19", name: "Ar. Nishant Upadhyay", role: "Joint Coordinator", image: jcNishant },
   { id: "jc-15", name: "Ar. Ashutosh Gupta", role: "Joint Coordinator", image: jcAshutoshG },

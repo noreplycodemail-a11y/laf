@@ -272,7 +272,10 @@ const RegistrationDetailsPage = () => {
 
               {s1.membership_type === "students" && (
                 <>
-                  <DetailItem label="Faculty Name" value={s1.faculty_name} />
+                  <DetailItem
+                    label="Faculty Reference Name (Must Be an LAA Member)"
+                    value={s1.faculty_name}
+                  />
                   <DetailItem label="Faculty Number" value={s1.faculty_number} />
                 </>
               )}
@@ -332,7 +335,7 @@ const RegistrationDetailsPage = () => {
                 </a>
               </div>
             )}
-            
+
           </div>
         </div>
 
@@ -419,7 +422,7 @@ const RegistrationDetailsPage = () => {
               </div>
 
               {s1.student_id?.type === "application/pdf" ||
-              studentIdUrl.toLowerCase().endsWith(".pdf") ? (
+                studentIdUrl.toLowerCase().endsWith(".pdf") ? (
                 <a
                   href={studentIdUrl}
                   target="_blank"
@@ -446,7 +449,7 @@ const RegistrationDetailsPage = () => {
               )}
             </div>
           )}
-          
+
         </div>
       </div>
     </div>

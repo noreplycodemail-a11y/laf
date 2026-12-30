@@ -20,7 +20,7 @@ import corp6Img from "../../assets/LAF/CORPORATE COMMITTEE/Mr. Sandeep Singhal.w
 // Office Bearers Images
 import obRepunjay from "../../assets/LAF/Office Bearers/Ar. Repunjay Patel.png";
 import obAvinash from "../../assets/LAF/Office Bearers/Ar. AVINASH GHAI.webp";
-import obAshutosh from "../../assets/LAF/Office Bearers/Ar. ASHUTOSH VERMA.png";
+import obAshutosh from "../../assets/LAF/Office Bearers/ashutosh.jpeg";
 import obPushpendra from "../../assets/LAF/Office Bearers/Ar. Pushpendra Kumar.webp";
 import obRahul from "../../assets/LAF/Office Bearers/Ar. Rahul Jadon.webp";
 import obNaveen from "../../assets/LAF/Office Bearers/Ar. NAVEEN SINGH.webp";
@@ -58,7 +58,7 @@ import icSabahat from "../../assets/LAF/Intellect Council/Ar. MD. Sabahat.webp";
 import icSabina from "../../assets/LAF/Intellect Council/sabeena.png";
 import icSanjay from "../../assets/LAF/Intellect Council/sanjay.png";
 import icRajat from "../../assets/LAF/Intellect Council/rajat.png";
-import icVipul from "../../assets/LAF/Intellect Council/Ar. Vipul Varshney.webp";
+import icVipul from "../../assets/LAF/Intellect Council/vipul.png";
 
 export const corporateCommitteeMembers = [
   { id: "corp-1", name: "Mr. Anurag Agarwal", role: "Corporate Committee Member", image: corp1Img },

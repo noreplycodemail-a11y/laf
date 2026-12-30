@@ -14,7 +14,7 @@ import {
 import conAshok from "../assets/LAF/CONVENORS/Ar. Ashok Kumar.webp";
 import conRajat from "../assets/LAF/CONVENORS/rajat.png";
 import conRanjan from "../assets/LAF/CONVENORS/Ar. Ranjan Shukla.webp";
-import conAnupam from "../assets/LAF/CONVENORS/Ar. Anupam Mittal.webp";
+import conAnupam from "../assets/LAF/CONVENORS/anupam.png";
 
 import dirPrashant from "../assets/LAF/CURATORIAL DIRECTORS/Ar. PRASHANT PAL SINGH.webp";
 import dirDevesh from "../assets/LAF/CURATORIAL DIRECTORS/Ar. Devesh Mani Tripathi.webp";
@@ -22,8 +22,8 @@ import dirNeeraj from "../assets/LAF/CURATORIAL DIRECTORS/neeraj.png";
 
 import curJagbir from "../assets/LAF/CURATORS/Ar. Jagbir Singh.webp";
 import curSabina from "../assets/LAF/CURATORS/sabeena.png";
-import curJitendra from "../assets/LAF/CURATORS/Ar. Jitendra Kr. Tripathi.webp";
-import curVipul from "../assets/LAF/CURATORS/Ar. Vipul Varshney1.webp";
+import curJitendra from "../assets/LAF/CURATORS/jitendra.jpeg";
+import curVipul from "../assets/LAF/CURATORS/vipul.png";
 import curAninda from "../assets/LAF/CURATORS/Ar.Aninda Sircar.webp";
 import curSanjay from "../assets/LAF/CURATORS/sanjay.png";
 import curArvind from "../assets/LAF/CURATORS/Arvind_Yadav.png";
@@ -34,7 +34,7 @@ import jcAlok from "../assets/LAF/JOINT COORDINATOR/Ar. Alok Kumar.webp";
 import jcVishal from "../assets/LAF/JOINT COORDINATOR/Ar. Vishal-Jain.webp";
 import jcLayak from "../assets/LAF/JOINT COORDINATOR/Ar.Layak Singh.webp";
 import jcPragya from "../assets/LAF/JOINT COORDINATOR/Ar Pragya Singh.webp";
-import jcChhaya from "../assets/LAF/JOINT COORDINATOR/Ar. Chhaya Shukla.webp";
+import jcChhaya from "../assets/LAF/JOINT COORDINATOR/chaya.png";
 import jcPaarul from "../assets/LAF/JOINT COORDINATOR/Ar Paarul Saxena.webp";
 import jcRajit from "../assets/LAF/JOINT COORDINATOR/Ar. Rajit Agrawal.webp";
 import jcGaurav from "../assets/LAF/JOINT COORDINATOR/gaurav.jpeg.png";
@@ -167,7 +167,7 @@ export const advisorsMentorsMembers = [
   { id: "jc-7", name: "Ar. Paarul Saxena", role: "Joint Coordinator", image: jcPaarul },
   { id: "jc-11", name: "Ar. Devyani Dayal", role: "Joint Coordinator", image: jcDevyani },
   { id: "jc-12", name: "Ar. Shipra Singh", role: "Joint Coordinator", image: jcShipra },
-  { id: "jc-6", name: "Ar. Chhaya Shukla", role: "Joint Coordinator", image: jcChhaya },
+  { id: "jc-6", name: "Ar. Chhaya Shukla", role: "Joint Coordinator", image: jcChhaya, imgClass: "h-[130%] object-top" },
   { id: "jc-20", name: "Ar. Kabir Kumar", role: "Joint Coordinator", image: jcKabir },
   { id: "jc-19", name: "Ar. Nishant Upadhyay", role: "Joint Coordinator", image: jcNishant },
   { id: "jc-15", name: "Ar. Ashutosh Gupta", role: "Joint Coordinator", image: jcAshutoshG },

@@ -824,13 +824,13 @@ const RegistrationForm = () => {
                     />
                   </Field>
 
-                  <Field label="Faculty Name">
+                  <Field label="Faculty Reference Name (Must Be an LAA Member)">
                     <input
                       type="text"
                       value={formData.faculty_name}
                       onChange={(e) => set("faculty_name", e.target.value)}
                       className={inputCls}
-                      placeholder="Enter faculty name"
+                      placeholder="Enter faculty reference name"
                       disabled={loading}
                     />
                   </Field>
@@ -856,13 +856,22 @@ const RegistrationForm = () => {
               )}
 
 
-              <Field label={`${formData.membership_type === "students" ? "College Name & Address" : "Firm Name & Address"}`}>
+              <Field
+                label={`${formData.membership_type === "students"
+                    ? "College Name & Address"
+                    : "Firm Name & Address"
+                  }`}
+              >
                 <textarea
                   value={formData.firm_name_and_address}
                   onChange={(e) => set("firm_name_and_address", e.target.value)}
                   className={inputCls}
                   rows={2}
-                  placeholder="Enter firm name and office address (optional)"
+                  placeholder={
+                    formData.membership_type === "students"
+                      ? "Enter college name and address (optional)"
+                      : "Enter firm name and office address (optional)"
+                  }
                   disabled={loading}
                 />
               </Field>

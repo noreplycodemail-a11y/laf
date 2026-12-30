@@ -23,7 +23,7 @@ import {
 // Images imports for Committees
 import con1Img from "../assets/images/co-3.webp";
 import con2Img from "../assets/images/conveners-2.webp";
-import con3Img from "../assets/images/conveners-3.webp";
+import con3Img from "../assets/images/anupam.png";
 
 import cc1Img from "../assets/images/cc-1.webp";
 import cc3Img from "../assets/images/co-10.webp";

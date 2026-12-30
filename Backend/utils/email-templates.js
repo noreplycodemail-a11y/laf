@@ -204,9 +204,14 @@ const buildRegistrationDetails = (doc) => {
   ];
 
   if (s1.coa_number) rows.push(["COA Number", s1.coa_number]);
-  if (s1.firm_name_and_address) {
-    rows.push(["Firm Name & Address", s1.firm_name_and_address]);
-  }
+ if (s1.firm_name_and_address) {
+  rows.push([
+    s1.membership_type === "students"
+      ? "College Name & Address"
+      : "Firm Name & Address",
+    s1.firm_name_and_address,
+  ]);
+}
 
   rows.push([
     "Registration Type",
@@ -232,6 +237,18 @@ const buildRegistrationDetails = (doc) => {
       rows.push(["LAA Membership No", s1.laa_membership_no]);
     }
   }
+
+  if (s1.membership_type === "students") {
+  if (s1.faculty_name) {
+    rows.push([
+      "Faculty Reference Name (Must Be an LAA Member)",
+      s1.faculty_name,
+    ]);
+  }
+  if (s1.faculty_number) {
+    rows.push(["Faculty Number", s1.faculty_number]);
+  }
+}
 
   if (s1.registration_type === "registration_plus_stay") {
     const stayCategories = Array.isArray(s1.stay_category)
@@ -275,6 +292,15 @@ const buildRegistrationDetails = (doc) => {
       url: coaUrl,
     });
   }
+
+  const studentIdUrl = s1.student_id?.url || s1.student_id?.public_url;
+if (studentIdUrl) {
+  docs.push({
+    label: "Student ID",
+    name: s1.student_id?.name || "View Student ID",
+    url: studentIdUrl,
+  });
+}
   const receiptUrl = s2.payment_receipt?.url || s2.payment_receipt?.public_url;
   if (receiptUrl) {
     docs.push({
