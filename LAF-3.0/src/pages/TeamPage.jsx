@@ -71,7 +71,7 @@ import coHitesh from "../assets/LAF/COORDINATORS/Ar. Hitesh Kumar.webp";
 import coNamit from "../assets/LAF/COORDINATORS/Ar. Namit Tandon.webp";
 import coVandana from "../assets/LAF/COORDINATORS/Ar. Vandana Patel.webp";
 import coPrashant from "../assets/LAF/COORDINATORS/Ar. Prashant K.Singh.png";
-import coAmitRaj from "../assets/LAF/COORDINATORS/Ar Amit raj.png";
+import coAmitRaj from "../assets/LAF/COORDINATORS/amit.png";
 import coAmit from "../assets/LAF/COORDINATORS/Ar. Amit Singh.webp";
 import coRohit from "../assets/LAF/COORDINATORS/rohit-parm.webp";
 import coShikhar from "../assets/LAF/COORDINATORS/shikar.png";
